@@ -67,11 +67,14 @@
           <h2 class="pj-h2" id="now-h">Where we are now</h2>
           <div class="pj-prose" style="margin-top: 12px">
             <p>
-              All four surfaces are live. A homeowner can find a guide price on the website, book
-              a free call or site visit, and get an estimate and a quote. Chris's father runs each
-              enquiry in the staff console, through to a won job and its plan. Sole traders can
-              use Q3 Estimates to price a job and send it. The work now is testing it all on a
-              phone, getting Chris's father's own details in, and then the first real campaign.
+              All four surfaces are live. A homeowner can find a guide price on the website, answer
+              four quick questions, book a free call or site visit, and get an estimate and a quote.
+              Chris's father runs each enquiry in the staff console, through to a won job and its
+              plan. Sole traders can use Q3 Estimates to price a job and send it. Since the second
+              release of 10 December, the questions after the price tell us whether a call is the
+              right next step, and two sales videos wait for Chris's approval. The work now is
+              testing it all on a phone, getting Chris's father's own details in, and then the
+              first real campaign.
             </p>
           </div>
         </section>
@@ -116,6 +119,11 @@
                   <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Guides: 18 posts</p>
                   <p class="pj-item-text">Plain answers to the price, planning and grant questions people search for, each handing over to the calculator.</p>
+                </li>
+                <li class="pj-item" id="web-qualifying" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Four quick questions after the price, then a yes page or a no page</p>
+                  <p class="pj-item-text">Where the home is, whose it is, when the work would start, and whether the range fits. The yes page offers a call or a site visit. The no page says why in plain words, points to the guides, and still offers "Book a call anyway".</p>
                 </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
@@ -171,6 +179,16 @@
                   <p class="pj-item-title">"What they saw on the calculator"</p>
                   <p class="pj-item-text">On the enquiry, above the fold, so it is read before ringing.</p>
                 </li>
+                <li class="pj-item" id="staff-qualify-answers" data-surface="staff booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">The four answers and the outcome on the enquiry</p>
+                  <p class="pj-item-text">Stored with the calculation and shown in the same block: "Qualified", or "Did not qualify" with the reason, and "Booked anyway" when someone booked from the no page.</p>
+                </li>
+                <li class="pj-item" id="staff-capacity" data-surface="booking staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">One daily limit for calls and visits</p>
+                  <p class="pj-item-text">So the diary cannot fill past what one person can do. Set beside "Visits per day" in Settings.</p>
+                </li>
                 <li class="pj-item" id="staff-job-plan" data-surface="staff" data-commentable>
                   <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Job plan for a won job</p>
@@ -190,6 +208,11 @@
                   <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Ads made, reviewed and approved in the console</p>
                   <p class="pj-item-text">A first test set of Instagram ads, with change requests, approval and enquiries counted per ad.</p>
+                </li>
+                <li class="pj-item" id="staff-sales-videos" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Long videos in the ad kit, and two sales videos published for approval</p>
+                  <p class="pj-item-text">Videos up to ten minutes that play once. "How we run a job" (3 minutes) and "While we work out your estimate" (8 minutes) wait in Ads for approval.</p>
                 </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
@@ -247,7 +270,7 @@
               <li class="pj-item" id="fl-phone-test-calc" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Website</span></div>
                 <p class="pj-item-title">Proving the calculator on live</p>
-                <p class="pj-item-text">Still to see on live: whole home and several rooms, a real booking from the calculator, and the block and settings in the console.</p>
+                <p class="pj-item-text">Still to see on live: whole home and several rooms, a real booking from the yes page and from the no page, and the answers block and settings in the console.</p>
               </li>
               <li class="pj-item" id="fl-job-plan-trial" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
@@ -269,15 +292,25 @@
           <summary><h2 class="pj-h2">Next, in order</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
             <ol class="pj-items pj-items--ordered">
+              <li class="pj-item" id="nx-video-1" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">"How we run a job" onto the yes page</p>
+                <p class="pj-item-text">As soon as Chris approves it.</p>
+              </li>
+              <li class="pj-item" id="nx-video-2-page" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">A plain page to play or send "While we work out your estimate"</p>
+                <p class="pj-item-text">For the site visit, while the estimate is made.</p>
+              </li>
+              <li class="pj-item" id="nx-leave-number" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Optional "leave your number" on the no page</p>
+                <p class="pj-item-text">Only if Chris wants it: the calculator takes no name or number today, so there is nobody to come back to.</p>
+              </li>
               <li class="pj-item" id="nx-answers-in-console" data-surface="staff estimates" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
                 <p class="pj-item-title">Show customers' answers from Q3 Estimates in the console</p>
                 <p class="pj-item-text">When a customer chooses or says no in the tool, the enquiry should show it.</p>
-              </li>
-              <li class="pj-item" id="nx-capacity" data-surface="booking staff" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
-                <p class="pj-item-title">A daily limit on calls and visits</p>
-                <p class="pj-item-text">So the diary cannot fill past what one person can do, whatever the ads bring.</p>
               </li>
               <li class="pj-item" id="nx-weekly-measure" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
@@ -324,6 +357,16 @@
           <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
             <ul class="pj-items">
+              <li class="pj-item" id="wc-video-approval" data-surface="staff website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Approve the two sales videos</p>
+                <p class="pj-item-text">"How we run a job" (3 minutes, for the yes page) and "While we work out your estimate" (8 minutes, for the site visit). Both are in Ads.</p>
+              </li>
+              <li class="pj-item" id="wc-meta-pixel" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The Meta pixel id</p>
+                <p class="pj-item-text">From Meta Events Manager. Until it is set, the yes page asks nothing and loads nothing from Meta.</p>
+              </li>
               <li class="pj-item" id="wc-phone-test" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
                 <p class="pj-item-title">Phone test: calculator, guides, booking from the calculator</p>
@@ -410,6 +453,21 @@
           <div class="pj-fold-body">
             <p class="pj-fold-intro">Newest first. The full record of each is in the vault.</p>
             <ul class="pj-items">
+              <li class="pj-item" id="d-questions-after-price" data-surface="website booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Four qualifying questions come after the price, not before it</p>
+                <p class="pj-item-text pj-item-why">Everyone still sees the price first; the questions tell us whether a call is worth both sides' time. Replaces "no gate in front of booking" of 9 December.</p>
+              </li>
+              <li class="pj-item" id="d-meta-pixel" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The Meta pixel on the yes page only, and only after the visitor agrees</p>
+                <p class="pj-item-text pj-item-why">It helps the ads reach people planning work like theirs; a small panel asks first because Meta sets a cookie.</p>
+              </li>
+              <li class="pj-item" id="d-video-at-visit" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">"While we work out your estimate" is shown at the site visit</p>
+                <p class="pj-item-text pj-item-why">It gives Chris's father about eight minutes to get the estimate sent back to the customer.</p>
+              </li>
               <li class="pj-item" id="d-html-docs" data-surface="all" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">All</span></div>
                 <p class="pj-item-title">Every project keeps a plan page and a design page in HTML</p>
@@ -437,7 +495,7 @@
               </li>
               <li class="pj-item" id="d-wide-net" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">A price calculator, and no gate in front of booking</p>
+                <p class="pj-item-title">A price calculator, and no gate in front of booking (the gate part replaced on 10 December)</p>
                 <p class="pj-item-text pj-item-why">Keep the net wide at the start: people who want a price get one, then book a call, then a site visit.</p>
               </li>
               <li class="pj-item" id="d-three-options" data-surface="estimates" data-commentable>
@@ -516,14 +574,14 @@
           <div class="pj-fold-body">
             <ul class="pj-items">
               <li class="pj-item" id="pk-gate" data-surface="booking" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>
-                <p class="pj-item-title">A qualifying gate before booking</p>
-                <p class="pj-item-text">Set aside for a wide net. Look again once bookings outrun the diary.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--parked">Not doing</span></div>
+                <p class="pj-item-title">Questions before the price</p>
+                <p class="pj-item-text">Everyone sees the price first. The four questions come after it, and the no page still offers a call.</p>
               </li>
               <li class="pj-item" id="pk-cookie-banner" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>
-                <p class="pj-item-title">A cookie banner</p>
-                <p class="pj-item-text">The website stores nothing on the device, so there is nothing to ask about yet.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--parked">Not doing</span></div>
+                <p class="pj-item-title">A cookie banner across the site</p>
+                <p class="pj-item-text">Only the yes page asks, and only once the Meta pixel is set up. Every other page stores nothing on the device.</p>
               </li>
               <li class="pj-item" id="pk-easier-sign-in" data-surface="estimates" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>

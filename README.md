@@ -9,6 +9,7 @@ Live at **https://chrisquinn.ie** (deployed from `main` via GitHub Pages).
 - **Hero** — "Hello, internet." A short, personal introduction.
 - **A playground, not a portfolio** — three small cards: Build / Break / Ship.
 - **One More Run** — a purpose-built HTML Canvas arcade game. Dodge everything, survive as long as you can, it gets faster. Personal best is stored in `localStorage` (this browser only; there is no leaderboard).
+- **/projects/** — unlinked, unindexed living plan and design pages per project, hand-written static HTML in `public/projects/`. See [`docs/projects.md`](docs/projects.md).
 - **A few Easter eggs** — the Konami code, a friendly console message, a tiny shell in the footer (try `help`, or a certain sandwich), and achievements for surviving long enough.
 
 ## Stack

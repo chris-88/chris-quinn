@@ -1,0 +1,565 @@
+<!doctype html>
+<!--
+  Q3 Interiors: the living plan. Public page: read "These pages are public" in docs/projects.md
+  before adding anything.
+
+  HOW TO UPDATE
+  - Each line of work is one <li class="pj-item">. Copy a neighbour and change it:
+      id              short, unique, kebab-case. It is also the comment target (plan/<id>), so do
+                      not rename an item that has comments.
+      data-surface    website, booking, staff, estimates (space-separated if several), or all.
+      data-commentable  leave it on; it adds the Comment button.
+      .pj-item-date   the date the item was true or decided, YYYY-MM-DD.
+      chips           pj-chip--live, --doing, --waiting, --parked; plus a pj-chip--surface label.
+  - Move an item between sections by moving its <li>. Next is in order: the first <li> goes first.
+  - Decisions are newest first, each with a one-line reason in .pj-item-why.
+  - Update "Where we are now", the "Last updated" date here and on index.html.
+  Sources: vault efforts/q3-effort.md, atlas/now.md (Q3 lines), cards/canonical/q3/.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plan · Q3 Interiors</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="q3" data-doc="plan">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/q3/">q3</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">plan</span>
+      </nav>
+      <div class="pj-top-end"><div class="pj-auth" data-auth></div></div>
+    </header>
+
+    <div class="pj-shell pj-with-toc" data-filter-scope>
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#now">Where we are now</a></li>
+          <li><a href="#live">What is live</a></li>
+          <li><a href="#in-flight">In flight</a></li>
+          <li><a href="#next">Next, in order</a></li>
+          <li><a href="#waiting-chris">Waiting on Chris</a></li>
+          <li><a href="#waiting-father">Waiting on his father</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#parked">Not doing, parked</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main">
+        <div class="pj-hero">
+          <p class="pj-eyebrow">~/projects/q3/plan</p>
+          <h1 class="pj-h1">Plan</h1>
+          <p class="pj-meta">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+        </div>
+
+        <section id="now" aria-labelledby="now-h">
+          <h2 class="pj-h2" id="now-h">Where we are now</h2>
+          <div class="pj-prose" style="margin-top: 12px">
+            <p>
+              All four surfaces are live. A homeowner can find a guide price on the website, book
+              a free call or site visit, and get an estimate and a quote. Chris's father runs each
+              enquiry in the staff console, through to a won job and its plan. Sole traders can
+              use Q3 Estimates to price a job and send it. The work now is testing it all on a
+              phone, getting Chris's father's own details in, and then the first real campaign.
+            </p>
+          </div>
+        </section>
+
+        <div class="pj-filters" data-filter="surface" role="group" aria-label="Show surface" style="margin-top: 24px">
+          <span class="pj-filters-label">Show</span>
+          <button class="pj-filter" type="button" data-value="all" aria-pressed="true">Everything</button>
+          <button class="pj-filter" type="button" data-value="website" aria-pressed="false">Website</button>
+          <button class="pj-filter" type="button" data-value="booking" aria-pressed="false">Booking site</button>
+          <button class="pj-filter" type="button" data-value="staff" aria-pressed="false">Staff console</button>
+          <button class="pj-filter" type="button" data-value="estimates" aria-pressed="false">Q3 Estimates</button>
+        </div>
+
+        <!-- What is live, per surface ======================================================= -->
+        <details class="pj-fold" id="live" open>
+          <summary><h2 class="pj-h2">What is live</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <div class="pj-surface-group">
+              <h3 class="pj-h4">Website · <a class="pj-link" href="https://q3interiors.ie">q3interiors.ie</a></h3>
+              <ul class="pj-items">
+                <li class="pj-item" id="web-phase-1" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-26</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Home, Our work and six project pages</p>
+                  <p class="pj-item-text">The new site replaced the old one. Every booking link goes to the booking site with the call or the visit chosen.</p>
+                </li>
+                <li class="pj-item" id="web-for-trades" data-surface="website estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">For trades page</p>
+                  <p class="pj-item-text">Offers Q3 Estimates to sole traders.</p>
+                </li>
+                <li class="pj-item" id="web-calculator" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Price calculator</p>
+                  <p class="pj-item-text">Three short questions: the job, its size, what it includes. Covers one room, several rooms, a whole home, extensions, attic and garage conversions. Then "Book a call", which carries the job and what they saw.</p>
+                </li>
+                <li class="pj-item" id="web-comparison" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"Typical in Ireland" and "Typical with Q3"</p>
+                  <p class="pj-item-text">The calculator and every guide show both ranges on one scale, then four plain lines on how Q3 keeps the price down.</p>
+                </li>
+                <li class="pj-item" id="web-guides" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Guides: 18 posts</p>
+                  <p class="pj-item-text">Plain answers to the price, planning and grant questions people search for, each handing over to the calculator.</p>
+                </li>
+              </ul>
+              <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+            </div>
+
+            <div class="pj-surface-group">
+              <h3 class="pj-h4">Booking site · <a class="pj-link" href="https://book.q3interiors.ie">book.q3interiors.ie</a></h3>
+              <ul class="pj-items">
+                <li class="pj-item" id="book-journey" data-surface="booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Call or site visit, then Project, Details and Time</p>
+                  <p class="pj-item-text">Three suggested times on different days, "See more times", and one button that names the time it will book.</p>
+                </li>
+                <li class="pj-item" id="book-manage" data-surface="booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-23</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Confirmation, reminders, change and cancel</p>
+                  <p class="pj-item-text">The booking goes into the diary, an email confirms it, a reminder goes the day before, and the customer can move or cancel online.</p>
+                </li>
+                <li class="pj-item" id="book-prepare" data-surface="booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Help us prepare</p>
+                  <p class="pj-item-text">After booking: a rough budget, when they want to start, access notes and up to eight photos. All optional.</p>
+                </li>
+                <li class="pj-item" id="book-estimate-quote" data-surface="booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Estimate page and quote page</p>
+                  <p class="pj-item-text">The estimate sets expectations and has one button, "Get my quote". The quote has the document, its PDF and "Ask for a change".</p>
+                </li>
+                <li class="pj-item" id="book-from-calc" data-surface="booking website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Arrival from the calculator</p>
+                  <p class="pj-item-text">The job is already chosen, and what they saw on the calculator travels with the enquiry.</p>
+                </li>
+              </ul>
+              <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+            </div>
+
+            <div class="pj-surface-group">
+              <h3 class="pj-h4">Staff console · <a class="pj-link" href="https://staff.q3interiors.ie">staff.q3interiors.ie</a></h3>
+              <ul class="pj-items">
+                <li class="pj-item" id="staff-list" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Enquiries grouped by whose move it is</p>
+                  <p class="pj-item-text">Your move, In the diary, Waiting on them, Jobs on. Each row says what happened and when something is due.</p>
+                </li>
+                <li class="pj-item" id="staff-enquiry" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">The enquiry page and its task screens</p>
+                  <p class="pj-item-text">The five-step strip, a "now" card, one action in a bar at the bottom, "How did it go?", and task screens to write an estimate or quote and book a visit or a call.</p>
+                </li>
+                <li class="pj-item" id="staff-calc-seen" data-surface="staff website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"What they saw on the calculator"</p>
+                  <p class="pj-item-text">On the enquiry, above the fold, so it is read before ringing.</p>
+                </li>
+                <li class="pj-item" id="staff-job-plan" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Job plan for a won job</p>
+                  <p class="pj-item-text">Stages, the items each needs, a tick for each one got, and a tradesperson per stage. Laid out for a phone.</p>
+                </li>
+                <li class="pj-item" id="staff-settings" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-24</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Settings for the owner</p>
+                  <p class="pj-item-text">People, business details, wording, booking hours and rules, and a go-live checklist. Entered on screen, not in code.</p>
+                </li>
+                <li class="pj-item" id="staff-app" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Installable app that updates itself</p>
+                  <p class="pj-item-text">Never reloads while someone is typing.</p>
+                </li>
+                <li class="pj-item" id="staff-ads" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Ads made, reviewed and approved in the console</p>
+                  <p class="pj-item-text">A first test set of Instagram ads, with change requests, approval and enquiries counted per ad.</p>
+                </li>
+              </ul>
+              <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+            </div>
+
+            <div class="pj-surface-group">
+              <h3 class="pj-h4">Q3 Estimates · <a class="pj-link" href="https://est.q3interiors.ie">est.q3interiors.ie</a></h3>
+              <ul class="pj-items">
+                <li class="pj-item" id="est-onboarding" data-surface="estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-02</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Sign in by emailed code, then one question per screen</p>
+                  <p class="pj-item-text">Business details, usual pricing and a plan for the year, with resume if they stop half way.</p>
+                </li>
+                <li class="pj-item" id="est-write" data-surface="estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Talk or type a job, check the scope, send a link</p>
+                  <p class="pj-item-text">Dictation uses the phone keyboard's microphone. Suggested lines arrive unticked to be checked.</p>
+                </li>
+                <li class="pj-item" id="est-options" data-surface="estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">The customer chooses from three options</p>
+                  <p class="pj-item-text">Standard, Upgraded and Premium, with words per trade. A choice becomes a quote in the same step.</p>
+                </li>
+                <li class="pj-item" id="est-quote-page" data-surface="estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"Here is your quote"</p>
+                  <p class="pj-item-text">Share, Save as PDF, "Email me a copy" and "What happens next". The tradesman marks the deposit taken and a start date, and the customer sees both.</p>
+                </li>
+                <li class="pj-item" id="est-push" data-surface="estimates" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Push notifications and the credit ring</p>
+                  <p class="pj-item-text">The installed app says when a customer views or chooses. The ring shows how many estimates are left.</p>
+                </li>
+                <li class="pj-item" id="est-house" data-surface="estimates staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Q3's own estimates are written here</p>
+                  <p class="pj-item-text">"Write the estimate" in the staff console opens the tool for that enquiry. A sent estimate shows back on the enquiry.</p>
+                </li>
+              </ul>
+              <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- In flight ======================================================================== -->
+        <details class="pj-fold" id="in-flight" open>
+          <summary><h2 class="pj-h2">In flight</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="fl-project-docs" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">These pages: a living plan and design</p>
+                <p class="pj-item-text">Comments left here are picked up by the assistant. Screens for the staff and estimating journeys are still being taken.</p>
+              </li>
+              <li class="pj-item" id="fl-phone-test-calc" data-surface="website booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Proving the calculator on live</p>
+                <p class="pj-item-text">Still to see on live: whole home and several rooms, a real booking from the calculator, and the block and settings in the console.</p>
+              </li>
+              <li class="pj-item" id="fl-job-plan-trial" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Trying the job plan on a real job</p>
+                <p class="pj-item-text">Chris said the phone layout is "a lot better". Feedback from use is next.</p>
+              </li>
+              <li class="pj-item" id="fl-est-phone" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">Proving the estimating tool on a real phone</p>
+                <p class="pj-item-text">Push, the share sheet, Save as PDF and the link preview in WhatsApp.</p>
+              </li>
+            </ul>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <!-- Next, in order =================================================================== -->
+        <details class="pj-fold" id="next" open>
+          <summary><h2 class="pj-h2">Next, in order</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ol class="pj-items pj-items--ordered">
+              <li class="pj-item" id="nx-answers-in-console" data-surface="staff estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Show customers' answers from Q3 Estimates in the console</p>
+                <p class="pj-item-text">When a customer chooses or says no in the tool, the enquiry should show it.</p>
+              </li>
+              <li class="pj-item" id="nx-capacity" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">A daily limit on calls and visits</p>
+                <p class="pj-item-text">So the diary cannot fill past what one person can do, whatever the ads bring.</p>
+              </li>
+              <li class="pj-item" id="nx-weekly-measure" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">A weekly count of good bookings</p>
+                <p class="pj-item-text">The one number to watch once the first campaign runs.</p>
+              </li>
+              <li class="pj-item" id="nx-search-setup" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Google and Meta set-up</p>
+                <p class="pj-item-text">So the guides can be found, and the questions people search for can be measured.</p>
+              </li>
+              <li class="pj-item" id="nx-follow-ups" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Follow-ups, designed as one piece</p>
+                <p class="pj-item-text">A missed call, an estimate or a quote with no answer: a small, fixed number of contacts, then stop. A consent tick at booking for anything beyond that.</p>
+              </li>
+              <li class="pj-item" id="nx-deposit-online" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Pay the deposit online</p>
+                <p class="pj-item-text">A paid deposit marks the job won, taken from the payment's confirmation, not the thank-you page.</p>
+              </li>
+              <li class="pj-item" id="nx-said-no" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">"Customer said no" on a quoted job</p>
+                <p class="pj-item-text">Record why (price, timing, scope) and work on it with them before calling it lost.</p>
+              </li>
+              <li class="pj-item" id="nx-staff-notifications" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Notifications in the staff app</p>
+                <p class="pj-item-text">Each person told about what is theirs to do.</p>
+              </li>
+              <li class="pj-item" id="nx-bank-holidays" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Bank holidays in the working-day count</p>
+                <p class="pj-item-text">For when a quote is due and how long it is good for.</p>
+              </li>
+            </ol>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <!-- Waiting on Chris ================================================================= -->
+        <details class="pj-fold" id="waiting-chris" open>
+          <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="wc-phone-test" data-surface="website booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Phone test: calculator, guides, booking from the calculator</p>
+                <p class="pj-item-text">And a read of the first three guides.</p>
+              </li>
+              <li class="pj-item" id="wc-these-pages" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">First comments on these plan and design pages</p>
+                <p class="pj-item-text">Sign in, then tap a point on any screen or component.</p>
+              </li>
+              <li class="pj-item" id="wc-est-phone" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">Try push, share, Save as PDF and the ring on his phone</p>
+                <p class="pj-item-text">Plus a ring caption, and whether the payment plan rounds to whole euro.</p>
+              </li>
+              <li class="pj-item" id="wc-option-words" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">Option names and wording</p>
+                <p class="pj-item-text">And whether thin trades, such as groundworks, keep a single range instead of three options.</p>
+              </li>
+              <li class="pj-item" id="wc-sign-in-handoff" data-surface="staff estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Go-ahead for one sign-in from the console to the tool</p>
+                <p class="pj-item-text">So "Write the estimate" does not ask Chris's father to sign in a second time.</p>
+              </li>
+              <li class="pj-item" id="wc-job-plan" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Feedback on the job plan</p>
+                <p class="pj-item-text">Also: when a job counts as finished, and whether a step can belong to someone other than the stage's tradesperson.</p>
+              </li>
+              <li class="pj-item" id="wc-notifications-brief" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Four questions in the notifications brief</p>
+                <p class="pj-item-text">Who gets told about what, and how.</p>
+              </li>
+              <li class="pj-item" id="wc-ads" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Approve the last two ads in the first set</p>
+                <p class="pj-item-text">Then the first campaign can run.</p>
+              </li>
+            </ul>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <!-- Waiting on his father ============================================================ -->
+        <details class="pj-fold" id="waiting-father" open>
+          <summary><h2 class="pj-h2">Waiting on his father</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="wf-calendar" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-24</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Connect his own Google Calendar</p>
+                <p class="pj-item-text">So bookings land in his diary, one click in Settings.</p>
+              </li>
+              <li class="pj-item" id="wf-steps" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">His own steps for each stage of a job</p>
+                <p class="pj-item-text">The usual steps are drafts until he says what he does.</p>
+              </li>
+              <li class="pj-item" id="wf-materials" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Whether he buys materials per job or across jobs</p>
+                <p class="pj-item-text">It decides how the "To get" list works.</p>
+              </li>
+              <li class="pj-item" id="wf-name-year" data-surface="website booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The name customers see for him, and the year he started trading</p>
+                <p class="pj-item-text">Neither is shown until he confirms it.</p>
+              </li>
+              <li class="pj-item" id="wf-estimate-days" data-surface="staff booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">How many days an estimate stays open</p>
+                <p class="pj-item-text">Ten days is the working default.</p>
+              </li>
+            </ul>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <!-- Decisions, newest first ========================================================== -->
+        <details class="pj-fold" id="decisions" open>
+          <summary><h2 class="pj-h2">Decisions</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <p class="pj-fold-intro">Newest first. The full record of each is in the vault.</p>
+            <ul class="pj-items">
+              <li class="pj-item" id="d-html-docs" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">Every project keeps a plan page and a design page in HTML</p>
+                <p class="pj-item-text pj-item-why">Easier to read than Markdown, and Chris can try the components and comment on the screens.</p>
+              </li>
+              <li class="pj-item" id="d-comparison" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Show "Typical in Ireland", then "Typical with Q3", with no difference worked out</p>
+                <p class="pj-item-text pj-item-why">Chris wanted it informational: the industry figure first, Q3's beside it, no claim words.</p>
+              </li>
+              <li class="pj-item" id="d-four-lines" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The four "How we keep the price down" lines may be used as facts</p>
+                <p class="pj-item-text pj-item-why">Chris confirmed all four are true of how Q3 runs a job.</p>
+              </li>
+              <li class="pj-item" id="d-guides-name" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The posts are called Guides; addresses stay under /costs/</p>
+                <p class="pj-item-text pj-item-why">Names what they are without breaking links already out there.</p>
+              </li>
+              <li class="pj-item" id="d-more-jobs" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Extensions, attic and garage conversions join the calculator</p>
+                <p class="pj-item-text pj-item-why">Q3 does that work, so people pricing it should find it.</p>
+              </li>
+              <li class="pj-item" id="d-wide-net" data-surface="website booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">A price calculator, and no gate in front of booking</p>
+                <p class="pj-item-text pj-item-why">Keep the net wide at the start: people who want a price get one, then book a call, then a site visit.</p>
+              </li>
+              <li class="pj-item" id="d-three-options" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">A tradesman's estimate offers three options; a choice becomes a quote</p>
+                <p class="pj-item-text pj-item-why">Fewer steps between a yes and a quote. Q3's own estimates keep the single range.</p>
+              </li>
+              <li class="pj-item" id="d-visit-first" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">After a call, "Book the site visit" comes first</p>
+                <p class="pj-item-text pj-item-why">An estimate normally needs the space seen.</p>
+              </li>
+              <li class="pj-item" id="d-estimates-in-tool" data-surface="staff estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">Q3's own estimates are written in Q3 Estimates</p>
+                <p class="pj-item-text pj-item-why">One place to write an estimate; the console keeps its own screen as a fallback.</p>
+              </li>
+              <li class="pj-item" id="d-no-audio" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-30</span><span class="pj-chip pj-chip--surface">Q3 Estimates</span></div>
+                <p class="pj-item-title">No recording in the app; dictate with the phone keyboard</p>
+                <p class="pj-item-text pj-item-why">No microphone permission to ask for, and nothing recorded to store.</p>
+              </li>
+              <li class="pj-item" id="d-job-plan" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-28</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">The job plan starts as a checklist</p>
+                <p class="pj-item-text pj-item-why">Move from the notebook to the app first; dates and ordering come later.</p>
+              </li>
+              <li class="pj-item" id="d-console-redesign" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">One stage per enquiry, one action on screen</p>
+                <p class="pj-item-text pj-item-why">The list should answer "what do I do next" without a tap.</p>
+              </li>
+              <li class="pj-item" id="d-estimate-quote-words" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-26</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">An estimate is a range; a quote is one price; the button is "Get my quote"</p>
+                <p class="pj-item-text pj-item-why">One meaning per word, so customers know which one they can accept.</p>
+              </li>
+              <li class="pj-item" id="d-website-phase-1" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-26</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Replace the old website with all new content</p>
+                <p class="pj-item-text pj-item-why">One voice, approved photos, and every link going to booking.</p>
+              </li>
+              <li class="pj-item" id="d-brand-v2" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">The black and white wordmark on every surface; errors stay red</p>
+                <p class="pj-item-text pj-item-why">The business chose the new mark. Red keeps an error apart from black buttons and focus.</p>
+              </li>
+              <li class="pj-item" id="d-staff-host" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">The staff console gets its own address and installs as an app</p>
+                <p class="pj-item-text pj-item-why">Keeps the customer site and the staff tool apart.</p>
+              </li>
+              <li class="pj-item" id="d-service-area" data-surface="booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">All of Ireland, and a phone number on both routes</p>
+                <p class="pj-item-text pj-item-why">No reason to turn work away online; a number is needed to ring or arrive.</p>
+              </li>
+              <li class="pj-item" id="d-domain" data-surface="booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-24</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Booking at book.q3interiors.ie</p>
+                <p class="pj-item-text pj-item-why">One business name in every address.</p>
+              </li>
+              <li class="pj-item" id="d-start" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-20</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <p class="pj-item-title">Start with enquiry and booking, built in small slices</p>
+                <p class="pj-item-text pj-item-why">Prove the journey end to end before building more on it.</p>
+              </li>
+            </ul>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <!-- Not doing, parked ================================================================ -->
+        <details class="pj-fold" id="parked">
+          <summary><h2 class="pj-h2">Not doing, parked</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="pk-gate" data-surface="booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>
+                <p class="pj-item-title">A qualifying gate before booking</p>
+                <p class="pj-item-text">Set aside for a wide net. Look again once bookings outrun the diary.</p>
+              </li>
+              <li class="pj-item" id="pk-cookie-banner" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>
+                <p class="pj-item-title">A cookie banner</p>
+                <p class="pj-item-text">The website stores nothing on the device, so there is nothing to ask about yet.</p>
+              </li>
+              <li class="pj-item" id="pk-easier-sign-in" data-surface="estimates" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--parked">Parked</span></div>
+                <p class="pj-item-title">An easier sign-in for Q3 Estimates</p>
+                <p class="pj-item-text">The emailed code stays for now.</p>
+              </li>
+              <li class="pj-item" id="pk-instagram-console" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-27</span><span class="pj-chip pj-chip--parked">Parked</span></div>
+                <p class="pj-item-title">Running Instagram campaigns from the console</p>
+                <p class="pj-item-text">After the first campaign has run, and as an options paper first.</p>
+              </li>
+              <li class="pj-item" id="pk-website-extras" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-26</span><span class="pj-chip pj-chip--parked">Not doing</span></div>
+                <p class="pj-item-title">A bathroom planner and example progress updates</p>
+                <p class="pj-item-text">Not on the website until the business has approved what sits behind them.</p>
+              </li>
+              <li class="pj-item" id="pk-walkthrough" data-surface="booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-25</span><span class="pj-chip pj-chip--parked">Parked</span></div>
+                <p class="pj-item-title">A walkthrough video upload</p>
+                <p class="pj-item-text">A later product; photos cover it for now.</p>
+              </li>
+              <li class="pj-item" id="pk-sms" data-surface="booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-11-20</span><span class="pj-chip pj-chip--parked">Not doing</span></div>
+                <p class="pj-item-title">Text message reminders</p>
+                <p class="pj-item-text">One email reminder for now.</p>
+              </li>
+            </ul>
+            <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
+          </div>
+        </details>
+
+        <footer class="pj-footer">
+          A living document, kept by Chris's assistant. Public page: business and personal details
+          stay in the vault.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

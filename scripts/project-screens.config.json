@@ -1,0 +1,17 @@
+{
+  "q3": {
+    "deviceScale": 2,
+    "exclude": [
+      "staff-settings/calculator-rates",
+      "staff-settings/calculator-bathroom",
+      "staff-settings/calculator-switch-history",
+      "staff-settings/report",
+      "estimate/review",
+      "estimate/usual-pricing"
+    ],
+    "publicNotes": {
+      "staff-settings": "Settings screens with prices, rates or business figures are kept out of this public page.",
+      "estimate": "The screens with a tradesman's own costs and pricing are kept out of this public page."
+    }
+  }
+}

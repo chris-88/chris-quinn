@@ -1,0 +1,1098 @@
+/*
+ * Q3 Interiors components, rebuilt for the design page from the real tokens and class values in
+ * chris-88/q3-website (src/styles/global.css, src/lib/calculator/page.ts, components/*.astro),
+ * chris-88/q3-interiors and chris-88/q3-estimates (src/index.css and the named components).
+ *
+ * Everything is scoped under .q3 so the chrome (projects.css) never reaches in, and these rules
+ * never reach out. Q3 is light only, so a .q3 stage stays white in dark mode, as the product does.
+ * Tailwind values are written out: min-h-12 = 48px, rounded-control = 4px, gap-3 = 12px, etc.
+ */
+
+@font-face {
+  font-family: 'Q3 Roboto';
+  src: url('fonts/roboto-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Q3 Roboto';
+  src: url('fonts/roboto-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Q3 Roboto';
+  src: url('fonts/roboto-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.q3 {
+  /* Brand roles (brand guide v2.0), named by role, never by colour. */
+  --q3-action: #000000;
+  --q3-action-hover: #2b2b2b;
+  --q3-ink: #171717;
+  --q3-muted: #555555;
+  --q3-soft: #f5f5f5;
+  --q3-edge: #767676;
+  --q3-rule: #d4d4d4;
+  --q3-panel: #000000;
+  --q3-on-panel: #ffffff;
+  --q3-on-panel-hover: #e6e6e6;
+  /* Apps only: errors stay red with a written instruction. */
+  --q3-error: #943b30;
+  /* Q3 Estimates: the credit ring's muted hues. */
+  --q3-ring-green: #98bd88;
+  --q3-ring-amber: #d6b273;
+  --q3-ring-red: #d27f7f;
+  --q3-radius: 4px;
+
+  color-scheme: light;
+  background: #ffffff;
+  color: var(--q3-ink);
+  font-family: 'Q3 Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+}
+.q3 *,
+.q3 *::before,
+.q3 *::after {
+  box-sizing: border-box;
+}
+.q3 :where(h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend, figure) {
+  margin: 0;
+  padding: 0;
+}
+.q3 :where(ul, ol) {
+  list-style: none;
+}
+.q3 :where(fieldset) {
+  border: 0;
+  min-width: 0;
+}
+.q3 :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.q3 :where(a) {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+.q3 :focus-visible,
+.q3 .is-focus {
+  outline: 3px solid var(--q3-action);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+.q3 .q3-on-panel :focus-visible,
+.q3 .q3-on-panel .is-focus {
+  outline-color: var(--q3-on-panel);
+}
+.q3 input[type='radio'],
+.q3 input[type='checkbox'] {
+  accent-color: var(--q3-action);
+}
+.q3 .q3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Stage: the white frame a component sits in on the design page. */
+.q3.q3-stage {
+  padding: 24px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+@media (max-width: 480px) {
+  .q3.q3-stage {
+    padding: 20px 16px;
+  }
+}
+.q3-stage + .q3-stage {
+  margin-top: 12px;
+}
+.q3 .q3-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.q3 .q3-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.q3 .q3-form-col {
+  max-width: 40rem;
+}
+.q3 .q3-state-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--q3-muted);
+}
+
+/* Type scale (guide 3), fluid clamps as in the repos. */
+.q3 .q3-display {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.08;
+  font-weight: 500;
+}
+.q3 .q3-section {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+.q3 .q3-title {
+  font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
+  line-height: 1.25;
+  font-weight: 500;
+}
+.q3 .q3-body {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+}
+.q3 .q3-lg {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.q3 .q3-sm {
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+.q3 .q3-medium {
+  font-weight: 500;
+}
+.q3 .q3-muted {
+  color: var(--q3-muted);
+}
+.q3 .q3-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.q3 .q3-eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  border-top: 1px solid currentColor;
+}
+
+/* Buttons (website `btn`, `btn-secondary`; calculator `secondaryBtn`, `quietLink`). */
+.q3 .q3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--q3-action);
+  border-radius: var(--q3-radius);
+  background: var(--q3-action);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.q3 .q3-btn:hover,
+.q3 .q3-btn.is-hover {
+  background: var(--q3-action-hover);
+}
+.q3 .q3-btn--secondary {
+  background: #ffffff;
+  color: var(--q3-action);
+}
+.q3 .q3-btn--secondary:hover,
+.q3 .q3-btn--secondary.is-hover {
+  background: #ffffff;
+  text-decoration: underline;
+}
+.q3 .q3-btn--secondary:disabled,
+.q3 .q3-btn--secondary.is-disabled {
+  cursor: not-allowed;
+  border-color: var(--q3-edge);
+  color: var(--q3-muted);
+  text-decoration: none;
+}
+.q3 .q3-btn--block {
+  width: 100%;
+}
+.q3 .q3-btn--square {
+  width: 48px;
+  padding: 0;
+}
+.q3 .q3-btn[aria-busy='true'] {
+  cursor: progress;
+}
+.q3 .q3-on-panel {
+  background: var(--q3-panel);
+  color: var(--q3-on-panel);
+}
+.q3 .q3-on-panel .q3-btn {
+  border-color: var(--q3-on-panel);
+  background: var(--q3-on-panel);
+  color: var(--q3-action);
+}
+.q3 .q3-on-panel .q3-btn:hover,
+.q3 .q3-on-panel .q3-btn.is-hover {
+  background: var(--q3-on-panel-hover);
+}
+.q3 .q3-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 500;
+  color: var(--q3-ink);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.q3 .q3-link {
+  color: var(--q3-ink);
+  text-decoration: underline;
+}
+.q3 .q3-panel-box {
+  padding: 24px;
+  border-radius: var(--q3-radius);
+}
+
+/* Booking choices (website BookingChoices.astro): call filled, visit outlined. */
+.q3 .q3-choices {
+  display: grid;
+  gap: 12px;
+}
+.q3 .q3-choice {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--q3-action);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+  color: var(--q3-action);
+  text-decoration: none;
+}
+@media (min-width: 640px) {
+  .q3 .q3-choice {
+    gap: 16px;
+    padding: 12px 20px;
+  }
+}
+.q3 .q3-choice:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-choice--filled {
+  background: var(--q3-action);
+  color: #ffffff;
+}
+.q3 .q3-choice--filled:hover {
+  background: var(--q3-action-hover);
+}
+.q3 .q3-choice-name {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1.375;
+  font-weight: 500;
+}
+.q3 .q3-choice-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--q3-muted);
+}
+.q3 .q3-choice--filled .q3-choice-hint {
+  color: var(--q3-on-panel-hover);
+}
+.q3 .q3-on-panel .q3-choice {
+  border-color: var(--q3-on-panel);
+  background: transparent;
+  color: var(--q3-on-panel);
+}
+.q3 .q3-on-panel .q3-choice:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.q3 .q3-on-panel .q3-choice .q3-choice-hint {
+  color: var(--q3-on-panel-hover);
+}
+.q3 .q3-on-panel .q3-choice--filled {
+  background: var(--q3-on-panel);
+  color: var(--q3-action);
+}
+.q3 .q3-on-panel .q3-choice--filled:hover {
+  background: var(--q3-on-panel-hover);
+}
+.q3 .q3-on-panel .q3-choice--filled .q3-choice-hint {
+  color: var(--q3-muted);
+}
+
+/* Fields: website `field`; apps shadcn Input at h-12 with the edge border, errors in red. */
+.q3 .q3-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.q3 .q3-label {
+  font-weight: 500;
+}
+.q3 .q3-hint {
+  font-size: 0.875rem;
+  color: var(--q3-muted);
+}
+.q3 .q3-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+  font-size: 1rem;
+}
+.q3 textarea.q3-input {
+  padding: 10px 12px;
+  min-height: 96px;
+  resize: vertical;
+}
+.q3 select.q3-input {
+  padding-right: 8px;
+}
+.q3 .q3-input[aria-invalid='true'] {
+  border-color: var(--q3-error);
+  box-shadow: 0 0 0 3px rgb(148 59 48 / 0.2);
+}
+.q3 .q3-error {
+  color: var(--q3-error);
+  font-size: 0.875rem;
+}
+.q3 .q3-error:empty {
+  display: none;
+}
+/* The website's own problem box: no red, a 2px ink border and the instruction. */
+.q3 .q3-problem {
+  padding: 16px;
+  border: 2px solid var(--q3-ink);
+  border-radius: var(--q3-radius);
+}
+
+/* Calculator option cards (`card`, `compactCard`). */
+.q3 .q3-card {
+  display: flex;
+  min-height: 64px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+}
+.q3 .q3-card:hover {
+  border-color: var(--q3-ink);
+}
+.q3 .q3-card:has(input:checked) {
+  border: 2px solid var(--q3-ink);
+  padding: 11px 19px;
+}
+.q3 .q3-card:has(input:focus-visible) {
+  outline: 3px solid var(--q3-action);
+  outline-offset: 3px;
+}
+.q3 .q3-card--compact {
+  min-height: 48px;
+  padding: 8px 16px;
+}
+.q3 .q3-card--compact:has(input:checked) {
+  padding: 7px 15px;
+}
+.q3 .q3-card input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.q3 .q3-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Part toggles (`chip`). */
+.q3 .q3-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.q3 .q3-chip {
+  display: inline-flex;
+  min-height: 48px;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--q3-edge);
+  border-radius: 999px;
+  color: var(--q3-ink);
+}
+.q3 .q3-chip:has(input:checked) {
+  border-color: var(--q3-ink);
+  background: var(--q3-ink);
+  color: #ffffff;
+}
+.q3 .q3-chip:has(input:focus-visible) {
+  outline: 3px solid var(--q3-action);
+  outline-offset: 3px;
+}
+.q3 .q3-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Room counter (several rooms). */
+.q3 .q3-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q3 .q3-counter output {
+  width: 32px;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.q3 .q3-room-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--q3-rule);
+}
+
+/* The comparison (PriceComparison.astro / comparisonBlock). */
+.q3 .q3-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 0 20px;
+  border-top: 2px solid var(--q3-ink);
+  border-bottom: 1px solid var(--q3-rule);
+}
+.q3 .q3-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.q3 .q3-compare-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.q3 .q3-track {
+  position: relative;
+  height: 10px;
+  border-top: 1px dotted var(--q3-rule);
+}
+.q3 .q3-bar {
+  position: absolute;
+  top: 0;
+  height: 10px;
+  border-radius: 2px;
+  background: #bdbdbd;
+  transition:
+    left 0.25s ease,
+    width 0.25s ease;
+}
+.q3 .q3-bar--q3 {
+  background: var(--q3-ink);
+}
+.q3 .q3-result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 2px solid var(--q3-ink);
+  border-radius: var(--q3-radius);
+}
+.q3 .q3-why-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--q3-rule);
+}
+
+/* Part by part (`partsList`). */
+.q3 .q3-parts {
+  display: flex;
+  flex-direction: column;
+}
+.q3 .q3-parts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--q3-rule);
+}
+.q3 .q3-parts dd {
+  flex-shrink: 0;
+  text-align: right;
+}
+.q3 .q3-bullets {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+/* Booking app: the three-part progress (Project, Details, Time). */
+.q3 .q3-progress-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--q3-muted);
+}
+.q3 .q3-progress-bar li {
+  padding-top: 6px;
+  border-top: 4px solid var(--q3-rule);
+}
+.q3 .q3-progress-bar li.is-done {
+  border-top-color: var(--q3-action);
+}
+.q3 .q3-progress-bar li[aria-current='step'] {
+  border-top-color: var(--q3-action);
+  color: var(--q3-ink);
+  font-weight: 500;
+}
+
+/* Booking app: a choice row with its circle on the right (project type, suggested times). */
+.q3 .q3-pick {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+}
+.q3 .q3-pick input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.q3 .q3-pick::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--q3-edge);
+  border-radius: 50%;
+}
+.q3 .q3-pick:has(input:checked) {
+  border: 2px solid var(--q3-ink);
+  padding: 0 11px;
+  background: var(--q3-soft);
+}
+.q3 .q3-pick:has(input:checked)::after {
+  border-color: var(--q3-ink);
+  background: var(--q3-ink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
+}
+.q3 .q3-pick:has(input:focus-visible) {
+  outline: 3px solid var(--q3-action);
+  outline-offset: 3px;
+}
+.q3 .q3-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Booking app: time picker (slot-picker.tsx). */
+.q3 .q3-days {
+  display: flex;
+  gap: 8px;
+  margin: 12px -4px 0;
+  padding: 0 4px 8px;
+  overflow-x: auto;
+}
+.q3 .q3-day {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--q3-rule);
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.q3 .q3-day:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-day[aria-pressed='true'] {
+  border-color: var(--q3-action);
+  background: var(--q3-action);
+  color: #ffffff;
+}
+.q3 .q3-day .q3-day-week {
+  color: var(--q3-muted);
+}
+.q3 .q3-day[aria-pressed='true'] .q3-day-week {
+  color: inherit;
+}
+.q3 .q3-times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.q3 .q3-time {
+  height: 48px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.q3 .q3-time:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-time[aria-pressed='true'] {
+  border-color: var(--q3-action);
+  background: var(--q3-action);
+  color: #ffffff;
+}
+.q3 .q3-legend {
+  font-weight: 500;
+}
+.q3 .q3-progress {
+  font-size: 0.875rem;
+  color: var(--q3-muted);
+}
+.q3 .q3-recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--q3-radius);
+  background: var(--q3-soft);
+}
+.q3 .q3-soft-box {
+  padding: 16px 24px;
+  border-radius: var(--q3-radius);
+  background: var(--q3-soft);
+}
+.q3 .q3-tick {
+  width: 40px;
+  height: 40px;
+}
+.q3 .q3-mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Staff console: list rows, chips, badges, folds. */
+.q3 .q3-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px;
+}
+.q3 .q3-list-row {
+  display: flex;
+  min-height: 64px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--q3-rule);
+  text-decoration: none;
+  color: inherit;
+}
+.q3 .q3-list-row:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-list-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.q3 .q3-list-name {
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+}
+.q3 .q3-list-news {
+  font-size: 0.875rem;
+  color: var(--q3-muted);
+}
+.q3 .q3-due {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--q3-rule);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--q3-muted);
+}
+.q3 .q3-due--now {
+  border-color: var(--q3-action);
+  background: var(--q3-action);
+  color: #ffffff;
+  font-weight: 500;
+}
+.q3 .q3-due--later {
+  border-color: var(--q3-action);
+  color: var(--q3-ink);
+  font-weight: 500;
+}
+.q3 .q3-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--q3-action);
+  border-radius: 999px;
+  background: var(--q3-action);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.q3 .q3-badge--outline {
+  background: transparent;
+  color: var(--q3-ink);
+  border-color: var(--q3-rule);
+}
+.q3 .q3-badge--quiet {
+  color: var(--q3-muted);
+}
+.q3 .q3-badge--error {
+  border-color: var(--q3-error);
+  background: var(--q3-error);
+}
+.q3 .q3-seen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--q3-rule);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+  font-size: 0.875rem;
+}
+.q3 .q3-seen h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.q3 .q3-seen-prompt {
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 4px solid var(--q3-action);
+}
+.q3 .q3-fold {
+  border: 1px solid var(--q3-rule);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+}
+.q3 .q3-fold > summary {
+  display: flex;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+}
+.q3 .q3-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.q3 .q3-fold > summary:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-fold-summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--q3-muted);
+  text-align: right;
+}
+.q3 .q3-fold-summary svg {
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.q3 .q3-fold[open] .q3-fold-summary svg {
+  transform: rotate(90deg);
+}
+.q3 .q3-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--q3-rule);
+}
+.q3 .q3-saved {
+  padding: 12px;
+  border-radius: var(--q3-radius);
+  background: var(--q3-soft);
+  font-size: 0.875rem;
+}
+
+/* Q3 Estimates: stepper, scope list, options, ring. */
+.q3 .q3-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q3 .q3-stepper-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.q3 .q3-stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: #ffffff;
+  cursor: pointer;
+}
+.q3 .q3-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.q3 .q3-stepper input {
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: transparent;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.q3 .q3-scope li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q3 .q3-scope li + li {
+  margin-top: 8px;
+}
+.q3 .q3-scope li.is-suggested {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  border: 1px dashed var(--q3-action);
+  border-radius: var(--q3-radius);
+  background: var(--q3-soft);
+}
+.q3 .q3-scope .q3-scope-line {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+.q3 .q3-scope label.q3-tickbox {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.q3 .q3-scope label.q3-tickbox input {
+  width: 20px;
+  height: 20px;
+}
+.q3 .q3-ghost {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--q3-radius);
+  background: transparent;
+  cursor: pointer;
+}
+.q3 .q3-ghost:hover {
+  background: var(--q3-soft);
+}
+.q3 .q3-to-check {
+  padding: 0 6px;
+  border: 1px solid var(--q3-action);
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.q3 .q3-option {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--q3-rule);
+  border-radius: var(--q3-radius);
+}
+.q3 .q3-option-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.q3 .q3-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--q3-ink);
+  border-radius: var(--q3-radius);
+}
+.q3 .q3-quote-box {
+  padding: 16px;
+  border-radius: var(--q3-radius);
+  background: var(--q3-panel);
+  color: var(--q3-on-panel);
+}
+.q3 .q3-ring {
+  position: relative;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.q3 .q3-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.q3 .q3-ring circle.q3-ring-arc {
+  transition:
+    stroke-dasharray 0.3s ease-out,
+    stroke-dashoffset 0.3s ease-out;
+}
+.q3 .q3-ring span {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.q3 .q3-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--q3-rule);
+}
+.q3 .q3-account {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--q3-rule);
+  border-radius: 50%;
+  font-weight: 500;
+}
+.q3 .q3-wordmark {
+  display: block;
+  width: 144px;
+  height: auto;
+}
+
+/* Colour swatches (core design doc). */
+.q3 .q3-swatches {
+  display: grid;
+  gap: 8px;
+}
+.q3 .q3-swatch {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.q3 .q3-swatch i {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--q3-rule);
+  border-radius: var(--q3-radius);
+}
+.q3 .q3-swatch b {
+  font-weight: 500;
+}
+.q3 .q3-swatch small {
+  color: var(--q3-muted);
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q3 *,
+  .q3 *::before,
+  .q3 *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

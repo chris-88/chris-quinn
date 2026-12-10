@@ -1,0 +1,1166 @@
+<!doctype html>
+<!--
+  Q3 Interiors: the living design document. Public page: read "These pages are public" in
+  docs/projects.md before adding anything.
+
+  HOW TO UPDATE
+  - Part 1 (core design) is plain HTML prose and tables. Change the words in place.
+  - Part 2 (components): each component is one <section class="pj-comp" id="c-<id>"
+    data-comment-section="component/<id>">. Inside it:
+      .pj-comp-head        name, one line on what it is, and where it is used
+      .q3.q3-stage         the live component (data-comment-surface marks where comments sit).
+                           Classes come from q3-components.css; behaviour from q3-components.js,
+                           found by data-q3="<name>". Copy real class values from the repos.
+      .pj-comp-notes       Rules and States lists; .pj-differs when it cannot match the product.
+    Do not rename a component id that has comments.
+  - Part 3 (screens): drawn from screens.json by projects.js. Refresh with
+    `node scripts/project-screens.mjs q3 <folder>`; journeys not captured yet are listed in
+    data-expected below.
+  - Change "Last updated" here and on index.html.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design · Q3 Interiors</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <link rel="stylesheet" href="q3-components.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+    <script src="q3-components.js" defer></script>
+  </head>
+  <body class="pj" data-project="q3" data-doc="design">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/q3/">q3</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">design</span>
+      </nav>
+      <div class="pj-top-end"><div class="pj-auth" data-auth></div></div>
+    </header>
+
+    <div class="pj-shell pj-with-toc">
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#core">1. Core design</a></li>
+          <li class="pj-toc-sub"><a href="#principles">Principles</a></li>
+          <li class="pj-toc-sub"><a href="#voice">Voice and wording</a></li>
+          <li class="pj-toc-sub"><a href="#colour">Colour</a></li>
+          <li class="pj-toc-sub"><a href="#type">Type</a></li>
+          <li class="pj-toc-sub"><a href="#spacing">Spacing and layout</a></li>
+          <li class="pj-toc-sub"><a href="#a11y">Accessibility</a></li>
+          <li><a href="#components">2. Components</a></li>
+          <li class="pj-toc-sub"><a href="#g-website">Website</a></li>
+          <li class="pj-toc-sub"><a href="#g-booking">Booking site</a></li>
+          <li class="pj-toc-sub"><a href="#g-staff">Staff console</a></li>
+          <li class="pj-toc-sub"><a href="#g-estimates">Q3 Estimates</a></li>
+          <li><a href="#screens">3. Screens by journey</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main">
+        <div class="pj-hero">
+          <p class="pj-eyebrow">~/projects/q3/design</p>
+          <h1 class="pj-h1">Design</h1>
+          <p class="pj-lede">
+            How Q3 Interiors looks, sounds and behaves on its four surfaces: the rules, the
+            components working as they do in the product, and every screen of each journey.
+          </p>
+          <p class="pj-meta">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+        </div>
+
+        <!-- ================================================================================ -->
+        <!-- PART 1: CORE DESIGN                                                              -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="core" aria-labelledby="core-h">
+          <header>
+            <span class="pj-part-no">Part 1</span>
+            <h2 class="pj-h2" id="core-h">Core design</h2>
+          </header>
+
+          <section class="pj-section" id="principles" aria-labelledby="principles-h" style="padding-top: 0">
+            <h3 class="pj-h3" id="principles-h">Principles</h3>
+            <div class="pj-prose">
+              <ol>
+                <li><strong>One clear next step.</strong> One filled button per screen. Everything else is outlined, a link, or in a sheet.</li>
+                <li><strong>Answer the main question first.</strong> A screen's default view answers it at 390 px without a tap or a scroll: for the list, "what do I do next"; for an enquiry, "where are they and what is my move".</li>
+                <li><strong>Say it in words.</strong> Colour only repeats what the words say. "Overdue" is written, not just filled.</li>
+                <li><strong>Phone first.</strong> Built at 390 px, checked at 320 px with 200 % text and at 1280 px. No sideways scroll, nothing that matters cut off.</li>
+                <li><strong>Promise only what the business does today.</strong> No figure, date, review or claim the business cannot stand over.</li>
+                <li><strong>Tolerant by design.</strong> Every read has loading, error and empty states. A value a newer release wrote shows plainly instead of breaking the screen.</li>
+                <li><strong>Keep only what is needed.</strong> The website stores nothing on the device. Drafts stay on the device until sent.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="pj-section" id="voice" aria-labelledby="voice-h">
+            <h3 class="pj-h3" id="voice-h">Voice and wording</h3>
+            <div class="pj-prose">
+              <p><strong>In one line:</strong> an Irishman who knows his trade, at your kitchen table: to the point, no nonsense, easy to talk to, and not selling. Clear, honest, fair.</p>
+              <ul>
+                <li><strong>Plain.</strong> Everyday words, short sentences. "We line up the plumber, the electrician and the tiler."</li>
+                <li><strong>Direct.</strong> The problem or the outcome first. "Stop chasing trades."</li>
+                <li><strong>Specific.</strong> Name the room, the trade, the time. "A 20-minute call. It's free."</li>
+                <li><strong>Approachable.</strong> Reads like a person. Contractions are fine. No stage-Irish.</li>
+                <li><strong>Steady.</strong> Honest about what is and is not known. No guarantees.</li>
+              </ul>
+              <p><strong>Rules:</strong> Irish English, sentence case, no exclamation marks, no emoji. "We" is the team doing the work; "you" is the homeowner. "Q3" when it speaks, "Q3 Interiors" on first mention, in titles and in the footer. A headline is eight words or fewer.</p>
+              <p><strong>Never:</strong> quality, professional, premium (as a claim), luxury, bespoke, stunning, dream, transform, hassle-free, stress-free, trusted, leading, cheapest, save, guarantee, a named competitor.</p>
+            </div>
+            <div class="pj-table-wrap" style="margin-top: 12px">
+              <table class="pj-table">
+                <caption class="pj-sr">The words and what they mean</caption>
+                <thead><tr><th scope="col">Word</th><th scope="col">Means</th><th scope="col">Not</th></tr></thead>
+                <tbody>
+                  <tr><td>Enquiry</td><td>What a homeowner sends before booking</td><td>Lead, request</td></tr>
+                  <tr><td>Call · Site visit</td><td>The two appointments, both free</td><td>Consultation, assessment</td></tr>
+                  <tr><td>Estimate</td><td>A price range, VAT included. Never something to accept</td><td>Estimated range, indicative</td></tr>
+                  <tr><td>Quote</td><td>One price for an agreed scope, with what is in and out and a good-until date. The only thing a customer accepts</td><td>Formal quote, full quote, quotation</td></tr>
+                  <tr><td>Guide price</td><td>The calculator's and the guides' figures. Never called an estimate or a quote</td><td>Our price, estimate</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pj-prose" style="margin-top: 12px">
+              <p><strong>By surface:</strong> the website and booking site are quiet and helpful, labels say exactly what to enter, buttons say what happens next ("Send enquiry &amp; see times", "Book call · Fri 27 Nov, 10:30"). Emails read as a note from the person who is coming. The staff console uses plain labels and no personality.</p>
+            </div>
+          </section>
+
+          <section class="pj-section" id="colour" aria-labelledby="colour-h">
+            <h3 class="pj-h3" id="colour-h">Colour</h3>
+            <p class="pj-muted" style="margin: 0 0 16px; max-width: 70ch">
+              All three codebases share one set of roles from the brand guide (black and white
+              wordmark, version 2.0), named by role, never by colour. Where a surface adds to it,
+              that column says so. Light only: a phone in dark mode still gets white.
+            </p>
+            <div class="pj-cols pj-cols--3">
+              <div>
+                <p class="pj-col-title">Website</p>
+                <div class="q3 q3-stage">
+                  <div class="q3-swatches">
+                    <div class="q3-swatch"><i style="background: #000000"></i><b>action #000000</b><small>Buttons, links, focus. 21:1</small></div>
+                    <div class="q3-swatch"><i style="background: #2b2b2b"></i><b>action-hover #2B2B2B</b><small>A black button on hover</small></div>
+                    <div class="q3-swatch"><i style="background: #171717"></i><b>ink #171717</b><small>Text and headings. 17.9:1</small></div>
+                    <div class="q3-swatch"><i style="background: #555555"></i><b>muted #555555</b><small>Hints, captions. 7.5:1</small></div>
+                    <div class="q3-swatch"><i style="background: #f5f5f5"></i><b>soft #F5F5F5</b><small>Occasional section background</small></div>
+                    <div class="q3-swatch"><i style="background: #767676"></i><b>edge #767676</b><small>Field and option edges. 4.5:1</small></div>
+                    <div class="q3-swatch"><i style="background: #d4d4d4"></i><b>rule #D4D4D4</b><small>Dividers</small></div>
+                    <div class="q3-swatch"><i style="background: #bdbdbd"></i><b>#BDBDBD</b><small>"Typical in Ireland" bar only</small></div>
+                    <div class="q3-swatch"><i style="background: #e6e6e6"></i><b>on-panel-hover #E6E6E6</b><small>White button on black, hover</small></div>
+                  </div>
+                </div>
+                <p class="pj-col-note">No error colour: a problem is a 2 px ink box with the instruction. Black panels carry white text and buttons.</p>
+              </div>
+              <div>
+                <p class="pj-col-title">Booking site and staff console</p>
+                <div class="q3 q3-stage">
+                  <div class="q3-swatches">
+                    <div class="q3-swatch"><i style="background: #000000"></i><b>action · primary</b><small>The same roles, mapped onto shadcn</small></div>
+                    <div class="q3-swatch"><i style="background: #171717"></i><b>ink · foreground</b><small>Text</small></div>
+                    <div class="q3-swatch"><i style="background: #555555"></i><b>muted-foreground</b><small>Hints and second lines</small></div>
+                    <div class="q3-swatch"><i style="background: #f5f5f5"></i><b>soft · secondary, muted</b><small>Hover rows, boxes</small></div>
+                    <div class="q3-swatch"><i style="background: #767676"></i><b>edge · input</b><small>Field edges</small></div>
+                    <div class="q3-swatch"><i style="background: #d4d4d4"></i><b>rule · border</b><small>Dividers, quiet chips</small></div>
+                    <div class="q3-swatch"><i style="background: #943b30"></i><b>error · destructive #943B30</b><small>Errors, with a written instruction</small></div>
+                  </div>
+                </div>
+                <p class="pj-col-note">Adds red for errors on purpose, so an error never looks like a black action or the focus ring. Status colours that carry meaning (badges) stay.</p>
+              </div>
+              <div>
+                <p class="pj-col-title">Q3 Estimates</p>
+                <div class="q3 q3-stage">
+                  <div class="q3-swatches">
+                    <div class="q3-swatch"><i style="background: #000000"></i><b>action, ink, muted…</b><small>The same roles as the booking site</small></div>
+                    <div class="q3-swatch"><i style="background: #943b30"></i><b>error #943B30</b><small>Errors</small></div>
+                    <div class="q3-swatch"><i style="background: #98bd88"></i><b>ring green #98BD88</b><small>Credit ring, plenty left</small></div>
+                    <div class="q3-swatch"><i style="background: #d6b273"></i><b>ring amber #D6B273</b><small>Credit ring, running low</small></div>
+                    <div class="q3-swatch"><i style="background: #d27f7f"></i><b>ring red #D27F7F</b><small>Credit ring, nearly out</small></div>
+                  </div>
+                </div>
+                <p class="pj-col-note">Adds three muted hues for the credit ring only. The number is always shown, so colour is never the only signal.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="pj-section" id="type" aria-labelledby="type-h">
+            <h3 class="pj-h3" id="type-h">Type</h3>
+            <p class="pj-muted" style="margin: 0 0 12px; max-width: 70ch">Roboto 400, 500 and 700, self-hosted with a system fallback. Headings 500, body 400, 700 only for selective emphasis. Sentence case, left aligned, about 64 characters a line. Sizes grow from phone to desktop.</p>
+            <div class="q3 q3-stage">
+              <div class="q3-col" style="gap: 20px">
+                <div><p class="q3-state-label">display · 36 → 64 px · 1.08</p><p class="q3-display">Your renovation. One team.</p></div>
+                <div><p class="q3-state-label">section · 28 → 40 px · 1.15</p><p class="q3-section">Bathrooms like this typically cost</p></div>
+                <div><p class="q3-state-label">title · 22 → 26 px · 1.25</p><p class="q3-title">How we keep the price down</p></div>
+                <div><p class="q3-state-label">body · 16 → 18 px · 1.55</p><p class="q3-body">We plan the work so each trade comes in when the job is ready for them, and nobody is paid to wait.</p></div>
+                <div><p class="q3-state-label">label, button · 16 px · 500</p><p class="q3-medium">Town or Eircode</p></div>
+                <div><p class="q3-state-label">hint, caption · 14 px</p><p class="q3-sm q3-muted">No tape? One long stride is about a metre.</p></div>
+                <div><p class="q3-state-label">eyebrow · 13 px · 500 · uppercase</p><p class="q3-eyebrow">Guides</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pj-section" id="spacing" aria-labelledby="spacing-h">
+            <h3 class="pj-h3" id="spacing-h">Spacing and layout</h3>
+            <div class="pj-table-wrap">
+              <table class="pj-table">
+                <caption class="pj-sr">Spacing and layout values</caption>
+                <tbody>
+                  <tr><th scope="row">Spacing scale</th><td>4, 8, 12, 16, 24, 32, 48, 64, 96 px. 8 px from label to field, 24 px between field groups.</td></tr>
+                  <tr><th scope="row">Widths</th><td>Page 1,200 px. Form column 640 px. Prose 64 characters.</td></tr>
+                  <tr><th scope="row">Gutters</th><td>Website 24 px on phones; booking forms 24 px; 40 px on wide screens. 48 to 96 px between major sections.</td></tr>
+                  <tr><th scope="row">Controls</th><td>48 px high (buttons, fields, chips, ticks). Sheet rows 56 px. List rows at least 64 px.</td></tr>
+                  <tr><th scope="row">Corners</th><td>4 px on controls. Chips and due dates fully round. Photos square-edged.</td></tr>
+                  <tr><th scope="row">Columns</th><td>One column first. Two from 768 px where both fit. The staff enquiry page has a sticky left column from 1,024 px; below that its action bar is fixed to the bottom.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="pj-section" id="a11y" aria-labelledby="a11y-h">
+            <h3 class="pj-h3" id="a11y-h">Accessibility</h3>
+            <div class="pj-prose">
+              <ul>
+                <li>WCAG 2.2 AA on every surface. Text 4.5:1, large text and control edges 3:1.</li>
+                <li>Focus is a 3 px black outline with a 3 px offset; white on black panels. It wins over every component's own focus style.</li>
+                <li>Targets at least 48 × 48 px; sheet rows 56 px.</li>
+                <li>Every field has a visible label. Hints and errors are tied to the field; an error is written beside it with <code>role="alert"</code>, and the first invalid field takes focus.</li>
+                <li>Anything that changes on its own (booking status, a saved draft) is announced through one live region.</li>
+                <li>Focus moves to each new step's heading, into a sheet and back out to the button that opened it.</li>
+                <li>A fixed bar never hides the focused element: the page pads its bottom and sets <code>scroll-padding-bottom</code>.</li>
+                <li>Reduced motion turns off slides and transitions. 320 px with 200 % text must still work.</li>
+              </ul>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================================================================================ -->
+        <!-- PART 2: COMPONENTS                                                               -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="components" aria-labelledby="components-h">
+          <header>
+            <span class="pj-part-no">Part 2</span>
+            <h2 class="pj-h2" id="components-h">Components</h2>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Each one is rebuilt from the real class values and works as it does in the product. Try them. Where the product needs its backend, the component says what is different.</p>
+          </header>
+
+          <!-- WEBSITE ---------------------------------------------------------------------- -->
+          <div class="pj-group" id="g-website">
+            <h3 class="pj-h3">Website</h3>
+            <p class="pj-muted pj-small" style="margin: 0">q3interiors.ie: Astro, static, Tailwind tokens in <code class="pj-code">src/styles/global.css</code>.</p>
+
+            <section class="pj-comp" id="c-buttons" data-comment-section="component/buttons">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Buttons and links</h4>
+                <p>The filled button, the outlined button, the quiet link and the text link.</p>
+                <p class="pj-comp-where">every page of every surface</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-col" style="gap: 20px">
+                  <div class="q3-row">
+                    <button class="q3-btn" type="button">See the typical price</button>
+                    <button class="q3-btn q3-btn--secondary" type="button">Back</button>
+                    <button class="q3-quiet-link" type="button">Or book a site visit</button>
+                    <a class="q3-link" href="#c-buttons">How we use them</a>
+                  </div>
+                  <div>
+                    <p class="q3-state-label">States</p>
+                    <div class="q3-row" style="margin-top: 8px">
+                      <span class="q3-btn">Default</span>
+                      <span class="q3-btn is-hover">Hover</span>
+                      <span class="q3-btn is-focus">Focus</span>
+                      <span class="q3-btn q3-btn--secondary is-hover">Secondary hover</span>
+                      <button class="q3-btn q3-btn--secondary" type="button" disabled>Disabled</button>
+                      <span class="q3-btn" aria-busy="true">Confirming your appointment…</span>
+                    </div>
+                  </div>
+                  <div class="q3-on-panel q3-panel-box">
+                    <p class="q3-state-label" style="color: #e6e6e6">On a black panel</p>
+                    <div class="q3-row" style="margin-top: 8px">
+                      <button class="q3-btn" type="button">Book a free call</button>
+                      <span class="q3-btn is-hover">Hover</span>
+                      <span class="q3-btn is-focus">Focus</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>One filled button per screen: the next step. Everything else is outlined or a link.</li>
+                  <li>48 px high, 24 px side padding, 4 px corners, 16 px medium text.</li>
+                  <li>The label says what happens: "Book call · Fri 27 Nov, 10:30", not "Submit".</li>
+                  <li>Back is quieter than the forward action.</li>
+                  <li>On black, the button turns white with black text.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Hover: filled goes to #2B2B2B; outlined underlines.</li>
+                  <li>Focus: 3 px black ring, 3 px off (white on black).</li>
+                  <li>Disabled (outlined only): grey edge and text.</li>
+                  <li>Busy: the label changes to what is happening.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-booking-choices" data-comment-section="component/booking-choices">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Booking choices</h4>
+                <p>The two ways into booking: a call and a site visit, each with its length and a hint.</p>
+                <p class="pj-comp-where">home page, Our work, each project page, the black footer panel</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="pj-cols pj-cols--2">
+                  <div class="q3-col">
+                    <ul class="q3-choices">
+                      <li><a class="q3-choice q3-choice--filled" href="#c-booking-choices"><span><span class="q3-choice-name">Phone call · 20 minutes</span><span class="q3-choice-hint">We ring you at a time you pick and talk through your plans.</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" /></svg></a></li>
+                      <li><a class="q3-choice" href="#c-booking-choices"><span><span class="q3-choice-name">Site visit · 60 minutes</span><span class="q3-choice-hint">We come out, look at the space and measure up for an estimate.</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" /></svg></a></li>
+                    </ul>
+                    <p class="q3-medium">Both are free. You can change or cancel the time online.</p>
+                  </div>
+                  <div class="q3-on-panel q3-panel-box q3-col">
+                    <ul class="q3-choices">
+                      <li><a class="q3-choice q3-choice--filled" href="#c-booking-choices"><span><span class="q3-choice-name">Phone call · 20 minutes</span><span class="q3-choice-hint">We ring you at a time you pick and talk through your plans.</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" /></svg></a></li>
+                      <li><a class="q3-choice" href="#c-booking-choices"><span><span class="q3-choice-name">Site visit · 60 minutes</span><span class="q3-choice-hint">We come out, look at the space and measure up for an estimate.</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" /></svg></a></li>
+                    </ul>
+                    <p class="q3-medium">Both are free. You can change or cancel the time online.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>The call is first and filled; the visit is outlined.</li>
+                  <li>Each tile is one link, at least 64 px high, with the length in minutes.</li>
+                  <li>Links carry only the appointment, the project and the campaign tags. Never names, contact details or the figure.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Hover: filled darkens; outlined takes the soft grey.</li>
+                  <li>On black: the filled tile turns white.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the links here stay on this page instead of opening the booking site.</p>
+            </section>
+
+            <section class="pj-comp" id="c-website-fields" data-comment-section="component/website-fields">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Fields and the problem box</h4>
+                <p>The website's own field, the select, and how it shows a problem without red.</p>
+                <p class="pj-comp-where">price calculator (own size, several rooms)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-col q3-form-col" style="gap: 20px">
+                  <div class="q3-field-group" style="max-width: 20rem">
+                    <label class="q3-label" for="wf-area">Floor area in m²</label>
+                    <input class="q3-input" id="wf-area" inputmode="decimal" value="140" />
+                    <p class="q3-hint">Between 30 and 600 m². It is on your BER certificate.</p>
+                  </div>
+                  <div class="q3-field-group" style="max-width: 20rem">
+                    <label class="q3-label" for="wf-size">Size of each: bathroom</label>
+                    <select class="q3-input" id="wf-size"><option>Small, about 3 m²</option><option selected>Typical, about 5 m²</option><option>Large, about 8 m²</option></select>
+                  </div>
+                  <div class="q3-problem" role="alert">
+                    <p class="q3-medium">Something went wrong</p>
+                    <p>We could not work out the price just now. Your answers are kept. Please try again.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Label above, hint below, 48 px field, 1 px edge, 16 px text so phones do not zoom.</li>
+                  <li>A problem is a box with a 2 px ink edge, a short title and what to do next. Answers are kept.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Default, focus (3 px ring), problem box with Try again.</li>
+                  <li>Slow or failed call: the same box; rate limited: "Please try again in a while."</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-option-cards" data-comment-section="component/option-cards">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Calculator option cards</h4>
+                <p>Step 1: what kind of job. A card per choice, a native radio inside.</p>
+                <p class="pj-comp-where">price calculator, step 1 (and the whole-home level in step 3)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-col q3-form-col" style="gap: 24px">
+                  <div class="q3-step-head"><p class="q3-sm q3-muted">Step 1 of 3</p><p class="q3-section" tabindex="-1">What are you planning?</p></div>
+                  <fieldset class="q3-col"><legend class="q3-sr">The job</legend>
+                    <label class="q3-card"><input type="radio" name="oc" checked /><span class="q3-lg q3-medium">Bathroom</span><span class="q3-muted">Also an en suite or a downstairs toilet</span></label>
+                    <label class="q3-card"><input type="radio" name="oc" /><span class="q3-lg q3-medium">Kitchen</span></label>
+                    <label class="q3-card"><input type="radio" name="oc" /><span class="q3-lg q3-medium">Whole home renovation</span></label>
+                    <label class="q3-card"><input type="radio" name="oc" /><span class="q3-lg q3-medium">Several rooms</span></label>
+                  </fieldset>
+                  <div><p class="q3-state-label">Compact, when there are more than five choices</p>
+                    <fieldset class="q3-col" style="gap: 8px; margin-top: 8px"><legend class="q3-sr">The job, compact</legend>
+                      <label class="q3-card q3-card--compact"><input type="radio" name="occ" /><span class="q3-medium">Extension</span><span class="q3-sm q3-muted">New floor area added to the house</span></label>
+                      <label class="q3-card q3-card--compact"><input type="radio" name="occ" checked /><span class="q3-medium">Attic conversion</span></label>
+                      <label class="q3-card q3-card--compact"><input type="radio" name="occ" /><span class="q3-medium">Garage conversion</span></label>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Choices come from the backend's config, in its order. One column.</li>
+                  <li>Compact cards (48 px) once there are more than five, so eight fit a phone.</li>
+                  <li>Focus moves to the step's heading when a step opens.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Default: 1 px edge. Hover: ink edge.</li>
+                  <li>Chosen: 2 px ink edge. Focus: 3 px ring round the card.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-size-presets" data-comment-section="component/size-presets">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Size presets</h4>
+                <p>Step 2: three typical sizes, or the room's own measurements.</p>
+                <p class="pj-comp-where">price calculator, step 2</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="sizes">
+                <div class="q3-col q3-form-col" style="gap: 24px">
+                  <div class="q3-step-head"><p class="q3-sm q3-muted">Step 2 of 3</p><p class="q3-section">How big is the bathroom?</p></div>
+                  <fieldset class="q3-col"><legend class="q3-sr">Size</legend>
+                    <label class="q3-card"><input type="radio" name="sz" /><span class="q3-lg q3-medium">Small</span><span class="q3-muted">About 3 m²</span></label>
+                    <label class="q3-card"><input type="radio" name="sz" checked /><span class="q3-lg q3-medium">Typical</span><span class="q3-muted">About 5 m²</span></label>
+                    <label class="q3-card"><input type="radio" name="sz" /><span class="q3-lg q3-medium">Large</span><span class="q3-muted">About 8 m²</span></label>
+                  </fieldset>
+                  <div class="q3-col">
+                    <button class="q3-quiet-link" type="button" aria-expanded="false" aria-controls="own-size" data-own-toggle>Use my own size</button>
+                    <div id="own-size" class="q3-col" data-own hidden>
+                      <div class="q3-row" style="align-items: flex-end; flex-wrap: nowrap">
+                        <div class="q3-field-group" style="flex: 1; min-width: 0"><label class="q3-label" for="sz-w">Width in metres</label><input class="q3-input" id="sz-w" inputmode="decimal" data-w /></div>
+                        <span aria-hidden="true" style="padding-bottom: 12px">×</span>
+                        <div class="q3-field-group" style="flex: 1; min-width: 0"><label class="q3-label" for="sz-l">Length in metres</label><input class="q3-input" id="sz-l" inputmode="decimal" data-l /></div>
+                      </div>
+                      <p class="q3-muted" data-area aria-live="polite"></p>
+                      <p class="q3-sm q3-muted">No tape? One long stride is about a metre.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Sizes and their m² come from the config. "Typical" is the middle.</li>
+                  <li>Own size is width × length, shown as an area as they type.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Preset chosen; own size open (preset ignored); a size outside the room's limits shows the problem box.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-part-toggles" data-comment-section="component/part-toggles">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Part toggles</h4>
+                <p>Step 3: what the job includes. Every usual part starts on; tap any not needed.</p>
+                <p class="pj-comp-where">price calculator, step 3</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="parts">
+                <div class="q3-col q3-form-col" style="gap: 24px">
+                  <div class="q3-step-head"><p class="q3-sm q3-muted">Step 3 of 3</p><p class="q3-section">What does the job include?</p></div>
+                  <p>A typical bathroom job includes all of these. Tap any you don’t need.</p>
+                  <fieldset class="q3-col"><legend class="q3-sr">Bathroom</legend>
+                    <div class="q3-chips">
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Strip out the old room</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Plumbing</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>New suite and fittings</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Electrics and lighting</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Wall tiles</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Floor tiles</span></label>
+                      <label class="q3-chip"><input type="checkbox" checked /><span aria-hidden="true" data-mark>✓</span><span>Decorating</span></label>
+                    </div>
+                  </fieldset>
+                  <p class="q3-muted">Summary: a typical bathroom of about 5 m², with <span data-count></span>.</p>
+                  <button class="q3-btn" type="button" style="align-self: flex-start">See the typical price</button>
+                  <p class="q3-sm q3-muted">We save your answers and the range we show, without your name. If you book a call, we'll see them. <a class="q3-link" href="#c-part-toggles">How we use them</a></p>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Parts and their default come from the config. A one-part job skips this step.</li>
+                  <li>The mark is ✓ when on and + when off; the checkbox carries the state for screen readers.</li>
+                  <li>The line under the button is fixed wording from the brief.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>On: filled ink pill, white text. Off: 1 px edge, ink text.</li>
+                  <li>Focus: 3 px ring round the pill.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the last two parts' names are illustrative; the live list comes from the backend.</p>
+            </section>
+
+            <section class="pj-comp" id="c-room-counter" data-comment-section="component/room-counter">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Room counter</h4>
+                <p>Several rooms: how many of each, up to eight in all, and a size once one is counted.</p>
+                <p class="pj-comp-where">price calculator, step 2 for several rooms</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="rooms">
+                <div class="q3-col q3-form-col" style="gap: 16px">
+                  <p class="q3-section">Which rooms?</p>
+                  <p class="q3-muted">Up to 8 rooms. <span data-total aria-live="polite"></span></p>
+                  <ul>
+                    <li class="q3-room-row" data-room>
+                      <div class="q3-row" style="justify-content: space-between; flex-wrap: nowrap"><span class="q3-lg q3-medium">Bathroom</span>
+                        <div class="q3-counter"><button class="q3-btn q3-btn--secondary q3-btn--square" type="button" aria-label="One less: bathroom" data-less>−</button><output aria-live="polite">1</output><button class="q3-btn q3-btn--secondary q3-btn--square" type="button" aria-label="One more: bathroom" data-more>+</button></div></div>
+                      <div class="q3-field-group" data-size><label class="q3-sm q3-muted" for="rc-b">Size of each: bathroom</label><select class="q3-input" id="rc-b"><option>Small, about 3 m²</option><option selected>Typical, about 5 m²</option><option>Large, about 8 m²</option></select></div>
+                    </li>
+                    <li class="q3-room-row" data-room>
+                      <div class="q3-row" style="justify-content: space-between; flex-wrap: nowrap"><span class="q3-lg q3-medium">Bedroom</span>
+                        <div class="q3-counter"><button class="q3-btn q3-btn--secondary q3-btn--square" type="button" aria-label="One less: bedroom" data-less>−</button><output aria-live="polite">0</output><button class="q3-btn q3-btn--secondary q3-btn--square" type="button" aria-label="One more: bedroom" data-more>+</button></div></div>
+                      <div class="q3-field-group" data-size hidden><label class="q3-sm q3-muted" for="rc-r">Size of each: bedroom</label><select class="q3-input" id="rc-r"><option>Small, about 9 m²</option><option selected>Typical, about 12 m²</option><option>Large, about 16 m²</option></select></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Minus and plus are 48 px outlined buttons named "One less: …", "One more: …".</li>
+                  <li>The size select appears only for a counted room.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Minus disabled at 0; every plus disabled at 8 rooms in all.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">bedroom sizes here are illustrative.</p>
+            </section>
+
+            <section class="pj-comp" id="c-comparison" data-comment-section="component/comparison">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Price comparison</h4>
+                <p>"Typical in Ireland" and "Typical with Q3" on one shared scale. Move the sliders to see the bars move.</p>
+                <p class="pj-comp-where">price calculator result, every guide with a figure</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="compare">
+                <div class="q3-col" style="gap: 24px">
+                  <div data-with class="q3-col" style="gap: 16px; max-width: 40rem">
+                    <p class="q3-section">Bathrooms like this typically cost</p>
+                    <div class="q3-compare">
+                      <div class="q3-compare-row">
+                        <div class="q3-compare-line"><p class="q3-muted">Typical in Ireland</p><p class="q3-title q3-muted" data-value="industry"></p></div>
+                        <div class="q3-track" aria-hidden="true"><span class="q3-bar" data-bar="industry"></span></div>
+                      </div>
+                      <div class="q3-compare-row">
+                        <div class="q3-compare-line"><p>Typical with Q3</p><p class="q3-section" data-value="q3"></p></div>
+                        <div class="q3-track" aria-hidden="true"><span class="q3-bar q3-bar--q3" data-bar="q3"></span></div>
+                      </div>
+                    </div>
+                    <p>Both are for the same job, to the same standard. VAT included.</p>
+                    <p class="q3-title" data-why></p>
+                  </div>
+                  <div data-without hidden class="q3-col" style="max-width: 40rem">
+                    <p class="q3-section">Bathrooms like this typically cost</p>
+                    <div class="q3-result-box"><p class="q3-section" data-single></p><p class="q3-medium">VAT included</p><p class="q3-muted">A typical bathroom of about 5 m², with all usual parts</p></div>
+                  </div>
+                  <fieldset class="q3-col" style="gap: 10px; padding: 16px; background: #f5f5f5; border-radius: 4px">
+                    <legend class="q3-state-label" style="padding: 0 4px">Try it: the two ranges</legend>
+                    <label class="q3-col" style="gap: 2px"><span class="q3-sm">Typical in Ireland, low: <output data-k="il"></output></span><input type="range" min="2000" max="40000" step="500" value="9500" data-k="il" /></label>
+                    <label class="q3-col" style="gap: 2px"><span class="q3-sm">Typical in Ireland, high: <output data-k="ih"></output></span><input type="range" min="2000" max="40000" step="500" value="13500" data-k="ih" /></label>
+                    <label class="q3-col" style="gap: 2px"><span class="q3-sm">Typical with Q3, low: <output data-k="ql"></output></span><input type="range" min="2000" max="40000" step="500" value="9000" data-k="ql" /></label>
+                    <label class="q3-col" style="gap: 2px"><span class="q3-sm">Typical with Q3, high: <output data-k="qh"></output></span><input type="range" min="2000" max="40000" step="500" value="13000" data-k="qh" /></label>
+                    <label class="q3-row" style="gap: 8px"><input type="checkbox" data-switch /> <span class="q3-sm">Comparison switched off (single range)</span></label>
+                    <button class="q3-btn q3-btn--secondary" type="button" data-reset style="align-self: flex-start">Reset to the bathroom guide</button>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>The scale covers both ranges with a margin of a quarter of their combined spread each side, so a small difference looks small and an overlap is drawn as it is.</li>
+                  <li>The bars are hidden from screen readers; the labels and figures carry the meaning. No axis numbers.</li>
+                  <li>Ireland first, muted with a grey bar; Q3 second, larger, ink with a black bar.</li>
+                  <li>Never a percentage, a euro difference, "save", "cheapest" or "guarantee".</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Different ranges: heading "How we keep the price down".</li>
+                  <li>Equal ranges: "How we run your job".</li>
+                  <li>Comparison switched off in the backend: one boxed range, no comparison words.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the starting figures are the published bathroom guide on q3interiors.ie; the product gets both ranges from the backend.</p>
+            </section>
+
+            <section class="pj-comp" id="c-part-by-part" data-comment-section="component/part-by-part">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Part by part</h4>
+                <p>Under the result: what each part typically costs, each rounded on its own.</p>
+                <p class="pj-comp-where">price calculator result (room by room for several rooms)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <section class="q3-col" style="max-width: 40rem" aria-labelledby="pbp-h">
+                  <h3 class="q3-title" id="pbp-h">With Q3, part by part</h3>
+                  <p class="q3-sm q3-muted">Each part is rounded on its own, so the parts will not add up exactly to the range.</p>
+                  <dl class="q3-parts">
+                    <div><dt>Strip out the old room</dt><dd>€650 to €950</dd></div>
+                    <div><dt>Plumbing</dt><dd>€1,600 to €2,300</dd></div>
+                    <div><dt>New suite and fittings</dt><dd>€2,400 to €3,500</dd></div>
+                    <div><dt>Electrics and lighting</dt><dd>€700 to €1,000</dd></div>
+                    <div><dt>Wall tiles</dt><dd>€1,900 to €2,700</dd></div>
+                  </dl>
+                  <h3 class="q3-title" style="margin-top: 16px">What moves it</h3>
+                  <ul class="q3-bullets"><li>The fittings you choose</li><li>Moving the toilet or shower</li><li>Access, parking and how far materials have to travel</li></ul>
+                </section>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Never presented as a sum; the line above says so every time.</li>
+                  <li>A one-part job is not broken down.</li>
+                  <li>Heading "With Q3, part by part" with the comparison on; "What each part typically costs" without.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>One room: parts. Several rooms: a line per room, then its parts.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">these figures are made up for the layout. Real figures come from the backend and are never written into the website.</p>
+            </section>
+
+            <section class="pj-comp" id="c-guide-price" data-comment-section="component/guide-price">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Guide post price block</h4>
+                <p>The answer box in a guide: the case, the two ranges, the same-job line, the guide line, and how Q3 keeps the price down.</p>
+                <p class="pj-comp-where">Guides at /costs/ with a figure</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-col" style="gap: 16px; max-width: 40rem">
+                  <p class="q3-eyebrow">Guides</p>
+                  <p class="q3-section">How much does a bathroom renovation cost in Ireland?</p>
+                  <div class="q3-col">
+                    <p class="q3-medium">A typical bathroom of about 5 m², with all seven usual parts</p>
+                    <div class="q3-compare">
+                      <div class="q3-compare-row"><div class="q3-compare-line"><p class="q3-muted">Typical in Ireland</p><p class="q3-title q3-muted">€9,500 to €13,500</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar" style="left: 25%; width: 44.4%"></span></div></div>
+                      <div class="q3-compare-row"><div class="q3-compare-line"><p>Typical with Q3</p><p class="q3-section">€9,000 to €13,000</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar q3-bar--q3" style="left: 19.4%; width: 44.4%"></span></div></div>
+                    </div>
+                  </div>
+                  <p>Both are for the same job, to the same standard. VAT included.</p>
+                  <p class="q3-sm q3-muted">Guide prices, checked December 2026. Neither is our price for your job: most jobs need a site visit before we can price them.</p>
+                  <div class="q3-col" style="gap: 0">
+                    <h3 class="q3-title" style="padding-bottom: 12px">How we keep the price down</h3>
+                    <div class="q3-why-item"><span class="q3-medium">Labour</span><span class="q3-muted">We plan the work so each trade comes in when the job is ready for them, and nobody is paid to wait.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Materials</span><span class="q3-muted">We order what your job needs, when it needs it, so less is wasted or sent back.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Running the job</span><span class="q3-muted">One person runs your job from the first visit to the finish, to one plan.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Right first time</span><span class="q3-muted">We check each stage before the next one starts, so nothing has to be done twice.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Figures live in one data file, never in the post's words. Each pair is one live calculation.</li>
+                  <li>Two jobs in one post: each on its own scale, never added together.</li>
+                  <li>The four lines are facts Chris confirmed; change them only with him.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>One job; two separate jobs; a figure with no industry range (Q3's range alone, single guide line).</li>
+                </ul></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- BOOKING SITE ----------------------------------------------------------------- -->
+          <div class="pj-group" id="g-booking">
+            <h3 class="pj-h3">Booking site</h3>
+            <p class="pj-muted pj-small" style="margin: 0">book.q3interiors.ie: React, shadcn components on the same tokens, errors in red.</p>
+
+            <section class="pj-comp" id="c-booking-fields" data-comment-section="component/booking-fields">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Form fields with errors</h4>
+                <p>Label, field, and the error written beside it. Press the button with fields empty to see the errors.</p>
+                <p class="pj-comp-where">Project and Details steps, help us prepare, staff forms</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="fields">
+                <form class="q3-col q3-form-col" style="gap: 24px" novalidate>
+                  <div class="q3-field-group"><label class="q3-label" for="ff-name">Your name</label><input class="q3-input" id="ff-name" name="name" autocomplete="name" aria-describedby="ff-name-error" /><p class="q3-error" id="ff-name-error" role="alert"></p></div>
+                  <div class="q3-field-group"><label class="q3-label" for="ff-email">Email</label><input class="q3-input" id="ff-email" name="email" type="email" autocomplete="email" aria-describedby="ff-email-error" /><p class="q3-error" id="ff-email-error" role="alert"></p></div>
+                  <div class="q3-field-group"><label class="q3-label" for="ff-phone">Number we should ring</label><input class="q3-input" id="ff-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="ff-phone-error" /><p class="q3-error" id="ff-phone-error" role="alert"></p></div>
+                  <div class="q3-field-group"><label class="q3-label" for="ff-loc">Town or Eircode</label><input class="q3-input" id="ff-loc" name="location" aria-describedby="ff-loc-error" /><p class="q3-error" id="ff-loc-error" role="alert"></p></div>
+                  <button class="q3-btn q3-btn--block" type="submit">Send enquiry &amp; see times</button>
+                  <p class="q3-sm" data-done aria-live="polite"></p>
+                </form>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Every field has a visible label; phone wording follows the route ("Number we should ring", "Number we can ring on arrival").</li>
+                  <li>Errors are red, beside the field, and say what to do. The first invalid field takes focus.</li>
+                  <li>A failed save keeps the answers and the button says "Try again".</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Empty, filled, focus, invalid (red edge and message), fixed as they type.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">nothing is sent; the line under the button says what the product would do.</p>
+            </section>
+
+            <section class="pj-comp" id="c-booking-steps" data-comment-section="component/booking-steps">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Booking form steps</h4>
+                <p>Project, Details, Time, then the booked page. Walk through it.</p>
+                <p class="pj-comp-where">book.q3interiors.ie after "Phone call" (the visit is the same with an address)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="booking">
+                <div class="q3-form-col">
+                  <form novalidate>
+                    <div class="q3-col" style="gap: 24px" data-step="project">
+                      <ol class="q3-progress-bar" aria-label="Progress"><li aria-current="step">Project</li><li>Details</li><li>Time</li></ol>
+                      <div class="q3-step-head"><h3 class="q3-section" tabindex="-1">What work are you planning?</h3><p class="q3-muted">Phone call · 20 minutes, free.</p><button class="q3-quiet-link" type="button" style="align-self: flex-start; min-height: 32px">Switch to a site visit</button></div>
+                      <fieldset class="q3-col" style="gap: 8px"><legend class="q3-label" style="margin-bottom: 8px">Project type</legend>
+                        <label class="q3-pick"><input type="radio" name="project" value="kitchen" data-label="Kitchen" /><span>Kitchen</span></label>
+                        <div class="q3-field-group" data-follow="kitchen" hidden style="padding: 4px 0 8px 16px"><label class="q3-label" for="bk-layout">The layout <span class="q3-muted" style="font-weight: 400">(optional)</span></label><select class="q3-input" id="bk-layout"><option>Keeping the layout</option><option>Changing the layout</option><option>I’d like some guidance</option></select></div>
+                        <label class="q3-pick"><input type="radio" name="project" value="bathroom" data-label="Bathroom" /><span>Bathroom</span></label>
+                        <label class="q3-pick"><input type="radio" name="project" value="several" data-label="Several rooms" /><span>Several rooms</span></label>
+                        <label class="q3-pick"><input type="radio" name="project" value="whole" data-label="Whole home renovation" /><span>Whole home renovation</span></label>
+                        <label class="q3-pick"><input type="radio" name="project" value="workplace" data-label="Workplace fit-out" /><span>Workplace fit-out</span></label>
+                        <label class="q3-pick"><input type="radio" name="project" value="other" data-label="Something else" /><span>Something else</span></label>
+                        <p class="q3-error" id="bk-project-error" role="alert"></p>
+                      </fieldset>
+                      <div class="q3-field-group"><label class="q3-label" for="bk-town">Town or Eircode</label><input class="q3-input" id="bk-town" aria-describedby="bk-town-error" /><p class="q3-error" id="bk-town-error" role="alert"></p></div>
+                      <button class="q3-btn q3-btn--block" type="button" data-go="details">Continue to your details</button>
+                    </div>
+
+                    <div class="q3-col" style="gap: 24px" data-step="details" hidden>
+                      <ol class="q3-progress-bar" aria-label="Progress"><li class="is-done">Project</li><li aria-current="step">Details</li><li>Time</li></ol>
+                      <button class="q3-back" type="button" data-go="project"><span aria-hidden="true">‹</span> Back</button>
+                      <h3 class="q3-section" tabindex="-1">How can we reach you?</h3>
+                      <div class="q3-recap"><span data-recap></span><button class="q3-quiet-link" type="button" data-go="project" style="min-height: 32px">Edit</button></div>
+                      <div class="q3-field-group"><label class="q3-label" for="bk-name">Your name</label><input class="q3-input" id="bk-name" autocomplete="name" aria-describedby="bk-name-error" /><p class="q3-error" id="bk-name-error" role="alert"></p></div>
+                      <div class="q3-field-group"><label class="q3-label" for="bk-email">Email</label><input class="q3-input" id="bk-email" type="email" autocomplete="email" aria-describedby="bk-email-error" /><p class="q3-error" id="bk-email-error" role="alert"></p></div>
+                      <div class="q3-field-group"><label class="q3-label" for="bk-phone">Number we should ring</label><input class="q3-input" id="bk-phone" type="tel" autocomplete="tel" aria-describedby="bk-phone-error" /><p class="q3-error" id="bk-phone-error" role="alert"></p></div>
+                      <button class="q3-btn q3-btn--block" type="button" data-go="time">Send enquiry &amp; see times</button>
+                    </div>
+
+                    <div class="q3-col" style="gap: 24px" data-step="time" hidden>
+                      <ol class="q3-progress-bar" aria-label="Progress"><li class="is-done">Project</li><li class="is-done">Details</li><li aria-current="step">Time</li></ol>
+                      <div class="q3-step-head"><h3 class="q3-section" tabindex="-1">Choose a time for your call</h3><p class="q3-sm q3-muted">Enquiry saved. Reference <span class="q3-mono">Q3-TEST01</span></p><p>Phone call · 20 minutes · Irish time</p></div>
+                      <fieldset class="q3-col" style="gap: 8px"><legend class="q3-label" style="margin-bottom: 8px">Suggested times</legend>
+                        <label class="q3-pick"><input type="radio" name="suggested" data-day="2026-12-14" data-time="09:00" /><span>Mon 14 Dec, 09:00</span></label>
+                        <label class="q3-pick"><input type="radio" name="suggested" data-day="2026-12-15" data-time="10:00" /><span>Tue 15 Dec, 10:00</span></label>
+                        <label class="q3-pick"><input type="radio" name="suggested" data-day="2026-12-16" data-time="09:30" /><span>Wed 16 Dec, 09:30</span></label>
+                      </fieldset>
+                      <button class="q3-btn q3-btn--secondary q3-btn--block" type="button" aria-expanded="false" data-more-times>See more times</button>
+                      <div data-picker hidden>
+                        <fieldset style="min-width: 0"><legend class="q3-legend">Day</legend><ul class="q3-days" data-days></ul></fieldset>
+                        <fieldset style="min-width: 0; margin-top: 24px"><legend class="q3-legend" data-time-legend></legend><div class="q3-times" data-times></div></fieldset>
+                      </div>
+                      <button class="q3-quiet-link q3-sm q3-muted" type="button" style="align-self: flex-start; font-weight: 400">None of these suit? Ask Q3 to contact me</button>
+                      <p data-ring-line style="padding-top: 16px; border-top: 1px solid #d4d4d4"></p>
+                      <button class="q3-btn q3-btn--block" type="button" data-book>Book call</button>
+                      <p class="q3-error" data-time-error role="alert"></p>
+                    </div>
+
+                    <div class="q3-col" style="gap: 20px" data-step="booked" hidden>
+                      <svg class="q3-tick" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3" /><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+                      <h3 class="q3-section" tabindex="-1">Your call is booked</h3>
+                      <div><p class="q3-title" data-when></p><p class="q3-muted">20 minutes · Irish time</p></div>
+                      <p data-who></p>
+                      <p class="q3-muted">Reference <span class="q3-mono">Q3-TEST01</span></p>
+                      <button class="q3-btn q3-btn--secondary q3-btn--block" type="button">Change time</button>
+                      <button class="q3-quiet-link" type="button" style="align-self: center">Cancel appointment</button>
+                      <button class="q3-quiet-link" type="button" data-restart style="align-self: center">Start the demo again</button>
+                    </div>
+                  </form>
+                  <output class="q3-sr" aria-live="polite" data-status></output>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Three screens and four forward actions to a booking. Answers are kept on Back and on errors.</li>
+                  <li>The follow-up question opens under its chosen card.</li>
+                  <li>The enquiry is saved before times are shown; the heading "Your call is booked" shows only once the diary has it.</li>
+                  <li>The step heading takes focus on each step.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Project, Details, Time, Confirming your appointment…, Booked.</li>
+                  <li>Slot taken: "That time has just been booked. Choose another time."</li>
+                  <li>No times: "Your enquiry is saved" and "Ask Q3 to contact me".</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">times are a sample week and nothing is saved; the product reads the diary and saves the enquiry at "Send enquiry &amp; see times".</p>
+            </section>
+
+            <section class="pj-comp" id="c-time-picker" data-comment-section="component/time-picker">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Time picker</h4>
+                <p>Days first, then the times on the chosen day. The button names the time it will book.</p>
+                <p class="pj-comp-where">booking site Time step and Change time; staff "Book the site visit" and "Book a call"</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="timepicker">
+                <div class="q3-form-col q3-col" style="gap: 24px">
+                  <fieldset style="min-width: 0"><legend class="q3-legend">Day</legend><ul class="q3-days" data-days></ul></fieldset>
+                  <fieldset style="min-width: 0"><legend class="q3-legend" data-time-legend></legend><div class="q3-times" data-times></div></fieldset>
+                  <button class="q3-btn q3-btn--block" type="button" data-book disabled>Choose a time</button>
+                  <p class="q3-sm q3-muted" data-status aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Day chips 64 × 64 px in a row that scrolls sideways inside itself, never the page.</li>
+                  <li>Times in three columns, 48 px, tabular figures. All in Irish time, and said so.</li>
+                  <li>A chosen day or time is filled: a state, not an action, carried by <code>aria-pressed</code>.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>No time chosen: button disabled, "Choose a time".</li>
+                  <li>Chosen: "Book call · Mon 14 Dec, 09:30".</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">sample times; the product shows the diary's free times.</p>
+            </section>
+
+            <section class="pj-comp" id="c-confirmation" data-comment-section="component/confirmation">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Confirmation</h4>
+                <p>The booked page: when, how long, who rings which number, the reference, and how to change it.</p>
+                <p class="pj-comp-where">booking site after booking; the confirmation email has the same order</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-form-col q3-col" style="gap: 20px">
+                  <svg class="q3-tick" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3" /><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+                  <p class="q3-section">Your call is booked</p>
+                  <div><p class="q3-title">Monday, 14 December, 09:00</p><p class="q3-muted">20 minutes · Irish time</p></div>
+                  <p>Pat will ring you on 087 000 0000.</p>
+                  <p class="q3-muted">Reference <span class="q3-mono">Q3-TEST01</span></p>
+                  <button class="q3-btn q3-btn--secondary q3-btn--block" type="button">Change time</button>
+                  <button class="q3-quiet-link" type="button" style="align-self: center">Cancel appointment</button>
+                  <div class="q3-soft-box q3-col"><p class="q3-title">Help us prepare (optional)</p><p>Photos of the space, a rough budget or when you would like the work to start help us make the most of your call.</p><button class="q3-btn q3-btn--secondary" type="button" style="align-self: flex-start">Help us prepare</button></div>
+                  <p class="q3-muted">We will email you a confirmation.</p>
+                  <div class="q3-soft-box"><p class="q3-sm q3-muted">This call is to talk your project through. It does not commit you to anything. Most jobs need a site visit before we can price them.</p></div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Order: tick, heading, date and time, length and time zone, who and where, reference, Change time, Cancel.</li>
+                  <li>Change time is outlined, Cancel is a quiet link: nothing on this page pushes.</li>
+                  <li>The site-visit note is one editable text, the same everywhere it shows.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Confirming (no heading yet), booked, moved, cancelled with "book another time".</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">sample person, number and reference, as in the product's own tests.</p>
+            </section>
+          </div>
+
+          <!-- STAFF CONSOLE ---------------------------------------------------------------- -->
+          <div class="pj-group" id="g-staff">
+            <h3 class="pj-h3">Staff console</h3>
+            <p class="pj-muted pj-small" style="margin: 0">staff.q3interiors.ie: the same codebase as the booking site, its own build. Standard in <code class="pj-code">docs/ux.md</code>.</p>
+
+            <section class="pj-comp" id="c-list-rows" data-comment-section="component/list-rows">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">List rows</h4>
+                <p>Enquiries grouped by whose move it is. Two lines per row: who and when, then what happened and the job.</p>
+                <p class="pj-comp-where">Enquiries list, Appointments, enquiries from an ad</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-form-col">
+                  <div class="q3-group-head"><h3 class="q3-medium q3-muted">Your move · 2</h3><span class="q3-sm q3-muted">overdue first</span></div>
+                  <ul>
+                    <li><a class="q3-list-row" href="#c-list-rows"><span class="q3-list-line"><span class="q3-list-name">Pat Example</span><span class="q3-due q3-due--now"><span aria-hidden="true">Overdue ·&nbsp;</span><span class="q3-sr">Overdue: </span>Ring, due Tue 8 Dec</span></span><span class="q3-list-line q3-list-news"><span>Asked for a call back 8 Dec</span><span>Bathroom</span></span></a></li>
+                    <li><a class="q3-list-row" href="#c-list-rows"><span class="q3-list-line"><span class="q3-list-name">Sam Example</span><span class="q3-due q3-due--now">Today</span></span><span class="q3-list-line q3-list-news"><span><span class="q3-medium" style="color: #171717">Draft · </span>Visited Wed 9 Dec</span><span>Kitchen</span></span></a></li>
+                  </ul>
+                  <div class="q3-group-head" style="margin-top: 16px"><h3 class="q3-medium q3-muted">In the diary · 1</h3><span class="q3-sm q3-muted">next first</span></div>
+                  <ul>
+                    <li><a class="q3-list-row" href="#c-list-rows"><span class="q3-list-line"><span class="q3-list-name">Jo Example</span><span class="q3-due">Mon 14 Dec, 09:00</span></span><span class="q3-list-line q3-list-news"><span>Call booked</span><span>Several rooms</span></span></a></li>
+                  </ul>
+                  <div class="q3-group-head" style="margin-top: 16px"><h3 class="q3-medium q3-muted">Waiting on them · 1</h3><span class="q3-sm q3-muted">soonest good-until first</span></div>
+                  <ul>
+                    <li><a class="q3-list-row" href="#c-list-rows"><span class="q3-list-line"><span class="q3-list-name">Alex Example</span><span class="q3-due q3-due--later">Good until Fri 18 Dec</span></span><span class="q3-list-line q3-list-news"><span>Estimate €9,500 to €10,500</span><span>Bathroom</span></span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>At least 64 px; the whole row is one link. Nothing that matters is cut at 390 px.</li>
+                  <li>Line 1: the name and the due chip. Line 2: the news and the job type, "Draft ·" first when one waits on this device.</li>
+                  <li>Groups show their count and their order rule. Finished sits behind a link.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Hover: soft grey. Empty group: a plain line. Search finds only finished ones: says so.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">sample people; the product reads the enquiries.</p>
+            </section>
+
+            <section class="pj-comp" id="c-status-chips" data-comment-section="component/status-chips">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Due chips and stage badges</h4>
+                <p>The due chip says when; the stage badge says where an enquiry is.</p>
+                <p class="pj-comp-where">list rows, the enquiry page header, Appointments</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-col" style="gap: 20px">
+                  <div><p class="q3-state-label">Due chip</p><div class="q3-row" style="margin-top: 8px; gap: 8px">
+                    <span class="q3-due q3-due--now"><span aria-hidden="true">Overdue ·&nbsp;</span><span class="q3-sr">Overdue: </span>Write the estimate</span>
+                    <span class="q3-due q3-due--now">Today</span>
+                    <span class="q3-due q3-due--later">Quote due Mon 14 Dec</span>
+                    <span class="q3-due">Mon 14 Dec, 09:00</span>
+                  </div></div>
+                  <div><p class="q3-state-label">Stage badge</p><div class="q3-row" style="margin-top: 8px; gap: 8px">
+                    <span class="q3-badge">Estimate to write</span>
+                    <span class="q3-badge">Call back</span>
+                    <span class="q3-badge q3-badge--outline">Estimate sent</span>
+                    <span class="q3-badge q3-badge--outline">Booked</span>
+                    <span class="q3-badge q3-badge--outline q3-badge--quiet">Lost</span>
+                    <span class="q3-badge q3-badge--error">Contact request</span>
+                  </div></div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Due: filled when overdue or today; outlined when later; grey for a diary time or a good-until date.</li>
+                  <li>"Overdue" is written, never only shown by the fill.</li>
+                  <li>Badge: filled when someone has to act; outlined otherwise; muted for lost and closed.</li>
+                  <li>A stage a newer release wrote shows its raw label.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Overdue, today, later, neutral. Needs action, waiting, finished.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-calc-seen" data-comment-section="component/calc-seen">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">"What they saw on the calculator"</h4>
+                <p>What the customer chose and the range they were shown, read before ringing.</p>
+                <p class="pj-comp-where">the enquiry page, under the now card; one line in the next-step sheet</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface>
+                <div class="q3-form-col">
+                  <section class="q3-seen" aria-labelledby="seen-h">
+                    <h3 id="seen-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01M8 10h.01M12 10h.01M16 10h.01" /></svg>What they saw on the calculator</h3>
+                    <ul><li>Bathroom, typical size (about 5 m²), all usual parts</li></ul>
+                    <p class="q3-medium">Shown €9,000 to €13,000, VAT included, on 9 Dec (rates checked December 2026)</p>
+                    <p class="q3-muted">Industry €9,500 to €13,500 · Q3 €9,000 to €13,000</p>
+                    <p class="q3-seen-prompt">Ask what they have in mind; the guide is typical prices, not our price for their job.</p>
+                  </section>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Short on a phone: up to a few rooms, then "and N more rooms".</li>
+                  <li>The prompt line ends it, marked with a black rule on the left.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Nothing when the enquiry has no calculation.</li>
+                  <li>Part unreadable: "Some of this calculation could not be read."</li>
+                  <li>Left-out parts listed after the room: "left out: wall tiles".</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-settings" data-comment-section="component/settings">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Settings fields</h4>
+                <p>A fold with a title and a summary, opening in place to its fields, Save and Reset.</p>
+                <p class="pj-comp-where">Settings: Wording, Business details, Booking rules; the enquiry page's folds</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="settings">
+                <div class="q3-form-col q3-col">
+                  <details class="q3-fold" open>
+                    <summary><span class="q3-medium">Site visit note</span><span class="q3-fold-summary"><span data-summary>Default</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></span></summary>
+                    <div class="q3-fold-body">
+                      <div class="q3-field-group">
+                        <label class="q3-label" for="st-note">Shown on the landing page, the booked page and the confirmation email</label>
+                        <textarea class="q3-input" id="st-note" rows="4" aria-describedby="st-note-hint st-note-error">A site visit is for us to look at the work and price it. It does not commit you to anything.</textarea>
+                        <p class="q3-hint" id="st-note-hint">3 to 600 characters. Plain text.</p>
+                        <p class="q3-error" id="st-note-error" role="alert" data-error></p>
+                      </div>
+                      <div class="q3-row"><button class="q3-btn" type="button" data-save>Save</button><button class="q3-btn q3-btn--secondary" type="button" data-reset>Reset to default</button></div>
+                      <p class="q3-saved" data-saved hidden role="status">Saved. New emails use it from now on.</p>
+                    </div>
+                  </details>
+                  <details class="q3-fold">
+                    <summary><span class="q3-medium">Reminder</span><span class="q3-fold-summary"><span>24 hours before</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></span></summary>
+                    <div class="q3-fold-body"><div class="q3-field-group"><label class="q3-label" for="st-rem">Hours before the appointment</label><input class="q3-input" id="st-rem" inputmode="numeric" value="24" style="max-width: 8rem" /></div></div>
+                  </details>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>One line per fold: the title, a short summary on the right, a chevron. Opens in place; no other accordions.</li>
+                  <li>Fields are plain text, length-checked; a change applies from then on, never to what was already sent.</li>
+                  <li>Admin-only folds are hidden from other staff; the server enforces it.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Closed, open, invalid, saved; summary "Default" or "Changed".</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">Save does not reach a server here.</p>
+            </section>
+          </div>
+
+          <!-- Q3 ESTIMATES ----------------------------------------------------------------- -->
+          <div class="pj-group" id="g-estimates">
+            <h3 class="pj-h3">Q3 Estimates</h3>
+            <p class="pj-muted pj-small" style="margin: 0">est.q3interiors.ie: an installable app for sole traders, same tokens as the booking site.</p>
+
+            <section class="pj-comp" id="c-stepper" data-comment-section="component/stepper">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Stepper</h4>
+                <p>A whole number with minus and plus, or typed.</p>
+                <p class="pj-comp-where">onboarding and Your usual pricing (days a month, weeks off)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="stepper">
+                <div class="q3-form-col q3-stepper">
+                  <label class="q3-medium" for="sp-days">Days you work a month</label>
+                  <div class="q3-stepper-box">
+                    <button type="button" aria-label="Fewer days" data-less><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+                    <input id="sp-days" type="number" inputmode="numeric" min="1" max="31" step="1" value="20" />
+                    <button type="button" aria-label="More days" data-more><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>48 px buttons named "Fewer …" and "More …". The box keeps what he types and settles back to the last good number when he leaves it.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Minus disabled at the minimum, plus at the maximum.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-scope-list" data-comment-section="component/scope-list">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Scope list</h4>
+                <p>The lines of the job. Suggested lines from his notes arrive unticked in a dashed box until he checks them.</p>
+                <p class="pj-comp-where">the estimate's Review screen (included, not included, assumptions)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="scope">
+                <section class="q3-form-col q3-col q3-scope" aria-labelledby="sc-h" style="gap: 8px">
+                  <div class="q3-row" style="justify-content: space-between; align-items: baseline"><h3 class="q3-medium" id="sc-h">What’s included</h3><span class="q3-to-check" data-to-check></span></div>
+                  <ul>
+                    <li><div class="q3-scope-line"><label class="q3-tickbox"><input type="checkbox" checked /><span class="q3-sr">Keep line <span data-line-no></span></span></label><input class="q3-input" type="text" value="Strip out the existing bathroom" aria-label="What’s included, line" /><button class="q3-ghost" type="button" aria-label="Remove line" data-remove><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div></li>
+                    <li class="is-suggested"><span class="q3-sm q3-medium" data-suggest-note>Suggested from your notes: tick to keep</span><div class="q3-scope-line"><label class="q3-tickbox"><input type="checkbox" /><span class="q3-sr">Keep line <span data-line-no></span></span></label><input class="q3-input" type="text" value="Move the shower to the window wall" aria-label="What’s included, line" /><button class="q3-ghost" type="button" aria-label="Remove line" data-remove><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div></li>
+                    <li class="is-suggested"><span class="q3-sm q3-medium" data-suggest-note>Suggested from your notes: tick to keep</span><div class="q3-scope-line"><label class="q3-tickbox"><input type="checkbox" /><span class="q3-sr">Keep line <span data-line-no></span></span></label><input class="q3-input" type="text" value="Tile walls to full height" aria-label="What’s included, line" /><button class="q3-ghost" type="button" aria-label="Remove line" data-remove><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div></li>
+                  </ul>
+                  <template><li><div class="q3-scope-line"><label class="q3-tickbox"><input type="checkbox" checked /><span class="q3-sr">Keep line <span data-line-no></span></span></label><input class="q3-input" type="text" aria-label="What’s included, line" /><button class="q3-ghost" type="button" aria-label="Remove line" data-remove><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div></li></template>
+                  <div class="q3-row" style="flex-wrap: nowrap; margin-top: 8px"><label class="q3-sr" for="sc-add">Add a line</label><input class="q3-input" id="sc-add" type="text" placeholder="Add a line" data-add-input /><button class="q3-btn q3-btn--secondary" type="button" data-add>Add</button></div>
+                </section>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Only ticked lines go to the customer. Editing a suggested line's words ticks it.</li>
+                  <li>48 px tick and remove targets; lines up to 300 characters.</li>
+                  <li>"N to check" counts suggested lines left.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Confirmed line; suggested line (dashed, soft); empty list ("None specified" on the estimate).</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the product saves each change after a short pause and shows "Saved" or "Not saved yet".</p>
+            </section>
+
+            <section class="pj-comp" id="c-three-options" data-comment-section="component/three-options">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Three options</h4>
+                <p>The customer's choice: three cards cheapest first, equal buttons, then a confirm in place, then the quote.</p>
+                <p class="pj-comp-where">the customer's estimate page, after "View estimate"</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="options">
+                <div class="q3-form-col q3-col" style="gap: 16px">
+                  <div class="q3-col" data-cards>
+                    <p class="q3-title">Choose an option</p>
+                    <p>All three are the same job. They differ in the finish and the fittings. Choosing one gets you a quote at that price. Prices include VAT.</p>
+                    <div class="q3-option"><div class="q3-option-head"><p class="q3-title">Standard</p><p class="q3-title">€6,450</p></div><p>A sound, leak-tested job with good standard fittings</p><ul class="q3-bullets"><li>Good standard taps, valves and fittings</li><li>Pipework tested for leaks and left neat</li><li>Pipes clipped and boxed in where needed</li></ul><button class="q3-btn q3-btn--secondary q3-btn--block" type="button" data-choose data-name="Standard" data-price="€6,450">Choose Standard</button></div>
+                    <div class="q3-option"><div class="q3-option-head"><p class="q3-title">Upgraded</p><p class="q3-title">€6,800</p></div><p>Better taps and fittings, with tidier pipework</p><ul class="q3-bullets"><li>A step up in taps, valves and visible fittings</li><li>More pipework hidden or neatly routed</li><li>Extra care on the finish around fittings</li></ul><button class="q3-btn q3-btn--secondary q3-btn--block" type="button" data-choose data-name="Upgraded" data-price="€6,800">Choose Upgraded</button></div>
+                    <div class="q3-option"><div class="q3-option-head"><p class="q3-title">Premium</p><p class="q3-title">€7,100</p></div><p>Our best fittings and the neatest finish</p><ul class="q3-bullets"><li>Top-range taps and visible fittings in your choice of finish</li><li>As much pipework hidden as the job allows</li><li>The most care where pipes meet walls and floors</li></ul><button class="q3-btn q3-btn--secondary q3-btn--block" type="button" data-choose data-name="Premium" data-price="€7,100">Choose Premium</button></div>
+                    <button class="q3-quiet-link" type="button" style="align-self: flex-start">No, I won’t go ahead</button>
+                  </div>
+                  <div class="q3-confirm" data-confirm hidden>
+                    <p class="q3-title" tabindex="-1" data-confirm-title></p>
+                    <p>Your quote will be sent straight away at this price.</p>
+                    <p class="q3-medium">A deposit, agreed between you and the tradesman, books the start date.</p>
+                    <div class="q3-field-group"><label class="q3-label" for="op-msg">A message (optional)</label><textarea class="q3-input" id="op-msg" rows="3" maxlength="500"></textarea></div>
+                    <button class="q3-btn" type="button" data-send></button>
+                    <button class="q3-btn q3-btn--secondary" type="button" data-back>Go back</button>
+                  </div>
+                  <div class="q3-col" data-quote hidden>
+                    <p class="q3-title" tabindex="-1" data-quote-title>Here is your quote</p>
+                    <div class="q3-quote-box"><p class="q3-title" data-quote-name></p></div>
+                    <p class="q3-muted">Quote Q-0001 · 10 Dec</p>
+                    <button class="q3-quiet-link" type="button" data-again style="align-self: flex-start">Start the demo again</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Cheapest first, equal outlined buttons, no "most popular" badge.</li>
+                  <li>The first tap sends nothing: the confirm opens in place with focus on its heading, and "Send: I choose …" is then the one filled button.</li>
+                  <li>Go back returns focus to that card's button. The quiet no opens its own panel.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Choose, confirm, chosen (the quote), already answered, no longer available, offline with Try again.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the words and prices are the plumber example from the product's own test data; the confirm's deposit line is simplified; nothing is sent.</p>
+            </section>
+
+            <section class="pj-comp" id="c-credit-ring" data-comment-section="component/credit-ring">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Credit ring</h4>
+                <p>Beside the account button: how many estimates he can still send, with a ring that empties to 12 o'clock.</p>
+                <p class="pj-comp-where">the header of every signed-in screen (not for Q3 staff)</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="ring">
+                <div class="q3-form-col q3-col">
+                  <div class="q3-header-bar">
+                    <img class="q3-wordmark" src="q3-full-black.svg" alt="" width="144" height="55" />
+                    <a class="q3-ring" href="#c-credit-ring" style="margin-left: auto">
+                      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#d4d4d4" stroke-width="4" /><circle class="q3-ring-arc" cx="24" cy="24" r="22" fill="none" stroke-width="4" /></svg>
+                      <span data-left></span>
+                    </a>
+                    <span class="q3-account" aria-hidden="true">PE</span>
+                  </div>
+                  <label class="q3-col" style="gap: 4px; margin-top: 8px"><span class="q3-sm">Try it: estimates left (of 20) · tone <span data-tone></span></span><input type="range" min="0" max="20" value="14" /></label>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>48 px, the number always shown, so colour is never the only signal.</li>
+                  <li>Tapping it opens Credit. Hidden while loading or on error.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Green, amber, red as it empties; smaller figures at 100 or more.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">the colour thresholds here are approximate; the product works them out from his credit and free estimates.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================================================================================ -->
+        <!-- PART 3: SCREENS BY JOURNEY                                                       -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="screens" aria-labelledby="screens-h">
+          <header>
+            <span class="pj-part-no">Part 3</span>
+            <h2 class="pj-h2" id="screens-h">Screens by journey</h2>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Swipe, use the arrow keys or the buttons. Signed in, "Comment on this screen" lets you tap the exact point.</p>
+          </header>
+          <div
+            data-journeys
+            data-src="screens.json"
+            data-expected='[
+              {"id":"find-and-price","title":"Finding a guide price"},
+              {"id":"book-a-call","title":"Booking a call"},
+              {"id":"book-a-visit","title":"Booking a site visit"},
+              {"id":"staff-enquiry","title":"Staff: an enquiry from first call to quote"},
+              {"id":"staff-settings","title":"Staff: settings"},
+              {"id":"estimate","title":"Q3 Estimates: writing and sending an estimate"}
+            ]'
+          >
+            <p class="pj-muted">Loading the screens…</p>
+          </div>
+        </section>
+
+        <footer class="pj-footer">
+          A living document, kept by Chris's assistant. Components are rebuilt from
+          <code class="pj-code">chris-88/q3-website</code>, <code class="pj-code">chris-88/q3-interiors</code> and
+          <code class="pj-code">chris-88/q3-estimates</code>.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

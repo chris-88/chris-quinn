@@ -1,0 +1,456 @@
+{
+  "generated": "2026-12-10",
+  "journeys": [
+    {
+      "id": "find-and-price",
+      "title": "Find and price",
+      "description": "How a homeowner finds Q3 from a search, reads a plain answer on cost, sees what a job like theirs typically costs in Ireland and with Q3, and books a free call.",
+      "surface": "q3interiors.ie",
+      "order": 1,
+      "screens": [
+        {
+          "id": "guide-post",
+          "file": "find-and-price/01-guide-post.webp",
+          "title": "A guide post",
+          "note": "Someone searching \"how much does a bathroom renovation cost in Ireland\" lands on a plain answer with both typical prices.",
+          "width": 390,
+          "height": 4535
+        },
+        {
+          "id": "guides-index",
+          "file": "find-and-price/02-guides-index.webp",
+          "title": "Guides",
+          "note": "They look through the other questions on costs, planning rules and grants.",
+          "width": 390,
+          "height": 2530
+        },
+        {
+          "id": "home",
+          "file": "find-and-price/03-home.webp",
+          "title": "Home page",
+          "note": "They see who Q3 is, what it does and the two free ways to start: a call or a site visit.",
+          "width": 390,
+          "height": 5992
+        },
+        {
+          "id": "our-work",
+          "file": "find-and-price/04-our-work.webp",
+          "title": "Our work",
+          "note": "They look at finished jobs before deciding to price their own.",
+          "width": 390,
+          "height": 3472
+        },
+        {
+          "id": "calculator-job",
+          "file": "find-and-price/05-calculator-job.webp",
+          "title": "Price calculator: the job",
+          "note": "They choose what they are doing, from a bathroom to a whole home or an extension.",
+          "width": 390,
+          "height": 1577
+        },
+        {
+          "id": "calculator-size",
+          "file": "find-and-price/06-calculator-size.webp",
+          "title": "Price calculator: the size",
+          "note": "They pick a size in plain words, or type their own measurements.",
+          "width": 390,
+          "height": 1456
+        },
+        {
+          "id": "calculator-parts",
+          "file": "find-and-price/07-calculator-parts.webp",
+          "title": "Price calculator: what the job includes",
+          "note": "They switch off any part of a typical job they do not need.",
+          "width": 390,
+          "height": 1539
+        },
+        {
+          "id": "calculator-result",
+          "file": "find-and-price/08-calculator-result.webp",
+          "title": "Price calculator: the result",
+          "note": "They see what bathrooms like theirs typically cost in Ireland and with Q3, and can book a free call.",
+          "width": 390,
+          "height": 2987
+        },
+        {
+          "id": "calculator-extension",
+          "file": "find-and-price/09-calculator-extension.webp",
+          "title": "Price calculator: an extension",
+          "note": "An extension goes straight from its size to the price, with what moves an extension’s price.",
+          "width": 390,
+          "height": 2638
+        },
+        {
+          "id": "privacy-calculator",
+          "file": "find-and-price/10-privacy-calculator.webp",
+          "title": "Privacy: the price calculator",
+          "note": "They can read exactly what the calculator saves, for how long, and that nothing is stored on their device.",
+          "width": 390,
+          "height": 500
+        },
+        {
+          "id": "home-1280",
+          "file": "find-and-price/11-home-1280.webp",
+          "title": "Home page, desktop",
+          "note": "The home page on a laptop.",
+          "width": 1280,
+          "height": 3736,
+          "desktop": true
+        },
+        {
+          "id": "calculator-result-1280",
+          "file": "find-and-price/12-calculator-result-1280.webp",
+          "title": "Price calculator result, desktop",
+          "note": "On a laptop, the two prices sit beside how Q3 keeps the price down, with the call button in the first screen.",
+          "width": 1280,
+          "height": 2258,
+          "desktop": true
+        },
+        {
+          "id": "guide-post-1280",
+          "file": "find-and-price/13-guide-post-1280.webp",
+          "title": "A guide post, desktop",
+          "note": "The same guide post on a laptop.",
+          "width": 1280,
+          "height": 3820,
+          "desktop": true
+        }
+      ]
+    },
+    {
+      "id": "book-a-call",
+      "title": "Booking a call from the price calculator",
+      "description": "A homeowner who has just seen a guide price on q3interiors.ie taps \"Book a call\": the booking site opens on the project step with the job already chosen, takes their details, offers call times, confirms the booking, and lets them move or cancel it later.",
+      "surface": "booking site",
+      "order": 2,
+      "screens": [
+        {
+          "id": "project",
+          "file": "book-a-call/01-project.webp",
+          "title": "Project",
+          "note": "They arrive from the price calculator with Bathroom already chosen and add their town.",
+          "width": 390,
+          "height": 1187
+        },
+        {
+          "id": "details",
+          "file": "book-a-call/02-details.webp",
+          "title": "Details",
+          "note": "They give their name, email and the number to ring.",
+          "width": 390,
+          "height": 964
+        },
+        {
+          "id": "choose-time",
+          "file": "book-a-call/03-choose-time.webp",
+          "title": "Choose a time",
+          "note": "The enquiry is saved and three call times on different days are suggested.",
+          "width": 390,
+          "height": 929
+        },
+        {
+          "id": "all-times",
+          "file": "book-a-call/04-all-times.webp",
+          "title": "More times",
+          "note": "They open every free time and pick one; the button names the time it will book.",
+          "width": 390,
+          "height": 1449
+        },
+        {
+          "id": "booked",
+          "file": "book-a-call/05-booked.webp",
+          "title": "Call booked",
+          "note": "The confirmation: when, how long, who rings which number, and the reference.",
+          "width": 390,
+          "height": 1104
+        },
+        {
+          "id": "change-time",
+          "file": "book-a-call/06-change-time.webp",
+          "title": "Change time",
+          "note": "They choose a new day and time for the call.",
+          "width": 390,
+          "height": 976
+        },
+        {
+          "id": "change-confirm",
+          "file": "book-a-call/07-change-confirm.webp",
+          "title": "Confirm the move",
+          "note": "They check the old and new times before moving.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "moved",
+          "file": "book-a-call/08-moved.webp",
+          "title": "Moved",
+          "note": "The booking now shows the new time.",
+          "width": 390,
+          "height": 1186
+        },
+        {
+          "id": "cancel-confirm",
+          "file": "book-a-call/09-cancel-confirm.webp",
+          "title": "Cancel",
+          "note": "They say why, if they like, before cancelling.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "cancelled",
+          "file": "book-a-call/10-cancelled.webp",
+          "title": "Cancelled",
+          "note": "The call is cancelled and they can book another time straight away.",
+          "width": 390,
+          "height": 1053
+        }
+      ]
+    },
+    {
+      "id": "book-a-visit",
+      "title": "Booking a site visit",
+      "description": "The same journey for a site visit, showing only what differs from a call: the address, visit times (a full day is not offered), the confirmation with where they will be met, and what happens when no times are left.",
+      "surface": "booking site",
+      "order": 3,
+      "screens": [
+        {
+          "id": "details-visit",
+          "file": "book-a-visit/01-details-visit.webp",
+          "title": "Details for a visit",
+          "note": "For a visit they also give the address, and the number is the one to ring on arrival.",
+          "width": 390,
+          "height": 1280
+        },
+        {
+          "id": "choose-time-visit",
+          "file": "book-a-visit/02-choose-time-visit.webp",
+          "title": "Choose a visit time",
+          "note": "Visit times are suggested; Mon, 14 Dec already has its visits, so it is not offered.",
+          "width": 390,
+          "height": 961
+        },
+        {
+          "id": "full-day-left-out",
+          "file": "book-a-visit/03-full-day-left-out.webp",
+          "title": "A day with no times left",
+          "note": "Every free visit time by day: Mon, 14 Dec is full, so it is left out of the days rather than shown empty.",
+          "width": 390,
+          "height": 1425
+        },
+        {
+          "id": "booked-visit",
+          "file": "book-a-visit/04-booked-visit.webp",
+          "title": "Site visit booked",
+          "note": "The confirmation says where they will be met and what a site visit is for.",
+          "width": 390,
+          "height": 1127
+        },
+        {
+          "id": "no-times",
+          "file": "book-a-visit/05-no-times.webp",
+          "title": "No times left",
+          "note": "With no visit times free, the enquiry is still saved and they can ask Q3 to contact them.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "contact-asked",
+          "file": "book-a-visit/06-contact-asked.webp",
+          "title": "Contact asked for",
+          "note": "Q3 is told to get in touch instead.",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": "staff-enquiry",
+      "title": "Working an enquiry in the staff console",
+      "description": "From sign-in to the enquiry list grouped by whose move it is, then one enquiry with its site visit booked and what the customer saw on the price calculator, recording an outcome on a quoted job, and the appointments agenda.",
+      "surface": "staff console",
+      "order": 4,
+      "screens": [
+        {
+          "id": "sign-in",
+          "file": "staff-enquiry/01-sign-in.webp",
+          "title": "Sign in",
+          "note": "Staff sign in with their own email and password.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "enquiry-list",
+          "file": "staff-enquiry/02-enquiry-list.webp",
+          "title": "Enquiries",
+          "note": "The list is grouped by whose move it is, each row with what happened and when it is due.",
+          "width": 390,
+          "height": 973
+        },
+        {
+          "id": "enquiry",
+          "file": "staff-enquiry/03-enquiry.webp",
+          "title": "An enquiry with a booked visit",
+          "note": "Before the visit, Dad sees the booking, the one next step, and the range the customer saw on the price calculator.",
+          "width": 390,
+          "height": 1171
+        },
+        {
+          "id": "other-actions",
+          "file": "staff-enquiry/04-other-actions.webp",
+          "title": "Other actions",
+          "note": "The other actions sit in a sheet, with the calculator range in one line at the top.",
+          "width": 390,
+          "height": 1171
+        },
+        {
+          "id": "mark-won",
+          "file": "staff-enquiry/05-mark-won.webp",
+          "title": "Record an outcome",
+          "note": "A quoted job is marked won with the agreed value and the date; lost asks for a reason instead.",
+          "width": 390,
+          "height": 875
+        },
+        {
+          "id": "won",
+          "file": "staff-enquiry/06-won.webp",
+          "title": "Won",
+          "note": "The enquiry now shows the result, and the job plan becomes its next step.",
+          "width": 390,
+          "height": 923
+        },
+        {
+          "id": "appointments",
+          "file": "staff-enquiry/07-appointments.webp",
+          "title": "Appointments",
+          "note": "Calls and site visits by day, in Irish time, with one-tap ring and directions.",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": "staff-settings",
+      "title": "Settings an admin uses",
+      "description": "Booking hours with the daily capacity (visits per day and calls per unused visit), the price calculator rates with a worked example per room type and the customer comparison switch, campaign links, and the report.",
+      "surface": "staff console",
+      "order": 5,
+      "publicNote": "Settings screens with prices, rates or business figures are kept out of this public page.",
+      "screens": [
+        {
+          "id": "settings",
+          "file": "staff-settings/01-settings.webp",
+          "title": "Settings and booking hours",
+          "note": "Working hours, notice and the shared daily capacity: visits per day and how many calls take a visit’s place.",
+          "width": 390,
+          "height": 2053
+        },
+        {
+          "id": "campaigns",
+          "file": "staff-settings/05-campaigns.webp",
+          "title": "Campaigns",
+          "note": "Tagged links for each campaign and ad, so the report can count where enquiries came from.",
+          "width": 390,
+          "height": 1259
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "title": "Q3 Estimates",
+      "description": "The estimating tool for sole traders: talk through a job, check the scope and price, send a link with three options, and follow the job once the customer chooses.",
+      "surface": "est.q3interiors.ie",
+      "order": 6,
+      "publicNote": "The screens with a tradesman's own costs and pricing are kept out of this public page.",
+      "screens": [
+        {
+          "id": "sign-in",
+          "file": "estimate/01-sign-in.webp",
+          "title": "Sign in",
+          "note": "The tradesman types the email he signs in with and asks for a code.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "sign-in-code",
+          "file": "estimate/02-sign-in-code.webp",
+          "title": "The code",
+          "note": "He types the six-digit code from his email; there is no password.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "estimates",
+          "file": "estimate/03-estimates.webp",
+          "title": "Your estimates",
+          "note": "He sees every job at a glance, with where each one stands, and starts a new one.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "new-estimate",
+          "file": "estimate/04-new-estimate.webp",
+          "title": "A new estimate",
+          "note": "He talks through the job with the phone keyboard's microphone, or types it.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "from-enquiry",
+          "file": "estimate/05-from-enquiry.webp",
+          "title": "From an enquiry",
+          "note": "Q3 staff start an estimate from a website enquiry, with the customer filled in.",
+          "width": 390,
+          "height": 1018
+        },
+        {
+          "id": "check-and-send",
+          "file": "estimate/07-check-and-send.webp",
+          "title": "Check and send",
+          "note": "He sees the estimate as his customer will, and confirms the prices before a link is made.",
+          "width": 390,
+          "height": 1666
+        },
+        {
+          "id": "link-ready",
+          "file": "estimate/08-link-ready.webp",
+          "title": "Your link is ready",
+          "note": "He sends the link by WhatsApp, email or the share sheet.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "customer-options",
+          "file": "estimate/09-customer-options.webp",
+          "title": "The customer chooses",
+          "note": "The customer reads the estimate and picks one of the three options.",
+          "width": 390,
+          "height": 1838
+        },
+        {
+          "id": "customer-quote",
+          "file": "estimate/10-customer-quote.webp",
+          "title": "Here is your quote",
+          "note": "The customer keeps the quote at the price chosen, with what happens next and how to pay.",
+          "width": 390,
+          "height": 1617
+        },
+        {
+          "id": "quote-print",
+          "file": "estimate/11-quote-print.webp",
+          "title": "Saved as PDF",
+          "note": "The same quote as it prints or saves as a PDF.",
+          "width": 390,
+          "height": 1159
+        },
+        {
+          "id": "job",
+          "file": "estimate/12-job.webp",
+          "title": "The job",
+          "note": "He marks the deposit taken and sets a start date once the customer has chosen.",
+          "width": 390,
+          "height": 962
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,8 @@
  *     "screens": [ { "id", "file", "title", "note", "width"?, "height"?, "desktop"? } ] }
  *
  * - Sizes are read from the image files themselves (WebP or PNG) and written in CSS pixels
- *   (image pixels / deviceScale), whatever the json says.
+ *   (image pixels / deviceScale), whatever the json says. A screen taken at another scale
+ *   carries its own "scale" (for example 1 for a 390 px wide PNG).
  * - `file` may be "<journey>/<name>" or just "<name>"; either is found in the journey's folder.
  * - Screens listed under "exclude" in scripts/project-screens.config.json are never copied (the
  *   pages are public). "publicNotes" adds a line to a journey saying what was left out.
@@ -81,14 +82,16 @@ for (const name of readdirSync(src).filter((f) => f.endsWith('.json')).sort()) {
     mkdirSync(join(dest, j.id), { recursive: true })
     copyFileSync(from, join(dest, j.id, file))
     const { w, h } = imageSize(from)
+    // A screen taken at another device scale says so with its own "scale".
+    const k = Number(s.scale) || scale
     screens.push({
       id: s.id,
       file: `${j.id}/${file}`,
       title: s.title,
       note: s.note ?? '',
-      width: Math.round(w / scale),
-      height: Math.round(h / scale),
-      ...(s.desktop || w / scale > 700 ? { desktop: true } : {}),
+      width: Math.round(w / k),
+      height: Math.round(h / k),
+      ...(s.desktop || w / k > 700 ? { desktop: true } : {}),
     })
   }
   if (!screens.length) continue

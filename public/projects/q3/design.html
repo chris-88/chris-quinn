@@ -657,6 +657,73 @@
                 </ul></div>
               </div>
             </section>
+
+            <section class="pj-comp" id="c-question-card" data-comment-section="component/question-card">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Qualifying question</h4>
+                <p>After the price, "Next: four quick questions" leads here. One question per screen; tapping an answer moves on.</p>
+                <p class="pj-comp-where">price calculator, after the result</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="questions">
+                <div class="q3-col" style="gap: 24px; max-width: 40rem">
+                  <div class="q3-col" style="gap: 12px">
+                    <p class="q3-eyebrow">Price calculator</p>
+                    <p class="q3-display" style="font-size: clamp(2rem, 1.5rem + 2vw, 3rem)">Four quick questions</p>
+                    <p class="q3-muted">So we know whether a call is the right next step.</p>
+                  </div>
+                  <div class="q3-col" style="gap: 24px" data-question></div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>The price comes first, for everyone. The questions come after it, from the backend's config, in its order.</li>
+                  <li>Each answer is the calculator's card as a full-width button; the chosen one carries <code>aria-pressed</code>. Focus moves to each question's heading.</li>
+                  <li>The backend decides yes or no, so the rule can change without a website release. The page then opens the yes page or the no page.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>"1 of 4" to "4 of 4"; Back steps to the last question, then to the result.</li>
+                  <li>After the last answer: the answers are disabled and "One moment…" shows while the backend decides.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">nothing is sent; the last step says what the product would do. The product shows no extra mark on a chosen answer beyond <code>aria-pressed</code>, and neither does this.</p>
+            </section>
+
+            <section class="pj-comp" id="c-consent-panel" data-comment-section="component/consent-panel">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Consent panel</h4>
+                <p>The one question about Meta, under the booking buttons on the yes page. Small, not a full-screen banner.</p>
+                <p class="pj-comp-where">the yes page, /price-calculator/next-step/</p>
+              </div>
+              <div class="q3 q3-stage" data-comment-surface data-q3="consent">
+                <div class="q3-col" style="gap: 32px; max-width: 40rem">
+                  <div class="q3-col" style="gap: 12px">
+                    <a class="q3-btn q3-btn--block" href="#c-consent-panel">Book a 20-minute call</a>
+                    <a class="q3-quiet-link" href="#c-consent-panel" style="align-self: flex-start">Book a site visit</a>
+                    <p class="q3-sm q3-muted">Both are free.</p>
+                  </div>
+                  <aside class="q3-consent" aria-labelledby="cp-q" data-panel>
+                    <p id="cp-q">Can we tell Meta you got this far? It helps our ads reach people planning work like yours. Meta sets a cookie to do it.</p>
+                    <div class="q3-grid-2">
+                      <button type="button" class="q3-btn q3-btn--secondary" data-choice="yes">Yes, that’s fine</button>
+                      <button type="button" class="q3-btn q3-btn--secondary" data-choice="no">No thanks</button>
+                    </div>
+                    <p class="q3-sm q3-muted">You can change this on our <a class="q3-link" href="#c-consent-panel">privacy page</a>.</p>
+                  </aside>
+                  <p class="q3-sm q3-muted" data-said aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Two buttons of equal weight; neither is filled, so the booking button stays the one main action.</li>
+                  <li>Nothing from Meta loads before "Yes, that’s fine". The choice is kept on the device so it is asked once; the privacy page explains it and lets it be changed.</li>
+                  <li>No pixel id built in: no panel and nothing loaded.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Asked (shown); answered yes (hidden, pixel loads); answered no (hidden, nothing loads); no pixel id (never shown).</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">this panel never loads anything and remembers nothing; "Show it again" brings it back.</p>
+            </section>
           </div>
 
           <!-- BOOKING SITE ----------------------------------------------------------------- -->

@@ -69,6 +69,10 @@
 .q3 :where(ul, ol) {
   list-style: none;
 }
+/* A display rule on a component must never win over the hidden attribute. */
+.q3 [hidden] {
+  display: none !important;
+}
 .q3 :where(fieldset) {
   border: 0;
   min-width: 0;
@@ -414,6 +418,36 @@
 .q3 .q3-card:has(input:focus-visible) {
   outline: 3px solid var(--q3-action);
   outline-offset: 3px;
+}
+/* A qualifying question's answer: the same card as a button (`${card} w-full text-left text-lg font-medium`). */
+.q3 button.q3-card {
+  width: 100%;
+  background: #ffffff;
+  text-align: left;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.q3 button.q3-card:disabled {
+  cursor: progress;
+}
+.q3 .q3-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--q3-edge);
+  border-radius: var(--q3-radius);
+  background: var(--q3-soft);
+}
+.q3 .q3-consent .q3-btn {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.q3 .q3-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 .q3 .q3-card--compact {
   min-height: 48px;

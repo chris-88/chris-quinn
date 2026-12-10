@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /projects/
 
 Sitemap: https://chrisquinn.ie/sitemap.xml

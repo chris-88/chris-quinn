@@ -330,6 +330,125 @@
       })
     },
 
+    /* The four qualifying questions (q3-website page.ts questionView), with the live wording. */
+    questions(root) {
+      const QUESTIONS = [
+        ['Where is the home?', ['Dublin', 'Meath', 'Kildare', 'Wicklow', 'Somewhere else']],
+        ['Whose home is it?', ['I own it', 'I’m buying it', 'It’s a family member’s', 'I rent it']],
+        ['When would you like the work to start?', ['As soon as possible', 'In the next 3 months', 'In 3 to 6 months', 'More than 6 months away', 'I’m only looking at prices for now']],
+        ['Is the range you saw about what you planned to spend?', ['Yes, about that', 'It’s more than I planned, but I could get there', 'I haven’t set a budget yet', 'It’s a lot more than I can spend']],
+      ]
+      const box = $('[data-question]', root)
+      const picked = []
+      let i = 0
+      let busy = false
+      const make = (tag, cls, text) => {
+        const n = document.createElement(tag)
+        if (cls) n.className = cls
+        if (text) n.textContent = text
+        return n
+      }
+      const draw = (focus) => {
+        box.replaceChildren()
+        if (i >= QUESTIONS.length) {
+          const done = make('div', 'q3-col')
+          done.append(
+            make('p', 'q3-title', 'The product now opens the yes page or the no page.'),
+            make('p', 'q3-muted', 'The backend decides from the four answers and stores them with the calculation.'),
+          )
+          const again = make('button', 'q3-quiet-link', 'Start the questions again')
+          again.type = 'button'
+          again.addEventListener('click', () => {
+            i = 0
+            picked.length = 0
+            draw(true)
+          })
+          done.append(again)
+          box.append(done)
+          if (focus) again.focus()
+          return
+        }
+        const [label, answers] = QUESTIONS[i]
+        const head = make('div', 'q3-col')
+        head.style.gap = '4px'
+        const h = make('h3', 'q3-section', label)
+        h.id = 'qq-heading'
+        h.tabIndex = -1
+        head.append(make('p', 'q3-sm q3-muted', `${i + 1} of ${QUESTIONS.length}`), h)
+        const list = make('ul', 'q3-col')
+        list.setAttribute('aria-labelledby', 'qq-heading')
+        answers.forEach((a, k) => {
+          const li = make('li')
+          const b = make('button', 'q3-card', a)
+          b.type = 'button'
+          b.setAttribute('aria-pressed', String(picked[i] === k))
+          if (busy) b.disabled = true
+          b.addEventListener('click', () => {
+            if (busy) return
+            picked[i] = k
+            if (i < QUESTIONS.length - 1) {
+              i += 1
+              draw(true)
+              return
+            }
+            busy = true
+            draw(false)
+            window.setTimeout(() => {
+              busy = false
+              i = QUESTIONS.length
+              draw(true)
+            }, 900)
+          })
+          li.append(b)
+          list.append(li)
+        })
+        box.append(head, list)
+        if (busy) {
+          const wait = make('p', 'q3-muted', 'One moment…')
+          wait.setAttribute('role', 'status')
+          box.append(wait)
+        }
+        const back = make('button', 'q3-quiet-link', 'Back')
+        back.type = 'button'
+        back.style.alignSelf = 'flex-start'
+        back.addEventListener('click', () => {
+          if (busy) return
+          i = Math.max(0, i - 1)
+          draw(true)
+        })
+        box.append(back)
+        if (focus) h.focus()
+      }
+      draw(false)
+    },
+
+    /* The yes page's question about Meta (q3-website next-step.astro and funnel-page.ts). */
+    consent(root) {
+      const panel = $('[data-panel]', root)
+      const said = $('[data-said]', root)
+      root.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-choice]')
+        if (b) {
+          panel.hidden = true
+          said.textContent =
+            b.dataset.choice === 'yes'
+              ? 'Hidden. The product would keep "yes" on the device and load the pixel now.'
+              : 'Hidden. The product would keep "no" on the device and load nothing.'
+          const again = document.createElement('button')
+          again.type = 'button'
+          again.className = 'q3-quiet-link'
+          again.textContent = 'Show it again'
+          again.addEventListener('click', () => {
+            panel.hidden = false
+            said.textContent = ''
+            $('[data-choice]', panel).focus()
+          })
+          said.append(' ', again)
+          again.focus()
+        }
+      })
+    },
+
     /* Q3 Estimates stepper: minus, plus, or type; settles back to the last good number. */
     stepper(root) {
       const input = $('input', root)

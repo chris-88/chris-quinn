@@ -66,17 +66,73 @@
         },
         {
           "id": "calculator-result",
-          "file": "find-and-price/08-calculator-result.webp",
+          "file": "find-and-price/01-result-390.png",
           "title": "Price calculator: the result",
-          "note": "They see what bathrooms like theirs typically cost in Ireland and with Q3, and can book a free call.",
+          "note": "They see what bathrooms like theirs typically cost in Ireland and with Q3. The main button is now \"Next: four quick questions\".",
           "width": 390,
-          "height": 2987
+          "height": 2875
+        },
+        {
+          "id": "question-1",
+          "file": "find-and-price/12-question-heading-fixed-390.png",
+          "title": "Question 1 of 4: where",
+          "note": "Four quick questions, one per screen, so we know whether a call is the right next step. Tap an answer to move on.",
+          "width": 390,
+          "height": 1340
+        },
+        {
+          "id": "question-2",
+          "file": "find-and-price/03-question-2-390.png",
+          "title": "Question 2 of 4: whose home",
+          "note": "(Taken before a heading fix: the page heading above the question now reads \"Four quick questions\".) Whose home is it?",
+          "width": 390,
+          "height": 1353
+        },
+        {
+          "id": "question-3",
+          "file": "find-and-price/04-question-3-390.png",
+          "title": "Question 3 of 4: when",
+          "note": "(Taken before a heading fix: the page heading above the question now reads \"Four quick questions\".) When would they like the work to start?",
+          "width": 390,
+          "height": 1461
+        },
+        {
+          "id": "question-4",
+          "file": "find-and-price/05-question-4-390.png",
+          "title": "Question 4 of 4: the budget",
+          "note": "(Taken before a heading fix: the page heading above the question now reads \"Four quick questions\".) Is the range they saw about what they planned to spend?",
+          "width": 390,
+          "height": 1436
+        },
+        {
+          "id": "yes-page",
+          "file": "find-and-price/06-yes-page-390.png",
+          "title": "Yes: this looks like a job for us",
+          "note": "Book a 20-minute call, or a site visit. The sales video goes here once approved.",
+          "width": 390,
+          "height": 1010
+        },
+        {
+          "id": "no-page-rent",
+          "file": "find-and-price/07-no-page-rent-390.png",
+          "title": "Not yet: this one needs the owner",
+          "note": "A plain no by reason, links to the guides, and \"Book a call anyway\".",
+          "width": 390,
+          "height": 1261
+        },
+        {
+          "id": "no-page-timing",
+          "file": "find-and-price/09-no-page-timing-390.png",
+          "title": "Not yet: not ready yet",
+          "note": "Come back within six months of starting; the guides help until then.",
+          "width": 390,
+          "height": 1286
         },
         {
           "id": "calculator-extension",
           "file": "find-and-price/09-calculator-extension.webp",
           "title": "Price calculator: an extension",
-          "note": "An extension goes straight from its size to the price, with what moves an extension’s price.",
+          "note": "An extension goes straight from its size to the price, with what moves an extension’s price. (Taken before the four questions: the result now leads to them instead of booking.)",
           "width": 390,
           "height": 2638
         },
@@ -101,7 +157,7 @@
           "id": "calculator-result-1280",
           "file": "find-and-price/12-calculator-result-1280.webp",
           "title": "Price calculator result, desktop",
-          "note": "On a laptop, the two prices sit beside how Q3 keeps the price down, with the call button in the first screen.",
+          "note": "On a laptop, the two prices sit beside how Q3 keeps the price down, with the call button in the first screen. (Taken before the four questions: the result now leads to them instead of booking.)",
           "width": 1280,
           "height": 2258,
           "desktop": true

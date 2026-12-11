@@ -68,10 +68,10 @@
         <section class="pj-today" id="today" aria-labelledby="today-h">
           <h2 class="pj-today-title" id="today-h">Today · <time datetime="2026-12-11">Friday 11 December 2026</time></h2>
           <ul>
-            <li><strong>Live:</strong> video 2 with Chris's voice (3 min 32 s, with sound); the staff Follow-ups list for "leave your number". Earlier today: booking from the yes page proven, and video 1 moved to after the booking.</li>
-            <li><strong>New, building:</strong> "Call now" beside "Book a call" in working hours, a "New phone enquiry" screen for staff, and a visit link Chris's father sends from his own phone.</li>
-            <li><strong>In flight:</strong> the video 2 page (going live shortly), the no-page form, the calculator in the site header, the Funnel report, and UX review 13 (mocks with Chris).</li>
-            <li><strong>Waiting on Chris:</strong> listen to video 2 for timing, re-record the video 1 voice-over, the Meta pixel id, real customer reviews, and his answer on the review 13 mocks.</li>
+            <li><strong>Live this afternoon:</strong> the video 2 page; "leave your number" on the no page, proven end to end; "Price calculator" first in the header; "Call now" while calls are being taken; the Funnel section of the Report.</li>
+            <li><strong>In flight:</strong> "New phone enquiry" for staff (in checks), then the visit link shared from the phone, the Report's phone figures, and UX review 13 (with Chris).</li>
+            <li><strong>Still to prove on live:</strong> Follow-ups and the Funnel seen with a staff sign-in, Call now hiding at closing time, dialling on a real phone, the video page on iOS.</li>
+            <li><strong>Waiting on Chris:</strong> test "leave your number" and look at Follow-ups, try the video page on an iPad or iPhone, listen to video 2 for timing, the video 1 voice-over, the pixel id, real reviews, and review 13.</li>
           </ul>
         </section>
 
@@ -136,6 +136,26 @@
                   <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Four quick questions after the price, then a yes page or a no page</p>
                   <p class="pj-item-text">Where the home is, whose it is, when the work would start, and whether the range fits. The yes page offers a call or a site visit. The no page says why in plain words, points to the guides, and still offers "Book a call anyway".</p>
+                </li>
+                <li class="pj-item" id="web-leave-number" data-surface="website staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"Leave your number" on the no page</p>
+                  <p class="pj-item-text">For people not ready on timing or budget: a name, a phone or email, and when to get in touch. Proven end to end on live; the details reach the staff Follow-ups list.</p>
+                </li>
+                <li class="pj-item" id="web-calc-nav" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"Price calculator" first in the header, and prompts on the home page</p>
+                  <p class="pj-item-text">On every page, so people who arrive from a search can find it. The home page adds a prompt and "See what a … typically costs" links by job.</p>
+                </li>
+                <li class="pj-item" id="web-call-now" data-surface="website booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">"Call now"</p>
+                  <p class="pj-item-text">Beside the booking choices and on the yes page, shown only while calls are being taken. Taps are counted with nothing stored on the device; proven on live with one test tap, since removed.</p>
+                </li>
+                <li class="pj-item" id="web-video-2-page" data-surface="website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">The unlisted page for video 2</p>
+                  <p class="pj-item-text">The logo, one line and video 2 with Chris's voice and captions, with nothing else to tap away to. Hidden from search engines and from the site's menus.</p>
                 </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
@@ -249,7 +269,12 @@
                 <li class="pj-item" id="staff-follow-ups" data-surface="staff" data-commentable>
                   <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Follow-ups list for staff</p>
-                  <p class="pj-item-text">Where details left on the no page are stored and listed, with when to get in touch and "Mark as contacted". The form on the no page is still being built.</p>
+                  <p class="pj-item-text">Where details left on the no page are stored and listed, with when to get in touch and "Mark as contacted". Nothing is sent automatically.</p>
+                </li>
+                <li class="pj-item" id="staff-funnel-report" data-surface="staff" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">The Funnel section of the Report</p>
+                  <p class="pj-item-text">Saw a price, answered, qualified, booked, call held, estimate, quote, won, by campaign. Visits to the site are not counted, because the site records none.</p>
                 </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
@@ -300,30 +325,20 @@
           <div class="pj-fold-body">
             <p class="pj-fold-intro">Work that has started and is not live yet, with who it waits on.</p>
             <ul class="pj-items">
-              <li class="pj-item" id="fl-call-now" data-surface="website booking staff" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">Call now and phone enquiries</p>
-                <p class="pj-item-text">A "Call now" button beside "Book a call", shown only in the working hours set in the console, with taps counted and nothing stored on the device. A "New phone enquiry" screen for staff. A visit link Chris's father shares from his own phone, where the customer picks a site visit time and fills in what is missing.</p>
+              <li class="pj-item" id="fl-phone-enquiry" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Built, in checks</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">"New phone enquiry" for staff</p>
+                <p class="pj-item-text">One short screen to add someone who rang: name, phone, the job, where, notes. It becomes a normal enquiry at "Call held, your move", and warns if that number already has an open one.</p>
               </li>
-              <li class="pj-item" id="fl-video-2-page" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Going live shortly</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">An unlisted page for video 2, /your-estimate/</p>
-                <p class="pj-item-text">The logo, one line and the video, with nothing else to tap away to. Chris's father opens it at the visit or sends the link. The files are handed over. Chris will test it once it is up.</p>
+              <li class="pj-item" id="fl-visit-link" data-surface="staff booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Next to build</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">The visit link shared from the phone, and the customer's page behind it</p>
+                <p class="pj-item-text">Chris's father shares the link from his own phone after the call. The customer sees what was noted, picks a site visit time, and fills in what is missing, such as an email and the address.</p>
               </li>
-              <li class="pj-item" id="fl-leave-number" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">"Leave your number" form on the no page</p>
-                <p class="pj-item-text">For people not ready yet or short of budget: a name, a phone or email, and when to get in touch. The staff list behind it is live. Chris will test it once it is up.</p>
-              </li>
-              <li class="pj-item" id="fl-calc-nav" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">"Price calculator" in the site header, and a prompt on the home page</p>
-                <p class="pj-item-text">So people who arrive from a search can find the calculator.</p>
-              </li>
-              <li class="pj-item" id="fl-funnel-report" data-surface="staff" data-commentable>
+              <li class="pj-item" id="fl-report-phone" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
-                <p class="pj-item-title">The Funnel section of the staff Report</p>
-                <p class="pj-item-text">Saw a price, answered the questions, qualified, booked, call held, and on to won, by campaign and by period, plus a line for phone enquiries. Built only from what the system already records.</p>
+                <p class="pj-item-title">The Report's phone figures</p>
+                <p class="pj-item-text">Call now taps, phone enquiries added, visit links shared and site visits booked from them, side by side. Phone enquiries are kept out of the web-form figures.</p>
               </li>
               <li class="pj-item" id="fl-ux-review-13" data-surface="website" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">With Chris</span><span class="pj-chip pj-chip--surface">Website</span></div>
@@ -337,8 +352,8 @@
               </li>
               <li class="pj-item" id="fl-phone-test-calc" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">Proving the calculator on live</p>
-                <p class="pj-item-text">Still to see on live: whole home and several rooms, a booking from the no page, and the answers block and settings in the console.</p>
+                <p class="pj-item-title">Proving on live</p>
+                <p class="pj-item-text">Still to see on live: the Follow-ups list and the Funnel section with a staff sign-in; Call now hiding at closing time; dialling from Call now on a real phone; the video page on an iPad or iPhone; whole home and several rooms on the calculator; a booking from the no page; and the answers block and settings in the console.</p>
               </li>
               <li class="pj-item" id="fl-job-plan-trial" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
@@ -420,6 +435,16 @@
           <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
             <ul class="pj-items">
+              <li class="pj-item" id="wc-test-follow-ups" data-surface="website staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Test "leave your number", then look at Follow-ups in the console</p>
+                <p class="pj-item-text">Answer the questions so the no page shows the form, leave details, then check they appear in Follow-ups.</p>
+              </li>
+              <li class="pj-item" id="wc-video-page-ios" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Try the video 2 page on an iPad or iPhone</p>
+                <p class="pj-item-text">It has not been seen on iOS yet: sound, captions and full screen.</p>
+              </li>
               <li class="pj-item" id="wc-video-2-timing" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
                 <p class="pj-item-title">Listen to video 2 and say where the screens are out of step with the voice</p>

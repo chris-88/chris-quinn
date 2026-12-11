@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "journeys": [
     {
       "id": "find-and-price",
@@ -179,6 +179,7 @@
       "description": "A homeowner who has just seen a guide price on q3interiors.ie taps \"Book a call\": the booking site opens on the project step with the job already chosen, takes their details, offers call times, confirms the booking, and lets them move or cancel it later.",
       "surface": "booking site",
       "order": 2,
+      "publicNote": "Once sales video 1 is approved, a video block follows the confirmation details on the \"Call booked\" screen. It is built and switched off, so no screen of it is shown here yet.",
       "screens": [
         {
           "id": "project",

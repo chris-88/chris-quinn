@@ -15,8 +15,8 @@
     currency: 'EUR',
     maximumFractionDigits: 0,
   })
-  const range = (low, high) =>
-    low === high ? euro.format(low) : `${euro.format(low)} to ${euro.format(high)}`
+  // q3-website src/lib/calculator/state.ts formatRange(): "€9,000 – €13,000".
+  const range = (low, high) => `${euro.format(low)} – ${euro.format(high)}`
 
   /* q3-website src/lib/comparison.ts, sharedScale(): one scale for both ranges, with a margin of
      a quarter of their combined spread on each side. */

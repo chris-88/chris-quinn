@@ -56,6 +56,7 @@
           <li class="pj-toc-sub"><a href="#type">Type</a></li>
           <li class="pj-toc-sub"><a href="#spacing">Spacing and layout</a></li>
           <li class="pj-toc-sub"><a href="#a11y">Accessibility</a></li>
+          <li class="pj-toc-sub"><a href="#videos">Sales videos</a></li>
           <li><a href="#components">2. Components</a></li>
           <li class="pj-toc-sub"><a href="#g-website">Website</a></li>
           <li class="pj-toc-sub"><a href="#g-booking">Booking site</a></li>
@@ -73,7 +74,7 @@
             How Q3 Interiors looks, sounds and behaves on its four surfaces: the rules, the
             components working as they do in the product, and every screen of each journey.
           </p>
-          <p class="pj-meta">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+          <p class="pj-meta">Last updated <time datetime="2026-12-11">11 December 2026</time></p>
         </div>
 
         <!-- ================================================================================ -->
@@ -235,6 +236,37 @@
                 <li>Reduced motion turns off slides and transitions. 320 px with 200 % text must still work.</li>
               </ul>
             </div>
+          </section>
+
+          <section class="pj-section" id="videos" aria-labelledby="videos-h">
+            <h3 class="pj-h3" id="videos-h">Sales videos</h3>
+            <div class="pj-table-wrap">
+              <table class="pj-table">
+                <caption class="pj-sr">The two sales videos</caption>
+                <thead><tr><th scope="col">Video</th><th scope="col">For</th><th scope="col">Where it is shown</th></tr></thead>
+                <tbody>
+                  <tr><td>1. How we run a job<br /><span class="pj-muted pj-small">about two minutes, silent for now</span></td><td>Someone who has just booked a call: what the call is, how Q3 works, what to have ready.</td><td>The booking site's call confirmation, once approved. Not before booking, and not in ads.</td></tr>
+                  <tr><td>2. While we work out your estimate<br /><span class="pj-muted pj-small">being cut to Chris's recorded voice</span></td><td>The customer at the site visit, while Chris's father works out and sends the estimate: what an estimate is and how to read it.</td><td>On his phone or iPad at the visit, or sent as a link to an unlisted page.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pj-prose" style="margin-top: 12px">
+              <ul>
+                <li><strong>Look:</strong> white type on black, Roboto, the white wordmark at the top of every screen. One idea per screen, large and left aligned. 4:5 and 9:16.</li>
+                <li><strong>Step marker:</strong> a short rule of three dashes above the line marks a step in a list ("what to have ready").</li>
+                <li><strong>Question, then answer:</strong> the customer's question in quotation marks, bold, then Q3's answer in regular weight under it.</li>
+                <li><strong>Customer quotes:</strong> real reviews are still to be added. The video is not shown to anyone until they are.</li>
+                <li><strong>Voice:</strong> Chris records the voice-overs and the screens are cut to the voice. Structure for video 1: the twelve-part sales video order, opened by "You're booked" because it plays after booking.</li>
+                <li><strong>End card:</strong> the large wordmark and the line "Your renovation. One person to talk to."</li>
+              </ul>
+            </div>
+            <ul class="pj-cards" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-top: 12px">
+              <li><figure style="margin: 0"><img src="video/video-1-s01.webp" width="480" height="600" alt="Video 1, first screen: You're booked. Thank you." style="width: 100%; height: auto; border-radius: 6px" loading="lazy" /><figcaption class="pj-small pj-muted">Opening</figcaption></figure></li>
+              <li><figure style="margin: 0"><img src="video/video-1-s12.webp" width="480" height="600" alt="Video 1: the promise, one idea on one screen." style="width: 100%; height: auto; border-radius: 6px" loading="lazy" /><figcaption class="pj-small pj-muted">One idea per screen</figcaption></figure></li>
+              <li><figure style="margin: 0"><img src="video/video-1-s18.webp" width="480" height="600" alt="Video 1: the question Will the price change, then the answer about a written quote." style="width: 100%; height: auto; border-radius: 6px" loading="lazy" /><figcaption class="pj-small pj-muted">Question, then answer</figcaption></figure></li>
+              <li><figure style="margin: 0"><img src="video/video-1-s27.webp" width="480" height="600" alt="Video 1: a step marker above: Rough sizes. A few photos. And when you'd like to start." style="width: 100%; height: auto; border-radius: 6px" loading="lazy" /><figcaption class="pj-small pj-muted">Step marker</figcaption></figure></li>
+              <li><figure style="margin: 0"><img src="video/video-1-s30.webp" width="480" height="600" alt="Video 1, end card: the wordmark and Your renovation. One person to talk to." style="width: 100%; height: auto; border-radius: 6px" loading="lazy" /><figcaption class="pj-small pj-muted">End card</figcaption></figure></li>
+            </ul>
           </section>
         </section>
 
@@ -551,11 +583,24 @@
                       </div>
                     </div>
                     <p>Both are for the same job, to the same standard. VAT included.</p>
-                    <p class="q3-title" data-why></p>
+                    <p class="q3-muted">Typical bathroom, about 5 m², 7 of 7 usual parts</p>
+                    <button class="q3-quiet-link" type="button" style="align-self: flex-start">Change my answers</button>
+                    <section class="q3-col" style="gap: 0; margin-top: 16px" aria-labelledby="cmp-why">
+                      <h3 class="q3-title" style="padding-bottom: 12px" id="cmp-why" data-why></h3>
+                      <div class="q3-why-item"><span class="q3-medium">Labour</span><span>We plan the work so each trade comes in when the job is ready for them, and nobody is paid to wait.</span></div>
+                      <div class="q3-why-item"><span class="q3-medium">Materials</span><span>We order what your job needs, when it needs it, so less is wasted or sent back.</span></div>
+                      <div class="q3-why-item"><span class="q3-medium">Running the job</span><span>One person runs your job from the first visit to the finish, to one plan.</span></div>
+                      <div class="q3-why-item"><span class="q3-medium">Right first time</span><span>We check each stage before the next one starts, so nothing has to be done twice.</span></div>
+                    </section>
+                    <div class="q3-col" style="margin-top: 16px">
+                      <p class="q3-muted">Guide prices, checked December 2026. Neither is our price for your job: most jobs need a site visit before we can price them.</p>
+                      <button class="q3-btn q3-btn--block" type="button">Next: four quick questions</button>
+                    </div>
                   </div>
                   <div data-without hidden class="q3-col" style="max-width: 40rem">
                     <p class="q3-section">Bathrooms like this typically cost</p>
-                    <div class="q3-result-box"><p class="q3-section" data-single></p><p class="q3-medium">VAT included</p><p class="q3-muted">A typical bathroom of about 5 m², with all usual parts</p></div>
+                    <div class="q3-result-box"><p class="q3-section" data-single></p><p class="q3-medium">VAT included</p><p class="q3-muted">Typical bathroom, about 5 m², 7 of 7 usual parts</p></div>
+                    <button class="q3-quiet-link" type="button" style="align-self: flex-start">Change my answers</button>
                   </div>
                   <fieldset class="q3-col" style="gap: 10px; padding: 16px; background: #f5f5f5; border-radius: 4px">
                     <legend class="q3-state-label" style="padding: 0 4px">Try it: the two ranges</legend>
@@ -579,9 +624,10 @@
                   <li>Different ranges: heading "How we keep the price down".</li>
                   <li>Equal ranges: "How we run your job".</li>
                   <li>Comparison switched off in the backend: one boxed range, no comparison words.</li>
+                  <li>From 1,024 px the four lines sit in a column beside the comparison; on a phone they come between it and the button, as here.</li>
                 </ul></div>
               </div>
-              <p class="pj-differs">the starting figures are the published bathroom guide on q3interiors.ie; the product gets both ranges from the backend.</p>
+              <p class="pj-differs">the starting figures are the published bathroom guide on q3interiors.ie; the product gets both ranges from the backend. UX review 13 (price first, then quality, time and trust) is in flight and will change this block.</p>
             </section>
 
             <section class="pj-comp" id="c-part-by-part" data-comment-section="component/part-by-part">
@@ -595,11 +641,11 @@
                   <h3 class="q3-title" id="pbp-h">With Q3, part by part</h3>
                   <p class="q3-sm q3-muted">Each part is rounded on its own, so the parts will not add up exactly to the range.</p>
                   <dl class="q3-parts">
-                    <div><dt>Strip out the old room</dt><dd>€650 to €950</dd></div>
-                    <div><dt>Plumbing</dt><dd>€1,600 to €2,300</dd></div>
-                    <div><dt>New suite and fittings</dt><dd>€2,400 to €3,500</dd></div>
-                    <div><dt>Electrics and lighting</dt><dd>€700 to €1,000</dd></div>
-                    <div><dt>Wall tiles</dt><dd>€1,900 to €2,700</dd></div>
+                    <div><dt>Strip out the old room</dt><dd>€650 – €950</dd></div>
+                    <div><dt>Plumbing</dt><dd>€1,600 – €2,300</dd></div>
+                    <div><dt>New suite and fittings</dt><dd>€2,400 – €3,500</dd></div>
+                    <div><dt>Electrics and lighting</dt><dd>€700 – €1,000</dd></div>
+                    <div><dt>Wall tiles</dt><dd>€1,900 – €2,700</dd></div>
                   </dl>
                   <h3 class="q3-title" style="margin-top: 16px">What moves it</h3>
                   <ul class="q3-bullets"><li>The fittings you choose</li><li>Moving the toilet or shower</li><li>Access, parking and how far materials have to travel</li></ul>
@@ -629,20 +675,20 @@
                   <p class="q3-eyebrow">Guides</p>
                   <p class="q3-section">How much does a bathroom renovation cost in Ireland?</p>
                   <div class="q3-col">
-                    <p class="q3-medium">A typical bathroom of about 5 m², with all seven usual parts</p>
+                    <p class="q3-lg">A typical bathroom of about 5 m², with all seven usual parts:</p>
                     <div class="q3-compare">
-                      <div class="q3-compare-row"><div class="q3-compare-line"><p class="q3-muted">Typical in Ireland</p><p class="q3-title q3-muted">€9,500 to €13,500</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar" style="left: 25%; width: 44.4%"></span></div></div>
-                      <div class="q3-compare-row"><div class="q3-compare-line"><p>Typical with Q3</p><p class="q3-section">€9,000 to €13,000</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar q3-bar--q3" style="left: 19.4%; width: 44.4%"></span></div></div>
+                      <div class="q3-compare-row"><div class="q3-compare-line"><p class="q3-muted">Typical in Ireland</p><p class="q3-title q3-muted">€9,500 – €13,500</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar" style="left: 24.1%; width: 59.3%"></span></div></div>
+                      <div class="q3-compare-row"><div class="q3-compare-line"><p>Typical with Q3</p><p class="q3-section">€9,000 – €13,000</p></div><div class="q3-track" aria-hidden="true"><span class="q3-bar q3-bar--q3" style="left: 16.7%; width: 59.3%"></span></div></div>
                     </div>
                   </div>
                   <p>Both are for the same job, to the same standard. VAT included.</p>
-                  <p class="q3-sm q3-muted">Guide prices, checked December 2026. Neither is our price for your job: most jobs need a site visit before we can price them.</p>
+                  <p class="q3-muted">Guide prices, checked December 2026. Neither is our price for your job: most jobs need a site visit before we can price them.</p>
                   <div class="q3-col" style="gap: 0">
                     <h3 class="q3-title" style="padding-bottom: 12px">How we keep the price down</h3>
-                    <div class="q3-why-item"><span class="q3-medium">Labour</span><span class="q3-muted">We plan the work so each trade comes in when the job is ready for them, and nobody is paid to wait.</span></div>
-                    <div class="q3-why-item"><span class="q3-medium">Materials</span><span class="q3-muted">We order what your job needs, when it needs it, so less is wasted or sent back.</span></div>
-                    <div class="q3-why-item"><span class="q3-medium">Running the job</span><span class="q3-muted">One person runs your job from the first visit to the finish, to one plan.</span></div>
-                    <div class="q3-why-item"><span class="q3-medium">Right first time</span><span class="q3-muted">We check each stage before the next one starts, so nothing has to be done twice.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Labour</span><span>We plan the work so each trade comes in when the job is ready for them, and nobody is paid to wait.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Materials</span><span>We order what your job needs, when it needs it, so less is wasted or sent back.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Running the job</span><span>One person runs your job from the first visit to the finish, to one plan.</span></div>
+                    <div class="q3-why-item"><span class="q3-medium">Right first time</span><span>We check each stage before the next one starts, so nothing has to be done twice.</span></div>
                   </div>
                 </div>
               </div>

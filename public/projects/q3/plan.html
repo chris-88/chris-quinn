@@ -13,7 +13,8 @@
       chips           pj-chip--live, --doing, --waiting, --parked; plus a pj-chip--surface label.
   - Move an item between sections by moving its <li>. Next is in order: the first <li> goes first.
   - Decisions are newest first, each with a one-line reason in .pj-item-why.
-  - Update "Where we are now", the "Last updated" date here and on index.html.
+  - At every change of state, rewrite the "Today" block at the top (date and three or four bullets),
+    then "Where we are now", and the "Last updated" date on index.html.
   Sources: vault efforts/q3-effort.md, atlas/now.md (Q3 lines), cards/canonical/q3/.
 -->
 <html lang="en-IE">
@@ -45,6 +46,7 @@
         </button>
         <p class="pj-toc-title">Contents</p>
         <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#today">Today</a></li>
           <li><a href="#now">Where we are now</a></li>
           <li><a href="#live">What is live</a></li>
           <li><a href="#in-flight">In flight</a></li>
@@ -57,11 +59,21 @@
       </nav>
 
       <main id="main" class="pj-main">
-        <div class="pj-hero">
+        <div class="pj-hero" style="padding-bottom: 8px">
           <p class="pj-eyebrow">~/projects/q3/plan</p>
           <h1 class="pj-h1">Plan</h1>
-          <p class="pj-meta">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
         </div>
+
+        <!-- TODAY: replace the date and the three or four bullets at each change of state. Keep it short. -->
+        <section class="pj-today" id="today" aria-labelledby="today-h">
+          <h2 class="pj-today-title" id="today-h">Today · <time datetime="2026-12-11">Friday 11 December 2026</time></h2>
+          <ul>
+            <li><strong>Proven:</strong> Chris booked a call from the yes page himself. Price, questions, booking and the enquiry all line up.</li>
+            <li><strong>Moved:</strong> sales video 1 is rewritten and now plays after a call is booked. Its slot on the booking site is built and switched off until it is approved.</li>
+            <li><strong>In flight:</strong> video 2 cut to Chris's voice, the video 2 page, "leave your number" on the no page, the calculator in the site header, the Funnel report, and UX review 13.</li>
+            <li><strong>Waiting on Chris:</strong> the video 1 voice-over re-recorded tonight, then the Meta pixel id, then real customer reviews tomorrow.</li>
+          </ul>
+        </section>
 
         <section id="now" aria-labelledby="now-h">
           <h2 class="pj-h2" id="now-h">Where we are now</h2>
@@ -70,11 +82,11 @@
               All four surfaces are live. A homeowner can find a guide price on the website, answer
               four quick questions, book a free call or site visit, and get an estimate and a quote.
               Chris's father runs each enquiry in the staff console, through to a won job and its
-              plan. Sole traders can use Q3 Estimates to price a job and send it. Since the second
-              release of 10 December, the questions after the price tell us whether a call is the
-              right next step, and two sales videos wait for Chris's approval. The work now is
-              testing it all on a phone, getting Chris's father's own details in, and then the
-              first real campaign.
+              plan. Sole traders can use Q3 Estimates to price a job and send it. The questions
+              after the price tell us whether a call is the right next step, and Chris has booked
+              through them end to end. The two sales videos are being finished with Chris's own
+              voice and real reviews. The work now is the last pieces of the funnel, the report
+              that shows how it is doing, and then the first real campaign.
             </p>
           </div>
         </section>
@@ -157,6 +169,16 @@
                   <p class="pj-item-title">Arrival from the calculator</p>
                   <p class="pj-item-text">The job is already chosen, and what they saw on the calculator travels with the enquiry.</p>
                 </li>
+                <li class="pj-item" id="book-from-yes-proven" data-surface="booking website" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live</span></div>
+                  <p class="pj-item-title">Booking from the yes page, proven end to end</p>
+                  <p class="pj-item-text">Chris's own test: the enquiry holds the calculation, the outcome and all four answers.</p>
+                </li>
+                <li class="pj-item" id="book-video-slot" data-surface="booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live, switched off</span></div>
+                  <p class="pj-item-title">A video slot on the call confirmation</p>
+                  <p class="pj-item-text">Sales video 1 plays under the booking details once it is approved. Off until then.</p>
+                </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
             </div>
@@ -212,7 +234,12 @@
                 <li class="pj-item" id="staff-sales-videos" data-surface="staff" data-commentable>
                   <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--live">Live</span></div>
                   <p class="pj-item-title">Long videos in the ad kit, and two sales videos published for approval</p>
-                  <p class="pj-item-text">Videos up to ten minutes that play once. "How we run a job" (3 minutes) and "While we work out your estimate" (8 minutes) wait in Ads for approval.</p>
+                  <p class="pj-item-text">Videos up to ten minutes that play once. "How we run a job" and "While we work out your estimate" wait in Ads for approval.</p>
+                </li>
+                <li class="pj-item" id="staff-video-1-v4" data-surface="staff booking" data-commentable>
+                  <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--live">Live in Ads</span></div>
+                  <p class="pj-item-title">Sales video 1 rewritten: twelve parts, after the booking</p>
+                  <p class="pj-item-text">Version 4, about two minutes, silent until Chris's voice-over is cut in. Opens with "You're booked" because it now plays once a call is booked.</p>
                 </li>
               </ul>
               <p class="pj-empty" data-empty hidden>Nothing for this surface.</p>
@@ -261,16 +288,47 @@
         <details class="pj-fold" id="in-flight" open>
           <summary><h2 class="pj-h2">In flight</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
+            <p class="pj-fold-intro">Work that has started and is not live yet, with who it waits on.</p>
             <ul class="pj-items">
+              <li class="pj-item" id="fl-video-2-voice" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Video 2 cut to Chris's recorded voice</p>
+                <p class="pj-item-text">The screens are timed to the voice, about four and a half minutes, all content kept. The ad kit gains sound. Then it waits on Chris's approval.</p>
+              </li>
+              <li class="pj-item" id="fl-video-2-page" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">An unlisted page for video 2, /your-estimate/</p>
+                <p class="pj-item-text">The logo, one line and the video, with nothing else to tap away to. Chris's father opens it at the visit or sends the link. Chris will test it once it is up.</p>
+              </li>
+              <li class="pj-item" id="fl-leave-number" data-surface="website staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">"Leave your number" on the no page, and a Follow-ups list for staff</p>
+                <p class="pj-item-text">For people not ready yet or short of budget: a name, a phone or email, and when to get in touch. Staff see a list and ring when it is time. Chris will test it once it is up.</p>
+              </li>
+              <li class="pj-item" id="fl-calc-nav" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">"Price calculator" in the site header, and a prompt on the home page</p>
+                <p class="pj-item-text">So people who arrive from a search can find the calculator.</p>
+              </li>
+              <li class="pj-item" id="fl-funnel-report" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Building</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">The Funnel section of the staff Report</p>
+                <p class="pj-item-text">Saw a price, answered the questions, qualified, booked, call held, and on to won, by campaign and by period. Built only from what the system already records.</p>
+              </li>
+              <li class="pj-item" id="fl-ux-review-13" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">In review</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">UX review 13: price first, then quality, time and trust</p>
+                <p class="pj-item-text">A new design for the comparison, led by icons, that opens on the price and follows with the rest as one package. Mocks go to Chris for his view.</p>
+              </li>
               <li class="pj-item" id="fl-project-docs" data-surface="all" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">All</span></div>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">Ongoing</span><span class="pj-chip pj-chip--surface">All</span></div>
                 <p class="pj-item-title">These pages: a living plan and design</p>
-                <p class="pj-item-text">Comments left here are picked up by the assistant. Screens for the staff and estimating journeys are still being taken.</p>
+                <p class="pj-item-text">Updated at every release or change of state. Comments left here are picked up by the assistant.</p>
               </li>
               <li class="pj-item" id="fl-phone-test-calc" data-surface="website booking" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Website</span></div>
                 <p class="pj-item-title">Proving the calculator on live</p>
-                <p class="pj-item-text">Still to see on live: whole home and several rooms, a real booking from the yes page and from the no page, and the answers block and settings in the console.</p>
+                <p class="pj-item-text">Still to see on live: whole home and several rooms, a booking from the no page, and the answers block and settings in the console.</p>
               </li>
               <li class="pj-item" id="fl-job-plan-trial" data-surface="staff" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-01</span><span class="pj-chip pj-chip--doing">In flight</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
@@ -292,20 +350,15 @@
           <summary><h2 class="pj-h2">Next, in order</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
             <ol class="pj-items pj-items--ordered">
-              <li class="pj-item" id="nx-video-1" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">"How we run a job" onto the yes page</p>
-                <p class="pj-item-text">As soon as Chris approves it.</p>
+              <li class="pj-item" id="nx-video-1" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Cut video 1 to Chris's new voice-over, then switch it on</p>
+                <p class="pj-item-text">Once the voice-over and the real reviews are in and Chris approves it: on the call confirmation, then linked from the confirmation email.</p>
               </li>
-              <li class="pj-item" id="nx-video-2-page" data-surface="staff" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
-                <p class="pj-item-title">A plain page to play or send "While we work out your estimate"</p>
-                <p class="pj-item-text">For the site visit, while the estimate is made.</p>
-              </li>
-              <li class="pj-item" id="nx-leave-number" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">Optional "leave your number" on the no page</p>
-                <p class="pj-item-text">Only if Chris wants it: the calculator takes no name or number today, so there is nobody to come back to.</p>
+              <li class="pj-item" id="nx-meta-pixel-on" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Turn on the Meta pixel on the yes page</p>
+                <p class="pj-item-text">As soon as Chris sends the pixel id. The consent panel then appears.</p>
               </li>
               <li class="pj-item" id="nx-answers-in-console" data-surface="staff estimates" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip">Next</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
@@ -357,15 +410,30 @@
           <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
             <ul class="pj-items">
-              <li class="pj-item" id="wc-video-approval" data-surface="staff website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
-                <p class="pj-item-title">Approve the two sales videos</p>
-                <p class="pj-item-text">"How we run a job" (3 minutes, for the yes page) and "While we work out your estimate" (8 minutes, for the site visit). Both are in Ads.</p>
+              <li class="pj-item" id="wc-video-1-voice" data-surface="staff booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Re-record the video 1 voice-over to the new script</p>
+                <p class="pj-item-text">The first take was of the earlier script. Planned for tonight.</p>
               </li>
               <li class="pj-item" id="wc-meta-pixel" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
                 <p class="pj-item-title">The Meta pixel id</p>
-                <p class="pj-item-text">From Meta Events Manager. Until it is set, the yes page asks nothing and loads nothing from Meta.</p>
+                <p class="pj-item-text">From Meta Events Manager, after the voice-over. Until it is set, the yes page asks nothing and loads nothing from Meta.</p>
+              </li>
+              <li class="pj-item" id="wc-reviews" data-surface="staff booking" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Real customer reviews for video 1</p>
+                <p class="pj-item-text">Customer reviews are to be added. Chris is pulling them from old reviews on 12 December. Video 1 is not shown to anyone until they are in.</p>
+              </li>
+              <li class="pj-item" id="wc-video-approval" data-surface="staff website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Approve the two sales videos</p>
+                <p class="pj-item-text">"How we run a job" (after a call is booked) and "While we work out your estimate" (at the site visit), once each has its voice. Both are in Ads.</p>
+              </li>
+              <li class="pj-item" id="wc-ux-13" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--waiting">Soon</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">His view of the UX review 13 mocks</p>
+                <p class="pj-item-text">When they arrive: price first, then quality, time and trust.</p>
               </li>
               <li class="pj-item" id="wc-phone-test" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-09</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Website</span></div>
@@ -453,6 +521,31 @@
           <div class="pj-fold-body">
             <p class="pj-fold-intro">Newest first. The full record of each is in the vault.</p>
             <ul class="pj-items">
+              <li class="pj-item" id="d-video-1-after-booking" data-surface="booking staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--surface">Booking site</span></div>
+                <p class="pj-item-title">Video 1 follows the twelve-part sales video structure and plays after a call is booked</p>
+                <p class="pj-item-text pj-item-why">Chris: a pitch before booking did not fit someone who had already qualified. After booking it prepares them for the call. Replaces "video 1 on the yes page".</p>
+              </li>
+              <li class="pj-item" id="d-chris-voice" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">Chris records the voice-overs; the screens are cut to the voice</p>
+                <p class="pj-item-text pj-item-why">The pictures follow the voice, so the words and the screens land together.</p>
+              </li>
+              <li class="pj-item" id="d-no-auto-follow-up" data-surface="website staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Nothing is sent automatically to people who leave their details on the no page</p>
+                <p class="pj-item-text pj-item-why">A person gets in touch when it is time. The form says the details are used once, for that, and nothing else.</p>
+              </li>
+              <li class="pj-item" id="d-funnel-report-from-records" data-surface="staff" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--surface">Staff console</span></div>
+                <p class="pj-item-title">The funnel report is built only from what the system already records</p>
+                <p class="pj-item-text pj-item-why">No new tracking on any customer page and nothing new stored on a customer's device.</p>
+              </li>
+              <li class="pj-item" id="d-price-first-package" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-11</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Price opens the comparison, then quality, time and trust as one package</p>
+                <p class="pj-item-text pj-item-why">Chris: a cost-conscious cohort needs to see the price first, then that it is not only about cost.</p>
+              </li>
               <li class="pj-item" id="d-questions-after-price" data-surface="website booking" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-10</span><span class="pj-chip pj-chip--surface">Website</span></div>
                 <p class="pj-item-title">Four qualifying questions come after the price, not before it</p>

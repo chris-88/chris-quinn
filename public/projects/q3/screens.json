@@ -28,9 +28,25 @@
           "id": "home",
           "file": "find-and-price/03-home.webp",
           "title": "Home page",
-          "note": "They see who Q3 is, what it does and the two free ways to start: a call or a site visit.",
+          "note": "They see who Q3 is, what it does and the two free ways to start: a call or a site visit. (Taken before the header link and the Call now button; the next two screens show the home page now.)",
           "width": 390,
           "height": 5992
+        },
+        {
+          "id": "home-calculator-prompt",
+          "file": "find-and-price/07-header-and-home-prompt-390.png",
+          "title": "Home page: the way to the calculator",
+          "note": "\"Price calculator\" comes first in the header on every page, and a prompt under the booking choices says \"See what jobs like yours typically cost\".",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "home-call-now",
+          "file": "find-and-price/11-call-now-live-390.png",
+          "title": "Home page: Call now",
+          "note": "\"Call now\" sits under the booking choices, and on the yes page, only while calls are being taken. Taps are counted; nothing is stored on the device.",
+          "width": 393,
+          "height": 801
         },
         {
           "id": "our-work",
@@ -127,6 +143,22 @@
           "note": "Come back within six months of starting; the guides help until then.",
           "width": 390,
           "height": 1286
+        },
+        {
+          "id": "follow-up-form",
+          "file": "find-and-price/04-follow-up-form-390.png",
+          "title": "Not yet: leave your details",
+          "note": "For people not ready on timing or budget: a name, a phone or email, and when to get in touch. Used once, for that.",
+          "width": 342,
+          "height": 939
+        },
+        {
+          "id": "follow-up-sent",
+          "file": "find-and-price/06-follow-up-sent-390.png",
+          "title": "Not yet: details sent",
+          "note": "\"Thanks. We'll be in touch around then.\" Staff see it in the Follow-ups list; nothing is sent automatically.",
+          "width": 390,
+          "height": 844
         },
         {
           "id": "calculator-extension",
@@ -315,6 +347,23 @@
           "file": "book-a-visit/06-contact-asked.webp",
           "title": "Contact asked for",
           "note": "Q3 is told to get in touch instead.",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": "site-visit",
+      "title": "At the site visit",
+      "description": "While Chris's father works out the estimate at the visit, the customer watches sales video 2 on his phone or iPad, or on their own phone from a link. The page is unlisted and has nothing else to tap away to.",
+      "surface": "q3interiors.ie",
+      "order": 3.5,
+      "screens": [
+        {
+          "id": "your-estimate",
+          "file": "site-visit/02-your-estimate-390.png",
+          "title": "While we work out your estimate",
+          "note": "The video page: the logo, one line and video 2 with Chris's voice and captions. No autoplay; full screen on tap.",
           "width": 390,
           "height": 844
         }

@@ -435,6 +435,89 @@
       ]
     },
     {
+      "id": "phone-enquiry",
+      "title": "A phone enquiry",
+      "description": "Someone rings instead of using the website. Chris's father adds them in the console after the call, sends the visit link from his own phone, and the customer books the site visit and fills in what is missing.",
+      "surface": "staff console and booking site",
+      "order": 4.5,
+      "screens": [
+        {
+          "id": "new",
+          "file": "phone-enquiry/phone-enquiry-new.png",
+          "title": "New phone enquiry",
+          "note": "After a call, staff add who rang and what the job is: name, phone, type of job, where, and notes only staff see. Saving records the call as held.",
+          "width": 390,
+          "height": 1382
+        },
+        {
+          "id": "duplicate",
+          "file": "phone-enquiry/phone-enquiry-duplicate.png",
+          "title": "That number already has an enquiry",
+          "note": "If an open enquiry already has the number, the screen says so and offers to open it instead.",
+          "width": 390,
+          "height": 1692
+        },
+        {
+          "id": "saved",
+          "file": "phone-enquiry/phone-enquiry-saved.png",
+          "title": "Saved as a normal enquiry",
+          "note": "It joins the list at \"Choose the next step\", with the call held. No email yet, so nothing is emailed until they give one.",
+          "width": 390,
+          "height": 1019
+        },
+        {
+          "id": "share-link",
+          "file": "phone-enquiry/phone-visit-share.png",
+          "title": "Send the visit link",
+          "note": "Chris's father shares a short message with the link from his own phone, or copies it. There is no text-message service.",
+          "width": 390,
+          "height": 1019
+        },
+        {
+          "id": "customer-page",
+          "file": "phone-enquiry/phone-visit-customer.png",
+          "title": "The customer's page",
+          "note": "It greets them by first name, shows what was noted on the call with a way to change it, offers site visit times, and asks for what is missing.",
+          "width": 390,
+          "height": 1596
+        },
+        {
+          "id": "customer-filled",
+          "file": "phone-enquiry/phone-visit-customer-filled.png",
+          "title": "The customer fills in the rest",
+          "note": "They correct the job if needed, pick a time, and add an email, the address and anything else. The button names the time it will book.",
+          "width": 390,
+          "height": 2043
+        },
+        {
+          "id": "customer-booked",
+          "file": "phone-enquiry/phone-visit-customer-booked.png",
+          "title": "Site visit booked",
+          "note": "The usual confirmation, and the confirmation email once they have given an email.",
+          "width": 390,
+          "height": 1127
+        },
+        {
+          "id": "new-desktop",
+          "file": "phone-enquiry/phone-enquiry-desktop.png",
+          "title": "New phone enquiry, on a laptop",
+          "note": "The same form in two columns, with the title and Save in the left column.",
+          "width": 1280,
+          "height": 900,
+          "desktop": true
+        },
+        {
+          "id": "customer-page-desktop",
+          "file": "phone-enquiry/phone-visit-customer-desktop.png",
+          "title": "The customer's page, on a laptop",
+          "note": "One column in the middle of the page, as on a phone.",
+          "width": 1280,
+          "height": 1592,
+          "desktop": true
+        }
+      ]
+    },
+    {
       "id": "staff-settings",
       "title": "Settings an admin uses",
       "description": "Booking hours with the daily capacity (visits per day and calls per unused visit), the price calculator rates with a worked example per room type and the customer comparison switch, campaign links, and the report.",

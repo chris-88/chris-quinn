@@ -10,6 +10,7 @@
       "estimate/usual-pricing"
     ],
     "publicNotes": {
+      "book-a-call": "Once sales video 1 is approved, a video block follows the confirmation details on the \"Call booked\" screen. It is built and switched off, so no screen of it is shown here yet.",
       "staff-settings": "Settings screens with prices, rates or business figures are kept out of this public page.",
       "estimate": "The screens with a tradesman's own costs and pricing are kept out of this public page."
     }

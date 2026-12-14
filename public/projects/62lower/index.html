@@ -1,8 +1,19 @@
 <!doctype html>
 <!--
-  /projects/62lower/: the 62 Lower landing page. Update "Last updated" whenever the plan or design
-  page changes. The two documents are plan.html and design.html in this folder.
-  Public page: read "These pages are public" in docs/projects.md before adding anything.
+  /projects/62lower/: the 62 Lower hub. A workspace for Chris and his assistant, not a brochure.
+
+  Public page: read "These pages are public" in docs/projects.md before adding anything. The HTML
+  holds only what is safe to be public (the aim, the path in general words, the links). The working
+  detail (decisions, figures, activity) is private: it lives in the `decisions` and `activity`
+  tables on the 62 Lower backend and loads after sign-in (hub.js). To ask Chris something, insert a
+  row in `decisions`; never write the question here.
+
+  HOW TO UPDATE
+  - Status line: the stage, the gate and the date under the aim.
+  - The path: move data-state="now" to the gate in play, set earlier ones to "passed", and rewrite
+    each panel's "Where it stands". Keep the wording general.
+  - Workspace tiles: when something new exists, turn its "soon" tile into a link.
+  Record of decisions and reasons: the vault (Markdown is the record; this page is where we work).
 -->
 <html lang="en-IE">
   <head>
@@ -12,7 +23,9 @@
     <title>62 Lower · Projects</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <link rel="stylesheet" href="hub.css" />
     <script src="/projects/_shared/projects.js" defer></script>
+    <script src="hub.js" defer></script>
   </head>
   <body class="pj" data-project="62lower" data-doc="landing">
     <a class="pj-skip" href="#main">Skip to content</a>
@@ -22,56 +35,177 @@
         <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
         <span aria-current="page">62lower</span>
       </nav>
+      <div class="pj-top-end"><div class="pj-auth" data-auth></div></div>
     </header>
-    <main id="main" class="pj-shell pj-shell--narrow">
-      <div class="pj-hero">
+
+    <main id="main" class="pj-shell hub">
+      <div class="hub-hero">
         <p class="pj-eyebrow">~/projects/62lower</p>
         <h1 class="pj-h1">62 Lower</h1>
-        <div class="pj-prose">
-          <p class="pj-lede">
-            62 Lower Holdings is a company being set up to buy and run businesses. This project
-            gives it what it needs online: a public website, the tools the business works with,
-            and a private area for its members. Chris is writing the brief; until it lands, this
-            page records what already exists and what is being put in order.
-          </p>
-        </div>
-        <p class="pj-meta">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+        <p class="hub-aim">
+          Find out, with evidence, whether 62 Lower can buy established Irish businesses from
+          owners who want to step back, on fair terms, and run them well.
+        </p>
+        <p class="hub-status">
+          <span class="pj-chip pj-chip--live">Discovery</span>
+          <span class="pj-chip pj-chip--doing">Gate 0 of 5 · Mandate</span>
+          <span>Updated <time datetime="2026-12-14">14 December 2026</time></span>
+        </p>
       </div>
 
-      <h2 class="pj-h3" style="margin: 8px 0 16px">The two documents</h2>
-      <ul class="pj-cards pj-cards--2">
-        <li class="pj-card">
-          <h3 class="pj-h3"><a class="pj-card-link" href="plan.html">Plan</a></h3>
-          <p>
-            Where things stand: what exists today and whether it works, what is in flight, what
-            comes next, what is waiting on Chris, and the decisions made so far.
-          </p>
-          <span class="pj-card-go" aria-hidden="true">Open the plan →</span>
-        </li>
-        <li class="pj-card">
-          <h3 class="pj-h3"><a class="pj-card-link" href="design.html">Design</a></h3>
-          <p>
-            How the site looks today. Components and screens are added once the brief says what
-            is being built.
-          </p>
-          <span class="pj-card-go" aria-hidden="true">Open the design →</span>
-        </li>
-      </ul>
+      <!-- YOUR MOVE ============================================================================ -->
+      <section class="hub-section" aria-labelledby="move-h">
+        <div class="hub-head">
+          <h2 id="move-h">Your move</h2>
+          <span class="hub-count" data-when="in" data-decisions-count></span>
+        </div>
+        <p class="hub-lede">Decisions that are yours. Pick an option, add a note if you want, and save. The assistant picks the answer up from here; saying it in conversation works just as well.</p>
+        <div class="hub-locked" data-when="out">
+          <p>The decisions and the working detail are private. Sign in to see what is waiting on you.</p>
+          <button class="pj-btn pj-btn--primary" type="button" data-sign-in>Sign in</button>
+        </div>
+        <ul class="hub-decisions" data-when="in" data-decisions>
+          <li><p class="hub-empty">Loading…</p></li>
+        </ul>
+      </section>
 
-      <section class="pj-section" aria-labelledby="surfaces">
-        <h2 class="pj-h3" id="surfaces">Live surfaces</h2>
-        <ul class="pj-list">
-          <li>
-            <a href="http://62lower.ie">62lower.ie</a>
-            <span class="pj-muted pj-small">Holding page from July 2026. No secure connection yet, and sign-in does not work.</span>
+      <!-- THE PATH ============================================================================= -->
+      <section class="hub-section" aria-labelledby="path-h">
+        <div class="hub-head"><h2 id="path-h">The path</h2><span class="hub-count">6 gates</span></div>
+        <p class="hub-lede">Discovery moves through six gates. Each one needs evidence to pass, and any of them can end in a change of course or a stop. Nothing is bought, borrowed or promised along the way.</p>
+        <div class="hub-path" role="tablist" aria-label="Gates">
+          <button class="hub-step" type="button" role="tab" id="g0-tab" aria-controls="g0" data-state="now">
+            <span class="hub-step-no">Gate 0</span><span class="hub-step-name">Mandate</span><span class="hub-step-state">In play</span>
+          </button>
+          <button class="hub-step" type="button" role="tab" id="g1-tab" aria-controls="g1" data-state="started">
+            <span class="hub-step-no">Gate 1</span><span class="hub-step-name">Calculator</span><span class="hub-step-state">Started</span>
+          </button>
+          <button class="hub-step" type="button" role="tab" id="g2-tab" aria-controls="g2" data-state="ahead">
+            <span class="hub-step-no">Gate 2</span><span class="hub-step-name">First pilot</span><span class="hub-step-state">Ahead</span>
+          </button>
+          <button class="hub-step" type="button" role="tab" id="g3-tab" aria-controls="g3" data-state="ahead">
+            <span class="hub-step-no">Gate 3</span><span class="hub-step-name">Wider reach</span><span class="hub-step-state">Ahead</span>
+          </button>
+          <button class="hub-step" type="button" role="tab" id="g4-tab" aria-controls="g4" data-state="ahead">
+            <span class="hub-step-no">Gate 4</span><span class="hub-step-name">Real cases</span><span class="hub-step-state">Ahead</span>
+          </button>
+          <button class="hub-step" type="button" role="tab" id="g5-tab" aria-controls="g5" data-state="ahead">
+            <span class="hub-step-no">Gate 5</span><span class="hub-step-name">Decision</span><span class="hub-step-state">Ahead</span>
+          </button>
+        </div>
+
+        <div class="hub-gate" role="tabpanel" id="g0" aria-labelledby="g0-tab">
+          <h3>Gate 0 · Mandate</h3>
+          <p>Before anything else: who may decide what, and inside what limits.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>The company's records and who can act for it are checked, a small limit for discovery spending is agreed, and the rules for handling data are set.</dd></div>
+            <div><dt>Where it stands</dt><dd>In play. The checks on the company and authority are Chris's to make. Until this passes, all work stays local and uses made-up data.</dd></div>
+          </dl>
+        </div>
+        <div class="hub-gate" role="tabpanel" id="g1" aria-labelledby="g1-tab" hidden>
+          <h3>Gate 1 · Calculator</h3>
+          <p>A way to screen a business from its numbers that can be trusted.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>The calculation is tested, checked independently, versioned, and never calls a case a pass when something is missing.</dd></div>
+            <div><dt>Where it stands</dt><dd>Started. A reference version with tests came with the brief. The independent check and the month-by-month model are not done.</dd></div>
+          </dl>
+        </div>
+        <div class="hub-gate" role="tabpanel" id="g2" aria-labelledby="g2-tab" hidden>
+          <h3>Gate 2 · First pilot</h3>
+          <p>A small first sample of businesses, approached properly.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>A small list has been built and audited, the ways of making contact are lawful, the wording is approved, and answers can be taken in safely.</dd></div>
+            <div><dt>Where it stands</dt><dd>Ahead. Nobody is contacted before Chris approves the list, the channel and the wording.</dd></div>
+          </dl>
+        </div>
+        <div class="hub-gate" role="tabpanel" id="g3" aria-labelledby="g3-tab" hidden>
+          <h3>Gate 3 · Wider reach</h3>
+          <p>Only if the pilot earns it.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>The pilot's real results, the reasons behind them and the first conversations with owners have been read honestly, and further spending is approved.</dd></div>
+            <div><dt>Where it stands</dt><dd>Ahead.</dd></div>
+          </dl>
+        </div>
+        <div class="hub-gate" role="tabpanel" id="g4" aria-labelledby="g4-tab" hidden>
+          <h3>Gate 4 · Real cases</h3>
+          <p>From interest to something that could stand up.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>Two real cases have been checked end to end: the numbers verified, an owner willing, the business able to run without them, and a written view from a lender.</dd></div>
+            <div><dt>Where it stands</dt><dd>Ahead.</dd></div>
+          </dl>
+        </div>
+        <div class="hub-gate" role="tabpanel" id="g5" aria-labelledby="g5-tab" hidden>
+          <h3>Gate 5 · Decision</h3>
+          <p>Go, change course, or stop.</p>
+          <dl>
+            <div><dt>Passes when</dt><dd>The directors have a written case with its risks and alternatives, and professional advice lined up.</dd></div>
+            <div><dt>Where it stands</dt><dd>Ahead. A go only allows preparing a first purchase; it does not approve one.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- WORKSPACE ============================================================================ -->
+      <section class="hub-section" aria-labelledby="work-h">
+        <div class="hub-head"><h2 id="work-h">Workspace</h2></div>
+        <ul class="hub-tiles">
+          <li class="hub-tile">
+            <h3><a href="plan.html">Plan</a></h3>
+            <p>What exists and whether it works, what is in flight, what comes next and what is waiting on whom.</p>
+            <div class="hub-tile-foot"><span>Updated 14 Dec</span><span aria-hidden="true">→</span></div>
+          </li>
+          <li class="hub-tile">
+            <h3><a href="design.html">Design</a></h3>
+            <p>How things look and behave. Today it records the July site; it grows with what we build.</p>
+            <div class="hub-tile-foot"><span>Updated 14 Dec</span><span aria-hidden="true">→</span></div>
+          </li>
+          <li class="hub-tile">
+            <h3><a href="#move-h">Decisions</a></h3>
+            <p>Every question put to Chris, with the options, the recommendation and his answer.</p>
+            <div class="hub-tile-foot"><span data-when="in" data-open-count></span><span data-when="out">Sign in to see</span><span aria-hidden="true">↑</span></div>
+          </li>
+          <li class="hub-tile">
+            <h3><a href="plan.html#exists">Infrastructure</a></h3>
+            <p>The domain, the website, the database and what state each is in.</p>
+            <div class="hub-tile-foot"><span>In the plan</span><span aria-hidden="true">→</span></div>
+          </li>
+          <li class="hub-tile hub-tile--soon">
+            <h3>Knowledge base</h3>
+            <p>The brief, readable here page by page with comments. Markdown stays the source.</p>
+            <div class="hub-tile-foot"><span class="pj-chip pj-chip--parked">Not built</span></div>
+          </li>
+          <li class="hub-tile hub-tile--soon">
+            <h3>Calculator</h3>
+            <p>The screening calculator and the month-by-month model, to try with made-up cases.</p>
+            <div class="hub-tile-foot"><span class="pj-chip pj-chip--parked">Not built</span></div>
           </li>
         </ul>
       </section>
 
-      <footer class="pj-footer">
-        Working documents for Chris and his assistant. Not indexed. Repos:
-        <code class="pj-code">chris-88/62-site</code>,
-        <code class="pj-code">chris-88/62-pages</code> (private).
+      <!-- RECENTLY ============================================================================= -->
+      <section class="hub-section" aria-labelledby="recent-h">
+        <div class="hub-head"><h2 id="recent-h">Recently</h2></div>
+        <div class="hub-locked" data-when="out">
+          <p>What was done, found and decided, newest first. Private; sign in to read it.</p>
+          <button class="pj-btn" type="button" data-sign-in>Sign in</button>
+        </div>
+        <ul class="hub-feed" data-when="in" data-activity>
+          <li><span></span><p class="hub-feed-detail">Loading…</p></li>
+        </ul>
+      </section>
+
+      <!-- HOW WE WORK ========================================================================== -->
+      <section class="hub-section" aria-labelledby="ways-h">
+        <div class="hub-head"><h2 id="ways-h">How we work</h2></div>
+        <ul class="hub-ways">
+          <li><b>Markdown is the record.</b> Decisions, reasons and the brief live as notes in the vault. These pages are drawn from them.</li>
+          <li><b>These pages are where we work.</b> Answer a decision, comment on a point, follow the path. The assistant reads what you leave here.</li>
+          <li><b>Private stays private.</b> The page you can see signed out says nothing sensitive. Detail loads from 62 Lower's own database after sign-in.</li>
+        </ul>
+      </section>
+
+      <footer class="hub-footer">
+        A working page for Chris and his assistant. Not indexed. Repos:
+        <code class="pj-code">chris-88/62-site</code>, <code class="pj-code">chris-88/62-pages</code> (private).
       </footer>
     </main>
   </body>

@@ -34,8 +34,12 @@
       anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk1MTczNzY4LCJleHAiOjIxMTA1MzM3Njh9.SR_E56fdDQmTBzZFAG5agbiwXpSQVjtF9I_yuVPvCd8',
     },
   }
-  // 62 Lower has no backend of its own yet: its comments go to the Q3 one, under project '62lower'.
-  BACKENDS['62lower'] = BACKENDS.q3
+  // 62 Lower has its own backend. Its hub page (62lower/hub.js) also reads its decisions and
+  // activity through window.Projects.api, signed in as an administrator.
+  BACKENDS['62lower'] = {
+    url: 'https://api.chrisquinn.ie/62lower',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk3MjUwNjcwLCJleHAiOjIxMTI2MTA2NzB9.WPIQ8HevWMShp8FFJSz6ujfQ-RaFKNCSXMzPUaIm5VE',
+  }
 
   const $ = (sel, root = document) => root.querySelector(sel)
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel))
@@ -465,6 +469,7 @@
     }
     const writeSession = (s) => {
       session = s
+      document.dispatchEvent(new CustomEvent('pj:auth', { detail: { signedIn: !!s } }))
       try {
         if (s) localStorage.setItem(storeKey, JSON.stringify(s))
         else localStorage.removeItem(storeKey)
@@ -534,11 +539,14 @@
       writeSession({ ...fromToken(data), email: data.user?.email || session.email })
     }
 
-    async function rest(path, init = {}, retried = false) {
+    const rest = (path, init = {}) => api('/rest/v1/doc_comments' + path, init)
+
+    /* Any signed-in call to the project's backend (path from the base URL, e.g. /rest/v1/x). */
+    async function api(path, init = {}, retried = false) {
       if (!session) throw new ApiError(401, plain[401])
       if (session.expiresAt - Date.now() < 60_000) await refresh()
       try {
-        return await call('/rest/v1/doc_comments' + path, {
+        return await call(path, {
           ...init,
           headers: {
             apikey: backend.anonKey,
@@ -550,7 +558,7 @@
       } catch (e) {
         if (e.kind === 401 && !retried) {
           await refresh()
-          return rest(path, init, true)
+          return api(path, init, true)
         }
         throw e
       }
@@ -717,7 +725,7 @@
               loaded = false
               paintAuth()
               render()
-              say('Signed out. Comments are hidden.')
+              say(doc === 'landing' ? 'Signed out.' : 'Signed out. Comments are hidden.')
             },
           }),
         )
@@ -726,7 +734,7 @@
           el('button', {
             class: 'pj-btn pj-btn--small',
             type: 'button',
-            text: 'Sign in to comment',
+            text: doc === 'landing' ? 'Sign in' : 'Sign in to comment',
             onclick: openSignIn,
           }),
         )
@@ -776,7 +784,7 @@
       const password = el('input', { class: 'pj-input', type: 'password', name: 'password', autocomplete: 'current-password', required: true })
       dialog(
         'pj-signin',
-        'Sign in to comment',
+        doc === 'landing' ? 'Sign in' : 'Sign in to comment',
         [
           el('p', { class: 'pj-muted pj-small', style: 'margin:0', text: 'For the project owner only. Everything else on the page works without signing in.' }),
           el('label', {}, 'Email', email),
@@ -786,7 +794,7 @@
         async () => {
           await signIn(email.value.trim(), password.value)
           paintAuth()
-          say('Signed in. Use the Comment buttons to leave a note.')
+          say(doc === 'landing' ? 'Signed in.' : 'Signed in. Use the Comment buttons to leave a note.')
           await load()
         },
       )
@@ -893,7 +901,7 @@
       if (session) load()
     }
 
-    return { init, render, load }
+    return { init, render, load, api, signedIn: () => !!session, who: () => session?.email || '', signIn: () => openSignIn() }
   })()
 
   /* Items marked data-commentable (with an id) get a Comment button and their own list, with the
@@ -964,5 +972,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
   else boot()
 
-  window.Projects = { say, el }
+  window.Projects = { say, el, api: Comments.api, signedIn: Comments.signedIn, who: Comments.who, signIn: Comments.signIn }
 })()

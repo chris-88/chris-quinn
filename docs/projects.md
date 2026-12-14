@@ -71,7 +71,7 @@ It replaces `public/projects/q3/screens/`, reads each image's real size (WebP or
 
 Chris signs in on a plan or design page (top right) and leaves comments on a point of any screen or component, or on a plan item. The assistant reads them from the database and answers by setting `status` and `reply`.
 
-- Base URL per project in `BACKENDS` (Q3: `https://api.chrisquinn.ie/q3-interiors`), with that backend's public anon key. 62 Lower borrows the Q3 backend (rows with `project = '62lower'`) until it has its own; move the rows when it does.
+- Base URL per project in `BACKENDS` (Q3: `https://api.chrisquinn.ie/q3-interiors`), with that backend's public anon key. 62 Lower has its own (`https://api.chrisquinn.ie/62lower`); its hub page also reads `decisions` and `activity` there (see "A hub page" below).
 - Sign in: `POST /auth/v1/token?grant_type=password` with `apikey` and `{email, password}`. Tokens are kept in `localStorage` (`pj.auth.<project>`) and refreshed with `grant_type=refresh_token` when close to expiry or on a 401. Sign out forgets them.
 - Table `doc_comments` through PostgREST at `/rest/v1/doc_comments`, headers `apikey` and `Authorization: Bearer <access token>`. Columns: `id`, `project`, `doc` (`design` or `plan`), `target`, `x`, `y` (0 to 1 within the target, null for the whole thing), `body` (1 to 2,000 characters), `status` (`open`, `picked_up`, `done`), `reply`, `created_at` (set by the server).
 - Targets: a screen is `<journey-id>/<screen-id>`; a component `component/<id>`; a plan item `plan/<item-id>`.
@@ -79,3 +79,12 @@ Chris signs in on a plan or design page (top right) and leaves comments on a poi
 - Only a signed-in staff admin can read or write; RLS enforces it. 401, 403, 404 and network failures show a plain message; signed out, everything else works.
 
 To read open comments as the assistant, query the table on the backend with a service connection (never from a browser), and set `status` to `picked_up` or `done` with a `reply`.
+
+## A hub page (62 Lower)
+
+`/projects/62lower/` is a workspace, not a plain landing page: a public shell that says where the project is going, and private working detail that loads after sign-in. `62lower/hub.js` reads two tables on the project's backend through `window.Projects.api` (the signed-in call that `projects.js` exposes, with `Projects.signedIn()`, `Projects.signIn()` and a `pj:auth` event on `document` when the session changes):
+
+- `decisions`: a question, its context, options, the assistant's recommendation and Chris's answer. The page shows open ones under "Your move" and lets him pick an option and add a note; it may only write `answer`, `note`, `status` and `answered_at`. The assistant asks by inserting a row and reads the answer from the same row.
+- `activity`: what happened, newest first, written by the assistant.
+
+Both are readable only by an administrator account (`app_metadata.role = 'admin'`), and the stack has public sign-up disabled. Anything that must not be public (figures, policy, names) goes in these rows, never in the HTML. The table definitions are in the private `chris-88/62-pages` repo, `supabase/migrations/`.

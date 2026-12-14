@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  The house design system: the living plan. Public page: read "These pages are public" in
+  docs/projects.md before adding anything. No backend, so no comments.
+
+  HOW TO UPDATE
+  - Each line of work is one <li class="pj-item"> with an id, a .pj-item-date (YYYY-MM-DD) and a
+    status chip (pj-chip--live, --doing, --waiting, --parked). Move items between sections by moving
+    the <li>. Decisions are newest first, each with a .pj-item-why.
+  - At every change of state, rewrite "Today", then "Where it stands", and the "Last updated" date on
+    index.html.
+  Sources: ~/code/house (CHANGELOG.md), vault cards/canonical/decisions/2026-12-14-house-design-system.md.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plan · House design system</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="house" data-doc="plan">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/house/">house</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">plan</span>
+      </nav>
+    </header>
+
+    <div class="pj-shell pj-with-toc">
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#today">Today</a></li>
+          <li><a href="#now">Where it stands</a></li>
+          <li><a href="#done">Done</a></li>
+          <li><a href="#in-flight">In flight</a></li>
+          <li><a href="#next">Next, in order</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main">
+        <div class="pj-hero" style="padding-bottom: 8px">
+          <h1 class="pj-h1">Plan</h1>
+        </div>
+
+        <section class="pj-today" id="today" aria-labelledby="today-h">
+          <h2 class="pj-today-title" id="today-h">Today, <time datetime="2026-12-14">Monday 14 December 2026</time></h2>
+          <ul>
+            <li><strong>Released:</strong> house 1.0.0 in the morning, then 1.0.1 with a darker border for form fields.</li>
+            <li><strong>In flight:</strong> chrisquinn.ie and these project pages are being moved onto it. This page and the design page are part of that work.</li>
+            <li><strong>Next:</strong> grade the retrofit from screenshots, then the next of my own surfaces.</li>
+          </ul>
+        </section>
+
+        <section id="now" aria-labelledby="now-h">
+          <h2 class="pj-h2" id="now-h">Where it stands</h2>
+          <div class="pj-prose" style="margin-top: 12px">
+            <p>
+              The sites built on this machine had started to look alike, and alike in the way
+              generated pages do: the same component kit, one radius on everything, cards for every
+              piece of content, and on this site a near-black page with a lime accent. The house
+              system answers that with a grammar every site follows and one palette per identity
+              inside it. My own surfaces share the chris palette and the Red Hat faces, so they read
+              as one person's work. Client sites keep the grammar and get their own palette.
+            </p>
+            <p>
+              Version 1.0.1 is released. chrisquinn.ie is the first site on it and the proving
+              ground; every page is graded from screenshots against the tells list before it ships.
+            </p>
+          </div>
+        </section>
+
+        <details class="pj-fold" id="done" open>
+          <summary><h2 class="pj-h2">Done</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="line-input">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--done">Done</span></div>
+                <p class="pj-item-title">A border for form fields that meets 3:1 (house 1.0.1)</p>
+                <p class="pj-item-text">The retrofit found that line-strong is 1.6:1 on white, under the grammar's own 3:1 for the edge of a control, and that the shadcn mapping used it for inputs. 1.0.1 adds line-input (#7a8680, 3.8:1), points shadcn's input at it, and corrects the ratios written in the palette's header. The shell on the home page and the input on the design page use it.</p>
+              </li>
+              <li class="pj-item" id="v1">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--done">Done</span></div>
+                <p class="pj-item-title">House 1.0.0</p>
+                <p class="pj-item-text">The grammar, the tells list and rubric, the brief template, the fonts, the token CSS, the mapping onto shadcn, and the chris palette of white, forest green, soft black and greys.</p>
+              </li>
+              <li class="pj-item" id="brief">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--done">Done</span></div>
+                <p class="pj-item-title">The design brief for chrisquinn.ie</p>
+                <p class="pj-item-text">Written before any code and reviewed against itself. The bold element is the game field drawn as a pitch; everything around it stays quiet.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pj-fold" id="in-flight" open>
+          <summary><h2 class="pj-h2">In flight</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="retrofit">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Doing</span></div>
+                <p class="pj-item-title">chrisquinn.ie and the project pages onto the house</p>
+                <p class="pj-item-text">The home page, the shared chrome of these pages and this project's own pages. Light only; the terminal theme, the lime and the card kit go. Retro mode stays as an easter egg for one visit.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pj-fold" id="next" open>
+          <summary><h2 class="pj-h2">Next, in order</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items pj-items--ordered">
+              <li class="pj-item" id="grade">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip">Next</span></div>
+                <p class="pj-item-title">Grade the retrofit</p>
+                <p class="pj-item-text">Screenshots at 390 and 1280 against the tells list and rubric. A page ships at zero tells.</p>
+              </li>
+              <li class="pj-item" id="own-surfaces">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip">Next</span></div>
+                <p class="pj-item-title">My other surfaces</p>
+                <p class="pj-item-text">The pages of my own products, each with a brief, on the same palette.</p>
+              </li>
+              <li class="pj-item" id="clients">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip">Next</span></div>
+                <p class="pj-item-title">Client sites, when each is next worked on</p>
+                <p class="pj-item-text">Each gets a brief and a palette of its own from its subject. None is restyled just because the system exists.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pj-fold" id="decisions" open>
+          <summary><h2 class="pj-h2">Decisions</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="d-light-only">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
+                <p class="pj-item-title">Light only, until a dark palette is designed</p>
+                <p class="pj-item-text pj-item-why">A dark scheme is a design of its own, not an inversion of the light one.</p>
+              </li>
+              <li class="pj-item" id="d-grammar">
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
+                <p class="pj-item-title">A grammar, not a theme, with one palette per identity</p>
+                <p class="pj-item-text pj-item-why">My own pages should look like one person's work, and a client's site should look like the client, not like me.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <footer class="pj-footer">Working documents for Chris and his assistant. Not indexed.</footer>
+      </main>
+    </div>
+  </body>
+</html>

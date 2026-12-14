@@ -1,0 +1,148 @@
+/*
+ * house-shadcn.css (house 1.0.1): maps house tokens onto shadcn/ui for a Tailwind v4 project.
+ * Import order in src/index.css:
+ *   @import "tailwindcss";
+ *   @import "./styles/palette.css";   (a palettes/<name>.css copy)
+ *   @import "./styles/house.css";
+ *   @import "./styles/house-shadcn.css";
+ * Delete the :root / .dark oklch block and @theme inline block shadcn's init wrote; this replaces them.
+ * The shadcn component files themselves stay as generated; their classes resolve to these values.
+ */
+:root {
+  --background: var(--house-paper);
+  --foreground: var(--house-ink);
+  --card: var(--house-surface);
+  --card-foreground: var(--house-ink);
+  --popover: var(--house-surface);
+  --popover-foreground: var(--house-ink);
+  --primary: var(--house-hue);
+  --primary-foreground: var(--house-on-hue);
+  --secondary: var(--house-surface-2);
+  --secondary-foreground: var(--house-ink);
+  --muted: var(--house-surface-2);
+  --muted-foreground: var(--house-ink-3);
+  --accent: var(--house-hue-tint-2);
+  --accent-foreground: var(--house-hue-deep);
+  --destructive: var(--house-danger);
+  --destructive-foreground: var(--house-paper);
+  --border: var(--house-line);
+  --input: var(--house-line-input);
+  --ring: var(--house-focus);
+  --chart-1: var(--house-hue);
+  --chart-2: var(--house-ink-3);
+  --chart-3: var(--house-hue-tint);
+  --chart-4: var(--house-warning);
+  --chart-5: var(--house-danger);
+  --sidebar: var(--house-surface-2);
+  --sidebar-foreground: var(--house-ink);
+  --sidebar-primary: var(--house-hue);
+  --sidebar-primary-foreground: var(--house-on-hue);
+  --sidebar-accent: var(--house-hue-tint-2);
+  --sidebar-accent-foreground: var(--house-hue-deep);
+  --sidebar-border: var(--house-line);
+  --sidebar-ring: var(--house-focus);
+  /* shadcn derives sm/md/lg/xl from --radius; the grammar wants 10 / 16 / 20, so set them directly. */
+  --radius: var(--house-radius-control);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* House names, so components can say bg-paper, text-ink-2, text-hue, bg-hue-tint directly. */
+  --color-paper: var(--house-paper);
+  --color-surface: var(--house-surface);
+  --color-surface-2: var(--house-surface-2);
+  --color-surface-3: var(--house-surface-3);
+  --color-ink: var(--house-ink);
+  --color-ink-2: var(--house-ink-2);
+  --color-ink-3: var(--house-ink-3);
+  --color-faint: var(--house-faint);
+  --color-line: var(--house-line);
+  --color-line-strong: var(--house-line-strong);
+  --color-line-input: var(--house-line-input);
+  --color-hue: var(--house-hue);
+  --color-hue-hover: var(--house-hue-hover);
+  --color-hue-deep: var(--house-hue-deep);
+  --color-hue-tint: var(--house-hue-tint);
+  --color-hue-tint-2: var(--house-hue-tint-2);
+  --color-on-hue: var(--house-on-hue);
+  --color-danger: var(--house-danger);
+  --color-danger-tint: var(--house-danger-tint);
+  --color-warning: var(--house-warning);
+  --color-warning-tint: var(--house-warning-tint);
+  --color-success: var(--house-success);
+  --color-success-tint: var(--house-success-tint);
+
+  --font-sans: var(--house-font-text);
+  --font-display: var(--house-font-display);
+  --font-mono: var(--house-font-mono);
+
+  --radius-sm: 6px;
+  --radius-md: var(--house-radius-control);
+  --radius-lg: var(--house-radius-control);
+  --radius-xl: var(--house-radius-card);
+  --radius-2xl: var(--house-radius-sheet);
+  --radius-3xl: var(--house-radius-sheet);
+
+  --shadow-float: var(--house-shadow-float);
+  --shadow-modal: var(--house-shadow-modal);
+
+  --ease-house: var(--house-ease-out);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--house-paper);
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: var(--house-text-md);
+    line-height: var(--house-leading-body);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+    line-height: var(--house-leading-heading);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--house-focus);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--house-hue-tint);
+  }
+}

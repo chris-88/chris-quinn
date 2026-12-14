@@ -109,8 +109,8 @@
       d.note ? el('p', { class: 'hub-why' }, el('b', { text: 'Note' }), d.note) : null,
     )
     const meta = answered
-      ? el('p', { class: 'hub-decision-meta' }, 'Decided: ', el('strong', { text: optionLabel(d, d.answer) }), ` · ${day.format(new Date(d.answered_at || d.asked_at))}`)
-      : el('p', { class: 'hub-decision-meta', text: `Open since ${day.format(new Date(d.asked_at))} · answered in conversation` })
+      ? el('p', { class: 'hub-decision-meta' }, 'Decided: ', el('strong', { text: optionLabel(d, d.answer) }), ` on ${day.format(new Date(d.answered_at || d.asked_at))}`)
+      : el('p', { class: 'hub-decision-meta', text: `Open since ${day.format(new Date(d.asked_at))}, to be answered in conversation` })
     const card = el(
       'details',
       { class: 'hub-decision', id: name, 'data-status': d.status },
@@ -126,8 +126,8 @@
     const answered = rows.filter((d) => d.status === 'answered')
     const list = $('[data-decisions]')
     const count = $('[data-decisions-count]')
-    if (count) count.textContent = `${answered.length} decided${open.length ? ` · ${open.length} open` : ''}`
-    $$('[data-open-count]').forEach((n) => (n.textContent = `${answered.length} decided${open.length ? ` · ${open.length} open` : ''}`))
+    if (count) count.textContent = `${answered.length} decided${open.length ? `, ${open.length} open` : ''}`
+    $$('[data-open-count]').forEach((n) => (n.textContent = `${answered.length} decided${open.length ? `, ${open.length} open` : ''}`))
     if (!list) return
     if (!rows.length) {
       list.replaceChildren(el('li', {}, el('p', { class: 'hub-empty', text: 'No decisions recorded yet.' })))

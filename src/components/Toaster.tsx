@@ -1,8 +1,8 @@
 import { Trophy, X } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
 import { dismissToast, useToasts } from '@/lib/toast'
 
+/* Toasts float, so they take the float shadow and no border; 20px radius like any popover. */
 export function Toaster() {
   const toasts = useToasts()
   return (
@@ -14,26 +14,20 @@ export function Toaster() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={cn(
-            'animate-toast pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border bg-surface/95 px-4 py-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] backdrop-blur',
-            t.kind === 'achievement' ? 'border-accent/50' : 'border-line-strong',
-          )}
+          className="animate-toast pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl bg-paper py-3 pr-2 pl-4 shadow-float"
         >
           {t.kind === 'achievement' && (
-            <Trophy aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+            <Trophy aria-label="Achievement" className="mt-1 size-4 shrink-0 text-hue" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[0.7rem] tracking-[0.16em] text-faint uppercase">
-              {t.kind === 'achievement' ? 'Achievement unlocked' : 'System message'}
-            </p>
-            <p className="mt-0.5 text-sm font-medium text-fg">{t.title}</p>
-            {t.detail && <p className="mt-0.5 text-sm text-muted">{t.detail}</p>}
+            <p className="text-md font-medium text-ink">{t.title}</p>
+            {t.detail && <p className="mt-1 text-sm text-ink-2">{t.detail}</p>}
           </div>
           <button
             type="button"
             onClick={() => dismissToast(t.id)}
-            aria-label="Dismiss notification"
-            className="-mr-1 -mt-1 rounded p-1 text-faint transition-colors hover:text-fg"
+            aria-label="Dismiss"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink"
           >
             <X aria-hidden="true" className="size-4" />
           </button>

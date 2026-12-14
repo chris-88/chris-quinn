@@ -1,28 +1,30 @@
 import { obstacleRadius } from './collisions'
 import type { GamePhase, Obstacle, Palette, Particle, Player, Vec2 } from './types'
 
+/** The page's one entrance: the square settles onto the centre spot once, on load (seconds). */
+export const ENTRANCE_SECONDS = 0.36
+
 export interface RenderState {
   width: number
   height: number
   unit: number
   phase: GamePhase
-  /** Wall-clock seconds since the engine was created; drives idle animation. */
+  /** Wall-clock seconds since the engine was created; drives the idle entrance. */
   clock: number
   player: Player
   obstacles: readonly Obstacle[]
   particles: readonly Particle[]
   /** 0..1 screen shake intensity. */
   shake: number
-  /** 0..1 white flash on death. */
+  /** 0..1 flash on death. */
   flash: number
   dragging: boolean
   reducedMotion: boolean
 }
 
 export class Renderer {
-  private grid: HTMLCanvasElement | null = null
-  private vignette: CanvasGradient | null = null
-  private gridKey = ''
+  private chalk: HTMLCanvasElement | null = null
+  private chalkKey = ''
 
   private readonly ctx: CanvasRenderingContext2D
   private palette: Palette
@@ -34,12 +36,11 @@ export class Renderer {
 
   setPalette(p: Palette): void {
     this.palette = p
-    this.grid = null
+    this.chalk = null
   }
 
   invalidate(): void {
-    this.grid = null
-    this.vignette = null
+    this.chalk = null
   }
 
   draw(s: RenderState): void {
@@ -50,7 +51,7 @@ export class Renderer {
     ctx.save()
     ctx.fillStyle = p.bg
     ctx.fillRect(0, 0, width, height)
-    this.drawGrid(s)
+    this.drawChalk(s)
 
     if (s.shake > 0 && !s.reducedMotion) {
       const amp = unit * 1.4 * s.shake
@@ -63,23 +64,24 @@ export class Renderer {
       for (const o of s.obstacles) if (o.warn > 0) this.drawWarning(o, s)
       this.drawParticles(s.particles)
       for (const o of s.obstacles) if (o.warn <= 0) this.drawObstacle(o, s)
-      if (s.phase !== 'over') this.drawPlayer(s.player, s)
+      if (s.phase !== 'over') this.drawPlayer(s.player)
     }
 
     ctx.restore()
 
     if (s.flash > 0) {
-      ctx.fillStyle = `rgba(242,244,247,${(0.55 * s.flash).toFixed(3)})`
+      ctx.fillStyle = p.accent
+      ctx.globalAlpha = 0.55 * s.flash
       ctx.fillRect(0, 0, width, height)
+      ctx.globalAlpha = 1
     }
-
-    this.drawVignette(s)
   }
 
-  private drawGrid(s: RenderState): void {
+  /** The pitch markings: a halfway line across the short axis, the centre circle and the centre spot. */
+  private drawChalk(s: RenderState): void {
     const key = `${s.width}x${s.height}`
-    if (!this.grid || this.gridKey !== key) {
-      this.gridKey = key
+    if (!this.chalk || this.chalkKey !== key) {
+      this.chalkKey = key
       const dpr = this.ctx.getTransform().a || 1
       const c = document.createElement('canvas')
       c.width = Math.max(1, Math.round(s.width * dpr))
@@ -87,47 +89,44 @@ export class Renderer {
       const g = c.getContext('2d')
       if (g) {
         g.scale(dpr, dpr)
+        g.strokeStyle = this.palette.lineStrong
         g.fillStyle = this.palette.lineStrong
-        const step = 26
-        const ox = (s.width % step) / 2
-        const oy = (s.height % step) / 2
-        for (let x = ox; x <= s.width; x += step) {
-          for (let y = oy; y <= s.height; y += step) {
-            g.fillRect(x - 0.6, y - 0.6, 1.2, 1.2)
-          }
+        g.lineWidth = 1.5
+        const cx = s.width / 2
+        const cy = s.height / 2
+        g.beginPath()
+        if (s.width >= s.height) {
+          g.moveTo(cx, 0)
+          g.lineTo(cx, s.height)
+        } else {
+          g.moveTo(0, cy)
+          g.lineTo(s.width, cy)
         }
+        g.stroke()
+        g.beginPath()
+        g.arc(cx, cy, Math.min(s.width, s.height) * 0.17, 0, Math.PI * 2)
+        g.stroke()
+        g.beginPath()
+        g.arc(cx, cy, Math.max(2, s.unit * 0.6), 0, Math.PI * 2)
+        g.fill()
       }
-      this.grid = c
+      this.chalk = c
     }
-    this.ctx.globalAlpha = 0.7
-    this.ctx.drawImage(this.grid, 0, 0, s.width, s.height)
+    this.ctx.globalAlpha = 0.22
+    this.ctx.drawImage(this.chalk, 0, 0, s.width, s.height)
     this.ctx.globalAlpha = 1
   }
 
-  private drawVignette(s: RenderState): void {
-    const { ctx } = this
-    if (!this.vignette) {
-      const r = Math.hypot(s.width, s.height) / 2
-      const g = ctx.createRadialGradient(s.width / 2, s.height / 2, r * 0.45, s.width / 2, s.height / 2, r)
-      g.addColorStop(0, 'rgba(11,15,20,0)')
-      g.addColorStop(1, 'rgba(11,15,20,0.55)')
-      this.vignette = g
-    }
-    ctx.fillStyle = this.vignette
-    ctx.fillRect(0, 0, s.width, s.height)
-  }
-
   private drawIdle(s: RenderState): void {
-    // A gently breathing square in the middle: "I'm here, press start."
+    // The square settles onto the centre spot once, then waits for kick-off.
     const { ctx } = this
-    const t = s.clock
-    const breathe = s.reducedMotion ? 1 : 1 + Math.sin(t * 1.6) * 0.06
-    const size = s.player.size * breathe
+    const t = s.reducedMotion ? 1 : Math.min(1, s.clock / ENTRANCE_SECONDS)
+    const e = 1 - (1 - t) ** 3
+    const size = s.player.size
     const x = s.width / 2
-    const y = s.height / 2
-    this.glow(x, y, size, 0.16)
+    const y = s.height / 2 - 8 * (1 - e)
     ctx.fillStyle = this.palette.accent
-    ctx.globalAlpha = 0.85
+    ctx.globalAlpha = e
     this.roundRect(x - size / 2, y - size / 2, size, size, size * 0.18)
     ctx.fill()
     ctx.globalAlpha = 1
@@ -184,6 +183,8 @@ export class Renderer {
       const fade = Math.min(1, o.ttl / 0.6)
       ctx.globalAlpha = fade
       ctx.fillStyle = p.danger
+      ctx.strokeStyle = p.fg
+      ctx.lineWidth = 1.5
       ctx.beginPath()
       ctx.moveTo(0, -r)
       ctx.lineTo(r, 0)
@@ -191,6 +192,7 @@ export class Renderer {
       ctx.lineTo(-r, 0)
       ctx.closePath()
       ctx.fill()
+      ctx.stroke()
       ctx.fillStyle = p.bg
       ctx.beginPath()
       ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2)
@@ -210,10 +212,9 @@ export class Renderer {
     ctx.restore()
   }
 
-  private drawPlayer(pl: Player, s: RenderState): void {
+  private drawPlayer(pl: Player): void {
     const { ctx } = this
     const size = pl.size
-    this.glow(pl.pos.x, pl.pos.y, size, s.dragging ? 0.22 : 0.16)
     ctx.save()
     ctx.translate(pl.pos.x, pl.pos.y)
     ctx.rotate(pl.tilt)
@@ -248,21 +249,6 @@ export class Renderer {
         ctx.fillRect(p.pos.x - sz / 2, p.pos.y - sz / 2, sz, sz)
       }
     }
-    ctx.globalAlpha = 1
-  }
-
-  /** Cheap glow: a larger translucent square behind the shape (no shadowBlur). */
-  private glow(x: number, y: number, size: number, alpha: number): void {
-    const { ctx } = this
-    ctx.fillStyle = this.palette.accent
-    ctx.globalAlpha = alpha
-    const g1 = size * 1.9
-    this.roundRect(x - g1 / 2, y - g1 / 2, g1, g1, g1 * 0.3)
-    ctx.fill()
-    ctx.globalAlpha = alpha * 0.6
-    const g2 = size * 1.35
-    this.roundRect(x - g2 / 2, y - g2 / 2, g2, g2, g2 * 0.25)
-    ctx.fill()
     ctx.globalAlpha = 1
   }
 

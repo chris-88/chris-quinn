@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  /projects/house/: the house design system landing page. Update "Last updated" whenever the plan or
+  design page changes. The two documents are plan.html and design.html in this folder. No backend: no
+  sign-in, no comments. Public page: read "These pages are public" in docs/projects.md.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>House design system · Projects</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="house" data-doc="landing">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">chrisquinn.ie</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">house</span>
+      </nav>
+    </header>
+    <main id="main" class="pj-shell pj-shell--narrow">
+      <div class="pj-hero">
+        <h1 class="pj-h1">The house design system</h1>
+        <div class="pj-prose">
+          <p class="pj-lede">
+            The rules every web page I make follows: how type, space, shape, edges, colour, motion
+            and words behave. My own sites share one palette of white, forest green and soft black.
+            A client's site keeps the rules and gets a palette and typeface of its own.
+          </p>
+        </div>
+        <p class="pj-meta">Version 1.0.1. Last updated <time datetime="2026-12-14">14 December 2026</time>.</p>
+      </div>
+
+      <h2 class="pj-h3" style="margin: 8px 0 16px">The two documents</h2>
+      <ul class="pj-cards pj-cards--2">
+        <li class="pj-card">
+          <h3 class="pj-h3"><a class="pj-card-link" href="plan.html">Plan</a></h3>
+          <p>Where the system stands, which sites are on it, what comes next and what is still open.</p>
+        </li>
+        <li class="pj-card">
+          <h3 class="pj-h3"><a class="pj-card-link" href="design.html">Design</a></h3>
+          <p>The live specimen: the palette with its contrast, the type in its real faces, the spacing, the shapes, the edges, the controls and the tells we refuse.</p>
+        </li>
+      </ul>
+
+      <section class="pj-section" aria-labelledby="source">
+        <h2 class="pj-h3" id="source">Where it lives</h2>
+        <div class="pj-prose">
+          <p>
+            The source is public at
+            <a href="https://github.com/chris-88/house">github.com/chris-88/house</a>: the grammar,
+            the tells list and grading rubric, the brief template, the fonts, the CSS and the
+            palettes. A site copies the files it needs and writes the version into each copy, so
+            drift is easy to see.
+          </p>
+          <p>
+            This site is the first one built on it. Its brief is in the site's repo at
+            <code class="pj-code">docs/design-brief.md</code>.
+          </p>
+        </div>
+      </section>
+
+      <footer class="pj-footer">
+        Working documents for Chris and his assistant. Not indexed. Repo:
+        <code class="pj-code">chris-88/house</code>.
+      </footer>
+    </main>
+  </body>
+</html>

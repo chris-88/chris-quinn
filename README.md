@@ -1,20 +1,19 @@
-# chrisquinn.ie — The Playground
+# chrisquinn.ie: Chris Quinn's playground
 
-My little corner of the internet. One page, one idea, one ridiculously replayable little game.
+My little corner of the internet. One page, one idea, one ridiculously replayable little game, on a white page with a forest green pitch. Built on the [house design system](https://github.com/chris-88/house); the brief is [`docs/design-brief.md`](docs/design-brief.md).
 
 Live at **https://chrisquinn.ie** (deployed from `main` via GitHub Pages).
 
 ## What's here
 
-- **Hero** — "Hello, internet." A short, personal introduction.
-- **A playground, not a portfolio** — three small cards: Build / Break / Ship.
-- **One More Run** — a purpose-built HTML Canvas arcade game. Dodge everything, survive as long as you can, it gets faster. Personal best is stored in `localStorage` (this browser only; there is no leaderboard).
+- **Hero**: "Hello, internet." and a short, personal introduction: a playground, not a portfolio.
+- **One More Run**: a purpose-built HTML Canvas arcade game, played on a green field drawn as a pitch. Dodge everything, survive as long as you can, it gets faster. Personal best is stored in `localStorage` (this browser only; there is no leaderboard).
 - **/projects/** — unlinked, unindexed living plan and design pages per project, hand-written static HTML in `public/projects/`. See [`docs/projects.md`](docs/projects.md).
 - **A few Easter eggs** — the Konami code, a friendly console message, a tiny shell in the footer (try `help`, or a certain sandwich), and achievements for surviving long enough.
 
 ## Stack
 
-Vite · React 19 · TypeScript · Tailwind CSS v4 · a shadcn-style `Button` · Lucide icons · GitHub Pages via GitHub Actions.
+Vite, React 19, TypeScript and Tailwind CSS v4, styled by the house design system (house 1.0.1: the chris palette, Red Hat Text and Display, JetBrains Mono, self-hosted with fontsource). A shadcn-style `Button`, a few Lucide icons, and GitHub Pages via GitHub Actions. Light only; the Konami code's retro mode is the one dark moment and lasts one visit.
 
 No backend, no analytics, no cookies, no tracking. The game engine has zero dependencies.
 
@@ -32,7 +31,7 @@ npm run typecheck  # tsc -b
 npm run lint       # oxlint
 npm run build      # typecheck + production build to dist/
 npm run preview    # serve dist/ locally
-npm run og:image   # regenerate public/og-image.png + apple-touch-icon.png (needs rsvg-convert)
+npm run og:image   # regenerate public/og-image.png + apple-touch-icon.png (rsvg-convert; text set as outlines with fontkit)
 ```
 
 ## Project structure
@@ -42,8 +41,9 @@ npm run og:image   # regenerate public/og-image.png + apple-touch-icon.png (need
 public/                        CNAME, favicon.svg, og-image.png, robots.txt, sitemap.xml
 scripts/og-image.mjs           Generates the social preview image from inline SVG
 src/
-  components/                  Hero, PlaygroundIntro, GameSection, Footer, CommandLine, Toaster
-  components/ui/button.tsx     shadcn-style button (cva + tailwind-merge)
+  components/                  Hero, GameSection, Footer, CommandLine, Toaster
+  components/ui/button.tsx     shadcn-style button (cva + tailwind-merge) on house tokens
+  styles/                      palette.css, house.css, house-shadcn.css: copies from the house repo, never edited here
   game/                        The engine — no React in here
     engine.ts                  Game loop, phases, difficulty, scoring, achievements
     player.ts                  Movement (keyboard accel/friction, touch follow)

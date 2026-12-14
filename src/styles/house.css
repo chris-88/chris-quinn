@@ -1,0 +1,218 @@
+/*
+ * house.css (house 1.0.1): the grammar as tokens and a small base.
+ * Palette-agnostic: reads --house-* colour tokens from a palette file imported before it.
+ * Sections: 1 type, 2 space and measure, 3 shape, 4 edges, 5 motion, 6 base, 7 utilities.
+ */
+
+/* 1. Type ------------------------------------------------------------------------------------ */
+:root {
+  --house-font-text: 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --house-font-display: 'Red Hat Display Variable', 'Red Hat Display', var(--house-font-text);
+  --house-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --house-text-sm: 0.8125rem;
+  --house-text-base: 1rem;
+  --house-text-md: 1rem; /* becomes 1.0625rem from 640px */
+  --house-text-lg: 1.25rem;
+  --house-text-xl: 1.5rem;
+  --house-text-2xl: 1.875rem;
+  --house-text-3xl: 2.5rem;
+  --house-text-display: clamp(2.75rem, 7vw, 4.25rem);
+
+  --house-leading-body: 1.6;
+  --house-leading-heading: 1.15;
+  --house-leading-display: 1.05;
+
+  --house-weight-text: 400;
+  --house-weight-medium: 500;
+  --house-weight-heading: 600;
+
+  --house-tracking-heading: 0;
+  --house-tracking-large: -0.01em; /* 30px and up */
+  --house-tracking-display: -0.02em;
+}
+@media (min-width: 640px) {
+  :root {
+    --house-text-md: 1.0625rem;
+  }
+}
+
+/* 2. Space and measure ----------------------------------------------------------------------- */
+:root {
+  --house-space-1: 4px;
+  --house-space-2: 8px;
+  --house-space-3: 12px;
+  --house-space-4: 16px;
+  --house-space-6: 24px;
+  --house-space-8: 32px;
+  --house-space-12: 48px;
+  --house-space-16: 64px;
+  --house-space-24: 96px;
+
+  --house-gutter: 16px;
+  --house-section: var(--house-space-16);
+  --house-measure: 40rem; /* prose column */
+  --house-layout: 64rem; /* widest layout */
+}
+@media (min-width: 640px) {
+  :root {
+    --house-gutter: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --house-section: var(--house-space-24);
+  }
+}
+
+/* 3. Shape ----------------------------------------------------------------------------------- */
+:root {
+  --house-radius-control: 10px; /* buttons, inputs, chips */
+  --house-radius-card: 16px; /* cards, panels */
+  --house-radius-sheet: 20px; /* dialogs, sheets, popovers */
+  --house-radius-media: 12px; /* images, video */
+  --house-radius-pill: 9999px; /* status pills, avatars */
+
+  --house-control: 40px;
+  --house-control-lg: 44px;
+  --house-control-sm: 32px;
+}
+
+/* 4. Edges ----------------------------------------------------------------------------------- */
+:root {
+  --house-border: 1px solid var(--house-line);
+  --house-border-strong: 1px solid var(--house-line-strong);
+  --house-border-input: 1px solid var(--house-line-input); /* fields: must reach 3:1 on paper */
+  /* Shadows are height. Only floating things (menus, dialogs, toasts, dragged items) take one. */
+  --house-shadow-float:
+    0 1px 2px rgb(var(--house-shadow-ink) / 0.08), 0 8px 24px rgb(var(--house-shadow-ink) / 0.1);
+  --house-shadow-modal:
+    0 2px 4px rgb(var(--house-shadow-ink) / 0.08), 0 24px 48px rgb(var(--house-shadow-ink) / 0.16);
+  --house-ring: 0 0 0 2px var(--house-focus);
+}
+
+/* 5. Motion ---------------------------------------------------------------------------------- */
+:root {
+  --house-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --house-dur-feedback: 160ms; /* colour, border, a 1px press */
+  --house-dur-change: 240ms; /* open, expand, confirm, move */
+  --house-dur-entrance: 360ms; /* the one entrance, hero only */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --house-dur-feedback: 0ms;
+    --house-dur-change: 0ms;
+    --house-dur-entrance: 0ms;
+  }
+}
+
+/* 6. Base ------------------------------------------------------------------------------------ */
+.house,
+.house body {
+  background: var(--house-paper);
+  color: var(--house-ink);
+  font-family: var(--house-font-text);
+  font-size: var(--house-text-md);
+  line-height: var(--house-leading-body);
+  font-weight: var(--house-weight-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+.house :focus-visible {
+  outline: 2px solid var(--house-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.house ::selection {
+  background: var(--house-hue-tint);
+}
+.house h1,
+.house h2,
+.house h3 {
+  font-family: var(--house-font-display);
+  font-weight: var(--house-weight-heading);
+  line-height: var(--house-leading-heading);
+  letter-spacing: var(--house-tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+.house h1 {
+  font-size: var(--house-text-3xl);
+  letter-spacing: var(--house-tracking-large);
+}
+.house h2 {
+  font-size: var(--house-text-2xl);
+  letter-spacing: var(--house-tracking-large);
+}
+.house h3 {
+  font-size: var(--house-text-xl);
+}
+.house p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.house a {
+  color: var(--house-hue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: color var(--house-dur-feedback) var(--house-ease-out);
+}
+.house a:hover {
+  color: var(--house-hue-hover);
+}
+.house code,
+.house kbd,
+.house samp,
+.house pre {
+  font-family: var(--house-font-mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.house img,
+.house video {
+  border-radius: var(--house-radius-media);
+  max-width: 100%;
+  height: auto;
+}
+
+/* 7. Utilities ------------------------------------------------------------------------------- */
+.house-display {
+  font-family: var(--house-font-display);
+  font-size: var(--house-text-display);
+  line-height: var(--house-leading-display);
+  letter-spacing: var(--house-tracking-display);
+  font-weight: var(--house-weight-heading);
+}
+.house-lede {
+  font-size: var(--house-text-lg);
+  color: var(--house-ink-2);
+}
+.house-meta {
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-3);
+}
+.house-measure {
+  max-width: var(--house-measure);
+}
+.house-shell {
+  max-width: var(--house-layout);
+  margin-inline: auto;
+  padding-inline: var(--house-gutter);
+}
+/* The one entrance: apply to the hero's children with increasing --i. Hero only. */
+.house-enter {
+  animation: house-enter var(--house-dur-entrance) var(--house-ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes house-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

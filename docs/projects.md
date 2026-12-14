@@ -82,9 +82,9 @@ To read open comments as the assistant, query the table on the backend with a se
 
 ## A hub page (62 Lower)
 
-`/projects/62lower/` is a workspace, not a plain landing page: a public shell that says where the project is going, and private working detail that loads after sign-in. `62lower/hub.js` reads two tables on the project's backend through `window.Projects.api` (the signed-in call that `projects.js` exposes, with `Projects.signedIn()`, `Projects.signIn()` and a `pj:auth` event on `document` when the session changes):
+`/projects/62lower/` is a workspace, not a plain landing page: a public shell that says where the project is going, and private detail that loads after sign-in. It is for reading, and for looking at something together when it needs to be seen; it does not collect answers. `62lower/hub.js` reads two tables on the project's backend through `window.Projects.api` (the signed-in call that `projects.js` exposes, with `Projects.signedIn()`, `Projects.signIn()` and a `pj:auth` event on `document` when the session changes):
 
-- `decisions`: a question, its context, options, the assistant's recommendation and Chris's answer. The page shows open ones under "Your move" and lets him pick an option and add a note; it may only write `answer`, `note`, `status` and `answered_at`. The assistant asks by inserting a row and reads the answer from the same row.
+- `decisions`: a question, its context, options, the assistant's recommendation and Chris's answer, shown read-only. Chris asked (2026-12-14) that questions are asked and answered in conversation, not on the page: answering there was a slower loop that cost tokens for nothing. The assistant writes the row after the answer, as the record to read.
 - `activity`: what happened, newest first, written by the assistant.
 
 Both are readable only by an administrator account (`app_metadata.role = 'admin'`), and the stack has public sign-up disabled. Anything that must not be public (figures, policy, names) goes in these rows, never in the HTML. The table definitions are in the private `chris-88/62-pages` repo, `supabase/migrations/`.

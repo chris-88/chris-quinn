@@ -5,8 +5,8 @@
   Public page: read "These pages are public" in docs/projects.md before adding anything. The HTML
   holds only what is safe to be public (the aim, the path in general words, the links). The working
   detail (decisions, figures, activity) is private: it lives in the `decisions` and `activity`
-  tables on the 62 Lower backend and loads after sign-in (hub.js). To ask Chris something, insert a
-  row in `decisions`; never write the question here.
+  tables on the 62 Lower backend and loads after sign-in (hub.js). The page is for reading: ask
+  Chris in conversation, then record the decision as a row in `decisions`.
 
   HOW TO UPDATE
   - Status line: the stage, the gate and the date under the aim.
@@ -53,15 +53,15 @@
         </p>
       </div>
 
-      <!-- YOUR MOVE ============================================================================ -->
+      <!-- DECISIONS ============================================================================ -->
       <section class="hub-section" aria-labelledby="move-h">
         <div class="hub-head">
-          <h2 id="move-h">Your move</h2>
+          <h2 id="move-h">Decisions</h2>
           <span class="hub-count" data-when="in" data-decisions-count></span>
         </div>
-        <p class="hub-lede">Decisions that are yours. Pick an option, add a note if you want, and save. The assistant picks the answer up from here; saying it in conversation works just as well.</p>
+        <p class="hub-lede">What has been decided, with the options that were on the table and the reasoning. Questions are asked and answered in conversation; this is the record to read.</p>
         <div class="hub-locked" data-when="out">
-          <p>The decisions and the working detail are private. Sign in to see what is waiting on you.</p>
+          <p>The decisions and the working detail are private. Sign in to read them.</p>
           <button class="pj-btn pj-btn--primary" type="button" data-sign-in>Sign in</button>
         </div>
         <ul class="hub-decisions" data-when="in" data-decisions>
@@ -107,7 +107,7 @@
           <p>A way to screen a business from its numbers that can be trusted.</p>
           <dl>
             <div><dt>Passes when</dt><dd>The calculation is tested, checked independently, versioned, and never calls a case a pass when something is missing.</dd></div>
-            <div><dt>Where it stands</dt><dd>In play. A reference version with tests came with the brief. The engine, with the month-by-month model, is being built; the independent check follows it.</dd></div>
+            <div><dt>Where it stands</dt><dd>In play. A reference version with tests came with the brief. The engine, with the month-by-month model, is built and its tests pass. An independent check and a calculator page come next.</dd></div>
           </dl>
         </div>
         <div class="hub-gate" role="tabpanel" id="g2" aria-labelledby="g2-tab" hidden>
@@ -160,7 +160,7 @@
           </li>
           <li class="hub-tile">
             <h3><a href="#move-h">Decisions</a></h3>
-            <p>Every question put to Chris, with the options, the recommendation and his answer.</p>
+            <p>What was decided, with the options, the recommendation and the choice.</p>
             <div class="hub-tile-foot"><span data-when="in" data-open-count></span><span data-when="out">Sign in to see</span><span aria-hidden="true">↑</span></div>
           </li>
           <li class="hub-tile">
@@ -176,7 +176,7 @@
           <li class="hub-tile hub-tile--soon">
             <h3>Calculator</h3>
             <p>The screening calculator and the month-by-month model, to try with made-up cases.</p>
-            <div class="hub-tile-foot"><span class="pj-chip pj-chip--doing">Engine in build</span></div>
+            <div class="hub-tile-foot"><span class="pj-chip pj-chip--doing">Engine built · page next</span></div>
           </li>
         </ul>
       </section>
@@ -198,7 +198,7 @@
         <div class="hub-head"><h2 id="ways-h">How we work</h2></div>
         <ul class="hub-ways">
           <li><b>Markdown is the record.</b> Decisions, reasons and the brief live as notes in the vault. These pages are drawn from them.</li>
-          <li><b>These pages are where we work.</b> Answer a decision, comment on a point, follow the path. The assistant reads what you leave here.</li>
+          <li><b>Conversation is where we decide.</b> Questions are asked and answered there. These pages are for reading where things stand, and for looking at something together when it needs to be seen.</li>
           <li><b>Private stays private.</b> The page you can see signed out says nothing sensitive. Detail loads from 62 Lower's own database after sign-in.</li>
         </ul>
       </section>

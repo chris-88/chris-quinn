@@ -2,8 +2,8 @@
  * 62 Lower hub: the behaviour of /projects/62lower/ (index.html). No framework, no build step.
  *
  *   - The path:   the gate buttons are tabs; the panel under them shows the chosen gate.
- *   - Your move:  after sign-in, open decisions from the `decisions` table. Chris picks an option,
- *                 adds a note and saves; the assistant reads the answer from the same row.
+ *   - Decisions:  after sign-in, the `decisions` table, read-only: what was asked, the options,
+ *                 what Chris chose. Questions are asked and answered in conversation, not here.
  *   - Recently:   after sign-in, the newest rows of the `activity` table.
  *
  * Signed-in calls go through window.Projects.api (projects.js), which holds the session and
@@ -75,33 +75,26 @@
     return (d.options || []).find((o) => o.key === key)?.label || key
   }
 
+  /* Read-only: questions are asked and answered in conversation; this is the record to read. */
   function decisionCard(d, openIt) {
     const answered = d.status === 'answered'
     const name = `decision-${d.id}`
-    const note = el('textarea', { class: 'pj-input', rows: '3', maxlength: '4000', name: 'note' })
-    note.value = d.note || ''
-
-    const options = [...(d.options || []), { key: 'other', label: 'Something else', detail: 'Say what in the note.' }].map((o) => {
-      const input = el('input', { type: 'radio', name, value: o.key })
-      if ((d.answer || '') === o.key) input.checked = true
-      return el(
-        'label',
-        { class: 'hub-option' },
-        input,
+    const options = (d.options || []).map((o) =>
+      el(
+        'div',
+        { class: 'hub-option', 'data-chosen': String(d.answer === o.key) },
         el(
           'span',
           { class: 'hub-option-label' },
           el('span', { text: o.label }),
+          d.answer === o.key ? el('span', { class: 'pj-chip pj-chip--live', text: 'Chosen' }) : null,
           d.recommended === o.key ? el('span', { class: 'pj-chip pj-chip--doing', text: 'Recommended' }) : null,
         ),
         o.detail ? el('span', { class: 'hub-option-detail', text: o.detail }) : null,
-      )
-    })
-
-    const save = el('button', { class: 'pj-btn pj-btn--primary', type: 'submit', text: answered ? 'Change answer' : 'Save answer' })
-    const hint = el('span', { class: 'hub-hint', role: 'status' })
-    const form = el(
-      'form',
+      ),
+    )
+    const body = el(
+      'div',
       { class: 'hub-decision-body' },
       el(
         'div',
@@ -111,50 +104,18 @@
           .filter(Boolean)
           .map((p) => el('p', { text: p.trim() })),
       ),
-      el('fieldset', { class: 'hub-options' }, el('legend', { text: 'Your answer' }), options),
-      d.why ? el('p', { class: 'hub-why' }, el('b', { text: 'Why I recommend it' }), d.why) : null,
-      el('label', { class: 'hub-note' }, 'Note (optional, needed for "Something else")', note),
-      el('div', { class: 'hub-actions' }, save, hint),
+      el('div', { class: 'hub-options' }, options),
+      d.why ? el('p', { class: 'hub-why' }, el('b', { text: 'Why it was recommended' }), d.why) : null,
+      d.note ? el('p', { class: 'hub-why' }, el('b', { text: 'Note' }), d.note) : null,
     )
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault()
-      const picked = form.querySelector(`input[name="${name}"]:checked`)?.value
-      const text = note.value.trim()
-      if (!picked) {
-        hint.textContent = 'Pick an option first.'
-        return
-      }
-      if (picked === 'other' && !text) {
-        hint.textContent = 'Say what you want in the note.'
-        note.focus()
-        return
-      }
-      save.disabled = true
-      hint.textContent = 'Saving…'
-      try {
-        await P.api(`/rest/v1/decisions?id=eq.${encodeURIComponent(d.id)}`, {
-          method: 'PATCH',
-          headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify({ answer: picked, note: text || null, status: 'answered', answered_at: new Date().toISOString() }),
-        })
-        say('Answer saved. The assistant reads it from here.')
-        await load()
-      } catch (err) {
-        hint.textContent = err?.message || 'Could not save. Try again.'
-        save.disabled = false
-      }
-    })
-
     const meta = answered
-      ? el('p', { class: 'hub-decision-meta' }, 'You chose: ', el('strong', { text: optionLabel(d, d.answer) }), d.note ? ` · “${d.note}”` : '')
-      : el('p', { class: 'hub-decision-meta', text: `Asked ${day.format(new Date(d.asked_at))}${d.recommended ? ' · recommendation inside' : ''}` })
-
+      ? el('p', { class: 'hub-decision-meta' }, 'Decided: ', el('strong', { text: optionLabel(d, d.answer) }), ` · ${day.format(new Date(d.answered_at || d.asked_at))}`)
+      : el('p', { class: 'hub-decision-meta', text: `Open since ${day.format(new Date(d.asked_at))} · answered in conversation` })
     const card = el(
       'details',
       { class: 'hub-decision', id: name, 'data-status': d.status },
       el('summary', {}, el('h3', { class: 'hub-decision-title', text: d.title }), chevron(), meta),
-      form,
+      body,
     )
     if (openIt) card.open = true
     return el('li', {}, card)
@@ -165,18 +126,16 @@
     const answered = rows.filter((d) => d.status === 'answered')
     const list = $('[data-decisions]')
     const count = $('[data-decisions-count]')
-    if (count) count.textContent = open.length ? `${open.length} open` : 'Nothing open'
-    $$('[data-open-count]').forEach((n) => (n.textContent = `${open.length} open · ${answered.length} answered`))
+    if (count) count.textContent = `${answered.length} decided${open.length ? ` · ${open.length} open` : ''}`
+    $$('[data-open-count]').forEach((n) => (n.textContent = `${answered.length} decided${open.length ? ` · ${open.length} open` : ''}`))
     if (!list) return
     if (!rows.length) {
-      list.replaceChildren(el('li', {}, el('p', { class: 'hub-empty', text: 'Nothing is waiting on you.' })))
+      list.replaceChildren(el('li', {}, el('p', { class: 'hub-empty', text: 'No decisions recorded yet.' })))
       return
     }
     const keepOpen = new Set($$('details[open]', list).map((n) => n.id))
-    const first = open[0]?.id
     list.replaceChildren(
-      ...open.map((d) => decisionCard(d, keepOpen.size ? keepOpen.has(`decision-${d.id}`) : d.id === first)),
-      ...(open.length ? [] : [el('li', {}, el('p', { class: 'hub-empty', text: 'Nothing is waiting on you. Answered decisions are below; open one to change it.' }))]),
+      ...open.map((d) => decisionCard(d, keepOpen.has(`decision-${d.id}`))),
       ...answered.map((d) => decisionCard(d, keepOpen.has(`decision-${d.id}`))),
     )
   }

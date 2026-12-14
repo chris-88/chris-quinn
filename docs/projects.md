@@ -71,7 +71,7 @@ It replaces `public/projects/q3/screens/`, reads each image's real size (WebP or
 
 Chris signs in on a plan or design page (top right) and leaves comments on a point of any screen or component, or on a plan item. The assistant reads them from the database and answers by setting `status` and `reply`.
 
-- Base URL per project in `BACKENDS` (Q3: `https://api.chrisquinn.ie/q3-interiors`), with that backend's public anon key.
+- Base URL per project in `BACKENDS` (Q3: `https://api.chrisquinn.ie/q3-interiors`), with that backend's public anon key. 62 Lower borrows the Q3 backend (rows with `project = '62lower'`) until it has its own; move the rows when it does.
 - Sign in: `POST /auth/v1/token?grant_type=password` with `apikey` and `{email, password}`. Tokens are kept in `localStorage` (`pj.auth.<project>`) and refreshed with `grant_type=refresh_token` when close to expiry or on a 401. Sign out forgets them.
 - Table `doc_comments` through PostgREST at `/rest/v1/doc_comments`, headers `apikey` and `Authorization: Bearer <access token>`. Columns: `id`, `project`, `doc` (`design` or `plan`), `target`, `x`, `y` (0 to 1 within the target, null for the whole thing), `body` (1 to 2,000 characters), `status` (`open`, `picked_up`, `done`), `reply`, `created_at` (set by the server).
 - Targets: a screen is `<journey-id>/<screen-id>`; a component `component/<id>`; a plan item `plan/<item-id>`.

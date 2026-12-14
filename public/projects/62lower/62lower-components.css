@@ -1,0 +1,81 @@
+/*
+  62 Lower: the product's own look, scoped under .l62 so it never reaches the page chrome.
+  Values are copied from chris-88/62-site src/index.css (the .dark block; the site is dark-first).
+*/
+.l62 {
+  --l62-background: oklch(0.205 0 0);
+  --l62-card: oklch(0.24 0 0);
+  --l62-foreground: oklch(0.97 0 0);
+  --l62-muted: oklch(0.28 0 0);
+  --l62-muted-foreground: oklch(0.64 0 0);
+  --l62-brand: oklch(0.74 0.055 160);
+  --l62-brand-foreground: oklch(0.205 0 0);
+  --l62-border: oklch(1 0 0 / 12%);
+  font-family: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  color: var(--l62-foreground);
+}
+.l62-stage {
+  background: var(--l62-background);
+  border: 1px solid var(--l62-border);
+  border-radius: 10px;
+  padding: 24px;
+}
+.l62-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+}
+.l62-swatch i {
+  display: block;
+  height: 56px;
+  border-radius: 8px;
+  border: 1px solid var(--l62-border);
+  margin-bottom: 8px;
+}
+.l62-swatch b {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+}
+.l62-swatch small {
+  display: block;
+  font-size: 13px;
+  color: var(--l62-muted-foreground);
+}
+.l62-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.l62-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--l62-muted-foreground);
+}
+.l62-display {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.l62-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.l62-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.l62-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--l62-muted-foreground);
+}
+.l62-accent {
+  color: var(--l62-brand);
+}

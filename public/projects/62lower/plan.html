@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  62 Lower: the living plan. Public page: read "These pages are public" in docs/projects.md
+  before adding anything. Nothing about the company's members, ownership, money, deals, tax or
+  legal structure goes here: that stays in the vault.
+
+  HOW TO UPDATE
+  - Each line of work is one <li class="pj-item">. Copy a neighbour and change it:
+      id              short, unique, kebab-case. It is also the comment target (plan/<id>), so do
+                      not rename an item that has comments.
+      data-surface    domain, website, members, backend (space-separated if several), or all.
+      data-commentable  leave it on; it adds the Comment button.
+      .pj-item-date   the date the item was true or decided, YYYY-MM-DD.
+      chips           pj-chip--live, --doing, --waiting, --parked; plus a pj-chip--surface label.
+  - Move an item between sections by moving its <li>. Next is in order: the first <li> goes first.
+  - Decisions are newest first, each with a one-line reason in .pj-item-why.
+  - At every change of state, rewrite the "Today" block at the top (date and three or four bullets),
+    then "Where we are now", and the "Last updated" date on index.html.
+  Sources: vault efforts/family-council-effort.md, atlas/now.md (62 Lower lines),
+  cards/canonical/family-council/site-architecture.md.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plan · 62 Lower</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="62lower" data-doc="plan">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/62lower/">62lower</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">plan</span>
+      </nav>
+      <div class="pj-top-end"><div class="pj-auth" data-auth></div></div>
+    </header>
+
+    <div class="pj-shell pj-with-toc" data-filter-scope>
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#today">Today</a></li>
+          <li><a href="#now">Where we are now</a></li>
+          <li><a href="#exists">What exists today</a></li>
+          <li><a href="#in-flight">In flight</a></li>
+          <li><a href="#next">Next, in order</a></li>
+          <li><a href="#waiting-chris">Waiting on Chris</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#parked">Not doing, parked</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main">
+        <div class="pj-hero" style="padding-bottom: 8px">
+          <p class="pj-eyebrow">~/projects/62lower/plan</p>
+          <h1 class="pj-h1">Plan</h1>
+        </div>
+
+        <!-- TODAY: replace the date and the three or four bullets at each change of state. Keep it short. -->
+        <section class="pj-today" id="today" aria-labelledby="today-h">
+          <h2 class="pj-today-title" id="today-h">Today · <time datetime="2026-12-14">Monday 14 December 2026</time></h2>
+          <ul>
+            <li><strong>Checked:</strong> everything 62 Lower has online. The domain is fine and the holding page loads, but there is no secure connection and nobody can sign in, because the database behind the private area no longer exists. The written pages are safe.</li>
+            <li><strong>Started:</strong> the domain's move to the DNS service the other projects use. The new zone is ready with the same records; it takes over when the nameservers are switched.</li>
+            <li><strong>Started:</strong> this project page, with its plan and design.</li>
+            <li><strong>Waiting on Chris:</strong> the nameserver switch at the registrar, and the brief.</li>
+          </ul>
+        </section>
+
+        <section id="now" aria-labelledby="now-h">
+          <h2 class="pj-h2" id="now-h">Where we are now</h2>
+          <div class="pj-prose" style="margin-top: 12px">
+            <p>
+              62 Lower was last worked on in July 2026. That work left a domain, a holding page
+              with a sign-in, a private wiki of 15 written pages, and a pipeline that published
+              those pages to a hosted database. Since then the hosted database has gone, so the
+              sign-in and the wiki do not work, and the secure certificate for the domain was
+              never issued. Nothing has been lost: the site's code and the written pages are both
+              in their repos.
+            </p>
+            <p>
+              The direction now is to set 62 Lower up the way Q3 Interiors is: the domain on the
+              same DNS service, its own database on Chris's server with nightly backups, and one
+              address per job the business needs (a public website, tools, a private area). What
+              those addresses are, and what gets built first, comes from the brief Chris is
+              writing.
+            </p>
+          </div>
+        </section>
+
+        <div class="pj-filters" data-filter="surface" role="group" aria-label="Show surface" style="margin-top: 24px">
+          <span class="pj-filters-label">Show</span>
+          <button class="pj-filter" type="button" data-value="all" aria-pressed="true">Everything</button>
+          <button class="pj-filter" type="button" data-value="domain" aria-pressed="false">Domain</button>
+          <button class="pj-filter" type="button" data-value="website" aria-pressed="false">Website</button>
+          <button class="pj-filter" type="button" data-value="members" aria-pressed="false">Private area</button>
+          <button class="pj-filter" type="button" data-value="backend" aria-pressed="false">Database</button>
+        </div>
+
+        <!-- What exists today ================================================================ -->
+        <details class="pj-fold" id="exists" open>
+          <summary><h2 class="pj-h2">What exists today</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <p class="pj-fold-intro">Checked on 14 December 2026. "Live" means it works for a visitor today.</p>
+            <ul class="pj-items">
+              <li class="pj-item" id="ex-domain" data-surface="domain" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">62lower.ie is registered until 13 July 2027</p>
+                <p class="pj-item-text">The domain and <code class="pj-code">www</code> both point at the site. No other addresses are in use.</p>
+              </li>
+              <li class="pj-item" id="ex-landing" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-07-17</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Holding page at 62lower.ie</p>
+                <p class="pj-item-text">The name, a motto, one line and a way in. It is hidden from search engines. It says nothing about what the company does, so it is not yet a website for the business.</p>
+              </li>
+              <li class="pj-item" id="ex-https" data-surface="domain website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Not working</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">No secure connection</p>
+                <p class="pj-item-text">The certificate for the domain was never issued, so <code class="pj-code">https://62lower.ie</code> shows a browser warning and the site only loads over plain http. A new certificate was requested today.</p>
+              </li>
+              <li class="pj-item" id="ex-sign-in" data-surface="members backend" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Not working</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">Sign-in and the private wiki</p>
+                <p class="pj-item-text">The screens are there: sign in, set your own password on first use, a wiki with a section menu, and a panel where the administrator adds people. None of it works today, because the hosted database it talks to no longer exists. Accounts made in July went with it.</p>
+              </li>
+              <li class="pj-item" id="ex-content" data-surface="members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-07-21</span><span class="pj-chip pj-chip--live">Safe</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">15 wiki pages, written and kept in a private repo</p>
+                <p class="pj-item-text">The pages are plain text files. Publishing them again to a new database is one run of the existing pipeline, which also holds the table and the access rules.</p>
+              </li>
+              <li class="pj-item" id="ex-code" data-surface="website members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Safe</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">The site's code, last changed in July</p>
+                <p class="pj-item-text">Built with the same tools as the other projects. Ten automatic update requests have gathered since and none has been applied.</p>
+              </li>
+              <li class="pj-item" id="ex-mail" data-surface="domain" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--parked">None</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">No email on the domain</p>
+                <p class="pj-item-text">Nothing sends or receives as <code class="pj-code">@62lower.ie</code>, and the domain has no records that stop others pretending to. The site was built to need no email at all.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- In flight ======================================================================== -->
+        <details class="pj-fold" id="in-flight" open>
+          <summary><h2 class="pj-h2">In flight</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <p class="pj-fold-intro">Work that has started and is not finished, with who it waits on.</p>
+            <ul class="pj-items">
+              <li class="pj-item" id="fl-dns-move" data-surface="domain" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Waiting on Chris</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Move the domain's DNS to the service the other projects use</p>
+                <p class="pj-item-text">The new zone is set up and answers with the same records as today, so nothing changes for a visitor at the switch. It takes over once the two nameservers are changed at the registrar, which only Chris can do. After that the assistant can add and change addresses without anyone logging in anywhere.</p>
+              </li>
+              <li class="pj-item" id="fl-certificate" data-surface="domain website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Assistant</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Secure certificate for 62lower.ie</p>
+                <p class="pj-item-text">Requested again today. Once it is issued, every visit is sent to https.</p>
+              </li>
+              <li class="pj-item" id="fl-project-page" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Assistant</span></div>
+                <p class="pj-item-title">This project page</p>
+                <p class="pj-item-text">The landing page, this plan and a first design page are up. They fill out as the brief turns into work.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Next ============================================================================= -->
+        <details class="pj-fold" id="next" open>
+          <summary><h2 class="pj-h2">Next, in order</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <p class="pj-fold-intro">The first item goes first. The order after the brief may change with it.</p>
+            <ul class="pj-items">
+              <li class="pj-item" id="nx-brief" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Waiting on Chris</span></div>
+                <p class="pj-item-title">Read the brief and turn it into a plan</p>
+                <p class="pj-item-text">Chris is writing it. It decides what the business needs first, which addresses exist, and what happens to the July site.</p>
+              </li>
+              <li class="pj-item" id="nx-backend" data-surface="backend members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Database</span></div>
+                <p class="pj-item-title">Give 62 Lower its own database on Chris's server</p>
+                <p class="pj-item-text">The same arrangement Q3 Interiors has: its own database, sign-in and file storage, backed up every night, with the assistant able to change the data and its structure directly. It does not depend on a free hosted plan that can be switched off.</p>
+              </li>
+              <li class="pj-item" id="nx-restore" data-surface="members backend" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">Bring the private area back</p>
+                <p class="pj-item-text">Point the site and the publishing pipeline at the new database, publish the 15 pages, make the administrator account again, and prove that a signed-out visitor sees none of it.</p>
+              </li>
+              <li class="pj-item" id="nx-entry-points" data-surface="domain website members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">One address per job, as Q3 Interiors has</p>
+                <p class="pj-item-text">A proposal until the brief confirms it: <code class="pj-code">62lower.ie</code> becomes the public website for the business; the private area moves to its own address; each tool the business needs gets its own address; all of them share the one database. The names are chosen with the brief.</p>
+              </li>
+              <li class="pj-item" id="nx-website" data-surface="website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">A public website that says what the company does</p>
+                <p class="pj-item-text">Replaces the holding page. What it says, and to whom, comes from the brief.</p>
+              </li>
+              <li class="pj-item" id="nx-code-current" data-surface="website members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">Bring the site's code up to date</p>
+                <p class="pj-item-text">Apply or close the ten waiting updates, and bring the repo in line with how the newer projects are tested and released.</p>
+              </li>
+              <li class="pj-item" id="nx-mail" data-surface="domain" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Decide on email for the domain</p>
+                <p class="pj-item-text">A business that approaches other businesses will want an address at its own name. Either set up a mailbox, or publish records that say the domain sends no mail. Both are quick once the DNS has moved.</p>
+              </li>
+              <li class="pj-item" id="nx-design" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
+                <p class="pj-item-title">Fill out the design page</p>
+                <p class="pj-item-text">Working components and screens by journey, once there are surfaces to show.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Waiting on Chris ================================================================= -->
+        <details class="pj-fold" id="waiting-chris" open>
+          <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="wc-nameservers" data-surface="domain" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Switch the two nameservers at the registrar</p>
+                <p class="pj-item-text">A two-minute change in the registrar's client area. The assistant has sent the two names to enter, and checks the result afterwards.</p>
+              </li>
+              <li class="pj-item" id="wc-brief" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Waiting</span></div>
+                <p class="pj-item-title">The brief</p>
+                <p class="pj-item-text">Chris drops it in when it is ready.</p>
+              </li>
+              <li class="pj-item" id="wc-july-site" data-surface="website members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Waiting</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">What happens to the July site and its wiki</p>
+                <p class="pj-item-text">Keep the private wiki as it was written and move it to its own address, fold it into something new, or retire it. The brief may answer this.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Decisions ======================================================================== -->
+        <details class="pj-fold" id="decisions" open>
+          <summary><h2 class="pj-h2">Decisions</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <p class="pj-fold-intro">Newest first. The full record of each is in the vault.</p>
+            <ul class="pj-items">
+              <li class="pj-item" id="d-follow-q3" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
+                <p class="pj-item-title">62 Lower is set up the way Q3 Interiors is</p>
+                <p class="pj-item-text pj-item-why">One DNS service, one database on Chris's server, one address per job. Domain and data changes can then be made by the assistant, and a new tool is a new address, not a new arrangement.</p>
+              </li>
+              <li class="pj-item" id="d-project-page" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
+                <p class="pj-item-title">The project is called 62lower and keeps its plan and design here</p>
+                <p class="pj-item-text pj-item-why">Every project has the same two living documents, so Chris can see where it stands and comment in place.</p>
+              </li>
+              <li class="pj-item" id="d-no-email-auth" data-surface="members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-07-17</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">Accounts are made by the administrator; nobody can sign themselves up</p>
+                <p class="pj-item-text pj-item-why">Being signed in then means being invited. A new person gets a one-time password and must set their own on first use. No email is involved, so sign-in cannot be held up by a mail limit.</p>
+              </li>
+              <li class="pj-item" id="d-content-wall" data-surface="members website" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-07-15</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">Private pages are never part of the public site's files</p>
+                <p class="pj-item-text pj-item-why">Anything built into a public site can be read by anyone, whatever the sign-in looks like. Private pages are kept in a private repo and are only fetched from the database after sign-in.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Parked =========================================================================== -->
+        <details class="pj-fold" id="parked">
+          <summary><h2 class="pj-h2">Not doing, parked</h2><span class="pj-fold-count" data-fold-count></span></summary>
+          <div class="pj-fold-body">
+            <ul class="pj-items">
+              <li class="pj-item" id="pk-hosted-db" data-surface="backend" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--parked">Not doing</span><span class="pj-chip pj-chip--surface">Database</span></div>
+                <p class="pj-item-title">Recreating the hosted database</p>
+                <p class="pj-item-text">It went away once through disuse. The replacement lives on Chris's server instead.</p>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <footer class="pj-footer">
+          A living document, kept by Chris's assistant. Repos:
+          <code class="pj-code">chris-88/62-site</code>, <code class="pj-code">chris-88/62-pages</code> (private).
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

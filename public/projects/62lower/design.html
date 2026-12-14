@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  62 Lower: the living design document. Public page: read "These pages are public" in
+  docs/projects.md before adding anything.
+
+  HOW TO UPDATE
+  - Part 1 (core design) is prose and tables. It records the July 2026 site until the brief
+    sets a new direction.
+  - Part 2 (components): add one <section class="pj-comp" id="c-<id>"
+    data-comment-section="component/<id>"> per component, with the live component in a
+    .l62.l62-stage marked data-comment-surface. Copy real values from chris-88/62-site.
+  - Part 3 (screens): written by scripts/project-screens.mjs into screens/ and screens.json.
+    Name the journeys you expect in data-expected below.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design · 62 Lower</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <link rel="stylesheet" href="62lower-components.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="62lower" data-doc="design">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/62lower/">62lower</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">design</span>
+      </nav>
+      <div class="pj-top-end"><div class="pj-auth" data-auth></div></div>
+    </header>
+
+    <div class="pj-shell pj-with-toc">
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#core">1. Core design</a></li>
+          <li class="pj-toc-sub"><a href="#status">Status</a></li>
+          <li class="pj-toc-sub"><a href="#surfaces">Surfaces</a></li>
+          <li class="pj-toc-sub"><a href="#colour">Colour</a></li>
+          <li class="pj-toc-sub"><a href="#type">Type</a></li>
+          <li class="pj-toc-sub"><a href="#rules">Rules that carry over</a></li>
+          <li><a href="#components">2. Components</a></li>
+          <li><a href="#screens">3. Screens by journey</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main">
+        <div class="pj-hero">
+          <p class="pj-eyebrow">~/projects/62lower/design</p>
+          <h1 class="pj-h1">Design</h1>
+          <p class="pj-lede">
+            How 62 Lower looks today, taken from the site built in July 2026. It is a starting
+            point, not a decision: the brief sets the direction, and this page then grows its
+            components and screens.
+          </p>
+          <p class="pj-meta">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+        </div>
+
+        <!-- ================================================================================ -->
+        <!-- PART 1: CORE DESIGN                                                              -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="core" aria-labelledby="core-h">
+          <header>
+            <span class="pj-part-no">Part 1</span>
+            <h2 class="pj-h2" id="core-h">Core design</h2>
+          </header>
+
+          <section class="pj-section" id="status" aria-labelledby="status-h" style="padding-top: 0">
+            <h3 class="pj-h3" id="status-h">Status</h3>
+            <div class="pj-prose">
+              <p>
+                Nothing here has been designed for the business yet. The July site was made for a
+                small private audience: a quiet holding page and a reading experience behind a
+                sign-in. A public website for a company that approaches other businesses has a
+                different job, and its look, voice and wording are open until the brief.
+              </p>
+            </div>
+          </section>
+
+          <section class="pj-section" id="surfaces" aria-labelledby="surfaces-h">
+            <h3 class="pj-h3" id="surfaces-h">Surfaces</h3>
+            <div class="pj-table-wrap">
+              <table class="pj-table">
+                <caption class="pj-sr">The surfaces of 62 Lower and where each stands</caption>
+                <thead>
+                  <tr><th scope="col">Surface</th><th scope="col">Today</th><th scope="col">Proposed</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Public website</th><td>A holding page: name, motto, one line, a way in.</td><td>A website at 62lower.ie that says what the company does.</td></tr>
+                  <tr><th scope="row">Private area</th><td>Sign-in and a wiki at the same address. Not working.</td><td>Its own address, on the new database.</td></tr>
+                  <tr><th scope="row">Tools</th><td>None.</td><td>One address per tool, named in the brief.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="pj-section" id="colour" aria-labelledby="colour-h">
+            <h3 class="pj-h3" id="colour-h">Colour</h3>
+            <p class="pj-muted" style="margin: 0 0 16px; max-width: 70ch">
+              Dark first: charcoal greys with one sage green accent, used sparingly. A light set
+              exists in the code and is not shown to visitors.
+            </p>
+            <div class="l62 l62-stage">
+              <div class="l62-swatches">
+                <div class="l62-swatch"><i style="background: var(--l62-background)"></i><b>background</b><small>The page. Charcoal.</small></div>
+                <div class="l62-swatch"><i style="background: var(--l62-card)"></i><b>card</b><small>Panels and the menu.</small></div>
+                <div class="l62-swatch"><i style="background: var(--l62-muted)"></i><b>muted</b><small>Quiet fills.</small></div>
+                <div class="l62-swatch"><i style="background: var(--l62-foreground)"></i><b>foreground</b><small>Text and headings.</small></div>
+                <div class="l62-swatch"><i style="background: var(--l62-muted-foreground)"></i><b>muted-foreground</b><small>Hints and captions.</small></div>
+                <div class="l62-swatch"><i style="background: var(--l62-brand)"></i><b>brand</b><small>Sage green: links, the one accent.</small></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pj-section" id="type" aria-labelledby="type-h">
+            <h3 class="pj-h3" id="type-h">Type</h3>
+            <p class="pj-muted" style="margin: 0 0 12px; max-width: 70ch">
+              Geist for everything, headings and body. The samples below fall back to your
+              device's own font if Geist is not installed on it.
+            </p>
+            <div class="l62 l62-stage">
+              <div class="l62-col">
+                <div><p class="l62-label">display</p><p class="l62-display">62 Lower Holdings</p></div>
+                <div><p class="l62-label">title</p><p class="l62-title">A page heading</p></div>
+                <div><p class="l62-label">body</p><p class="l62-body">Body text is set for reading: a comfortable size, generous line height and a line of about sixty characters.</p></div>
+                <div><p class="l62-label">hint</p><p class="l62-hint">Smaller, quieter text for captions and hints.</p></div>
+                <div><p class="l62-label">accent</p><p class="l62-body"><span class="l62-accent">A link in the sage green accent</span></p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pj-section" id="rules" aria-labelledby="rules-h">
+            <h3 class="pj-h3" id="rules-h">Rules that carry over</h3>
+            <div class="pj-prose">
+              <p>Whatever the brief asks for, these stay:</p>
+              <ol>
+                <li><strong>The public side gives nothing private away.</strong> Private pages are never part of the public site's files; they are fetched only after sign-in.</li>
+                <li><strong>Signed in means invited.</strong> Accounts are made by the administrator. Nobody signs themselves up.</li>
+                <li><strong>Phone first.</strong> Built at 390 px, checked at 320 px with large text and at 1280 px.</li>
+                <li><strong>Every read has loading, error and empty states.</strong></li>
+                <li><strong>Say it in words.</strong> Colour only repeats what the words say.</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================================================================================ -->
+        <!-- PART 2: COMPONENTS                                                               -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="components" aria-labelledby="components-h">
+          <header>
+            <span class="pj-part-no">Part 2</span>
+            <h2 class="pj-h2" id="components-h">Components</h2>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">None yet. Each component is added here, working as it does in the product, once the brief says what is being built.</p>
+          </header>
+        </section>
+
+        <!-- ================================================================================ -->
+        <!-- PART 3: SCREENS BY JOURNEY                                                       -->
+        <!-- ================================================================================ -->
+        <section class="pj-part" id="screens" aria-labelledby="screens-h">
+          <header>
+            <span class="pj-part-no">Part 3</span>
+            <h2 class="pj-h2" id="screens-h">Screens by journey</h2>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Swipe, use the arrow keys or the buttons. Signed in, "Comment on this screen" lets you tap the exact point.</p>
+          </header>
+          <div
+            data-journeys
+            data-src="screens.json"
+            data-expected='[
+              {"id":"holding-page","title":"The holding page as it is today"},
+              {"id":"sign-in","title":"Signing in and setting a password"}
+            ]'
+          >
+            <p class="pj-muted">Loading the screens…</p>
+          </div>
+        </section>
+
+        <footer class="pj-footer">
+          A living document, kept by Chris's assistant. Values are copied from
+          <code class="pj-code">chris-88/62-site</code>.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

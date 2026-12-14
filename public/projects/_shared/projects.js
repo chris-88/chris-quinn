@@ -34,6 +34,8 @@
       anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk1MTczNzY4LCJleHAiOjIxMTA1MzM3Njh9.SR_E56fdDQmTBzZFAG5agbiwXpSQVjtF9I_yuVPvCd8',
     },
   }
+  // 62 Lower has no backend of its own yet: its comments go to the Q3 one, under project '62lower'.
+  BACKENDS['62lower'] = BACKENDS.q3
 
   const $ = (sel, root = document) => root.querySelector(sel)
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel))

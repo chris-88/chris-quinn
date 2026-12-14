@@ -249,15 +249,15 @@ Builder's self-grade, round 2 (the orchestrator grades). Screenshots of the buil
 | Home (idle, running, over) | none | Mono only on scores, keys, the shell and the build hash. No eyebrow, caret, arrow, glow or lift. One hue fill (the field). |
 | `/projects/` | none | Three cards, each a project, a border and no shadow, no icon, no arrow. h1 is now a statement ("What I'm working on"). |
 | `/projects/house/` landing, plan, design | none | Swatch hex values are mono because they are code. "Next, in order" and the tells list are numbered because they are sequences or are referred to by number. |
-| `/projects/q3/plan.html` | 15, in content | "Today · Friday 11 December 2026" and "Website · q3interiors.ie" join with a middle dot in the Q3 plan's own content. Chrome is clean. Not changed: content is out of scope. |
-| `/projects/62lower/` | 15, in content | "Gate 1 · Calculator" in the gate headings. The arrows, uppercase heads and gate labels and mono gate numbers are gone, as ruled. Content unchanged as ruled. |
+| `/projects/q3/plan.html` | none | Round 3: "Today, Friday 11 December 2026" and "Website at q3interiors.ie" replace the middle dots in the page's own copy. |
+| `/projects/62lower/` | none | Round 3: "Gate 1: Calculator"; the hub's decision meta and counts read as sentences. The arrows, uppercase heads and gate labels and mono gate numbers went in round 2. |
 | Retro mode | 1 and 4, by design | The named exception: an opt-in easter egg for one visit. |
 
 **Rubric (0 fails, 1 partly, 2 yes).**
 
 | Line | Home | `/projects/` chrome and house pages |
 |---|---|---|
-| Must: zero tells | 2 | 2 for chrome and house pages; Q3 plan and 62 Lower carry tell 15 in their own content (above) |
+| Must: zero tells | 2 | 2 |
 | Must: palette is the brief's, hue only where it means something, one large fill | 2 | 2 |
 | Must: faces, scale and weights; sentence case | 2 | 2 (62 Lower's step names and some Q3 content keep 600 weights from their own markup) |
 | Must: radii, edges, no prose in cards | 2 | 2 (the hub's decision cards keep a coloured left edge for "open"; no shadow now) |
@@ -269,5 +269,7 @@ Builder's self-grade, round 2 (the orchestrator grades). Screenshots of the buil
 | Should: hierarchy by type and space | 2 | 2 |
 | Should: copy reads as one person | 2 | 2 |
 | Should: something removed | 2 | 2 |
+
+Middle dots left after round 3: the five `/projects/` tab titles (ruled to stay), and 21 on the Q3 design page that show the product as it is: 17 inside product mocks in `.q3-stage` (choices, step heads, list groups, due chips, the price line, the quote line) and 4 in prose that quotes a product label word for word ("Book call · Fri 27 Nov, 10:30", "Draft ·"). `q3-components.js` keeps its 2, which are product UI.
 
 **Removed before shipping:** the hero's "Play" button (the field's own Start button is on the first screen), and the HUD's speed and level readout (it changes nothing a player decides; the score and the best are what matter). The intro section with its three cards was removed outright in section 6.

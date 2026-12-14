@@ -69,10 +69,10 @@
         <section class="pj-today" id="today" aria-labelledby="today-h">
           <h2 class="pj-today-title" id="today-h">Today · <time datetime="2026-12-14">Monday 14 December 2026</time></h2>
           <ul>
-            <li><strong>Decided:</strong> Chris answered five questions on the hub page. The first build is a private calculator on made-up figures; the July wiki is parked; the brief is filed in the vault.</li>
-            <li><strong>Built:</strong> the calculation engine behind that calculator, with its tests passing. <strong>In flight:</strong> the domain's move, still waiting on the .ie registry.</li>
-            <li><strong>Live:</strong> the hub page and 62 Lower's own database.</li>
-            <li><strong>Live:</strong> a new first page at 62lower.ie for owners of established businesses, on the usual stack, hidden from search engines for now. The domain's move has landed.</li>
+            <li><strong>Live:</strong> a new first page at 62lower.ie for owners of established businesses, on a secure connection, with a contact address. Hidden from search engines for now.</li>
+            <li><strong>Live:</strong> the private calculator at tools.62lower.ie, and email on the domain.</li>
+            <li><strong>Checked:</strong> the calculation engine, by a second, independent implementation. Two defects found and fixed; the fix is being released.</li>
+            <li><strong>Drafted for Chris to read:</strong> questions for lenders and a guide for first conversations with owners. Nobody is contacted before he approves the wording and the list.</li>
           </ul>
         </section>
 
@@ -118,19 +118,19 @@
                 <p class="pj-item-text">The domain and <code class="pj-code">www</code> both point at the site. No other addresses are in use.</p>
               </li>
               <li class="pj-item" id="ex-landing" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-07-17</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">Holding page at 62lower.ie</p>
-                <p class="pj-item-text">The name, a motto, one line and a way in. It is hidden from search engines. It says nothing about what the company does, so it is not yet a website for the business.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Website</span></div>
+                <p class="pj-item-title">A first page for owners at 62lower.ie</p>
+                <p class="pj-item-text">One page: who it is for, why 62 Lower exists, what it offers, four steps, and six straight answers. It says plainly that 62 Lower is new and has bought nothing yet. No form, no tracking. Hidden from search engines until Chris says otherwise.</p>
               </li>
               <li class="pj-item" id="ex-https" data-surface="domain website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Not working</span><span class="pj-chip pj-chip--surface">Domain</span></div>
-                <p class="pj-item-title">No secure connection</p>
-                <p class="pj-item-text">The certificate for the domain was never issued, so <code class="pj-code">https://62lower.ie</code> shows a browser warning and the site only loads over plain http. A new certificate was requested today.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Secure connection</p>
+                <p class="pj-item-text">The certificate is issued and every visit is sent to https. The domain now runs on the same DNS service as the other projects.</p>
               </li>
-              <li class="pj-item" id="ex-sign-in" data-surface="members backend" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">Not working</span><span class="pj-chip pj-chip--surface">Private area</span></div>
-                <p class="pj-item-title">Sign-in and the private wiki</p>
-                <p class="pj-item-text">The screens are there: sign in, set your own password on first use, a wiki with a section menu, and a panel where the administrator adds people. None of it works today, because the hosted database it talks to no longer exists. Accounts made in July went with it.</p>
+              <li class="pj-item" id="ex-sign-in" data-surface="members" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--parked">Parked</span><span class="pj-chip pj-chip--surface">Private area</span></div>
+                <p class="pj-item-title">The July wiki</p>
+                <p class="pj-item-text">Taken off the public site and parked. Its fifteen pages are safe in their private repo.</p>
               </li>
               <li class="pj-item" id="ex-content" data-surface="members" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-07-21</span><span class="pj-chip pj-chip--live">Safe</span><span class="pj-chip pj-chip--surface">Private area</span></div>
@@ -148,9 +148,14 @@
                 <p class="pj-item-text">Database, sign-in and file storage, set up as Q3 Interiors' is. Nobody can sign themselves up. It is included in the nightly backup. It is empty: nothing reads or writes to it yet.</p>
               </li>
               <li class="pj-item" id="ex-mail" data-surface="domain" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--parked">None</span><span class="pj-chip pj-chip--surface">Domain</span></div>
-                <p class="pj-item-title">No email on the domain</p>
-                <p class="pj-item-text">Nothing sends or receives as <code class="pj-code">@62lower.ie</code>. The new DNS zone carries records that tell mail services to reject anything claiming to come from the domain; they take effect with the move and are changed when a real mailbox is wanted.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span><span class="pj-chip pj-chip--surface">Domain</span></div>
+                <p class="pj-item-title">Email on the domain</p>
+                <p class="pj-item-text">Three addresses: one for Chris, one for owners (shown on the website) and one for everything else. Incoming mail is forwarded; sending from the domain is signed so it arrives properly.</p>
+              </li>
+              <li class="pj-item" id="ex-calculator" data-surface="all" data-commentable>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span></div>
+                <p class="pj-item-title">The calculator, at tools.62lower.ie</p>
+                <p class="pj-item-text">Private, behind sign-in. A rough case in, and out comes a plain verdict, the key numbers, the highest price that still holds up, and the picture month by month. Cases can be saved. Made-up or rough figures only.</p>
               </li>
             </ul>
           </div>
@@ -162,25 +167,10 @@
           <div class="pj-fold-body">
             <p class="pj-fold-intro">Work that has started and is not finished, with who it waits on.</p>
             <ul class="pj-items">
-              <li class="pj-item" id="fl-dns-move" data-surface="domain" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Waiting on the registry</span><span class="pj-chip pj-chip--surface">Domain</span></div>
-                <p class="pj-item-title">Move the domain's DNS to the service the other projects use</p>
-                <p class="pj-item-text">Chris switched the nameservers at the registrar on 14 December. The registrar shows the new ones; the .ie registry's own servers were still giving out the old ones that afternoon, so the new zone has not taken over yet. Both answer with the same records, so visitors see no difference. The assistant checks again and finishes the move when it lands.</p>
-              </li>
-              <li class="pj-item" id="fl-certificate" data-surface="domain website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Assistant</span><span class="pj-chip pj-chip--surface">Domain</span></div>
-                <p class="pj-item-title">Secure certificate for 62lower.ie</p>
-                <p class="pj-item-text">Requested on 14 December and not issued yet. It is requested again once the DNS move lands, and then every visit is sent to https.</p>
-              </li>
               <li class="pj-item" id="fl-engine" data-surface="all" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--doing">Assistant</span></div>
-                <p class="pj-item-title">The calculation engine</p>
-                <p class="pj-item-text">Built on 14 December: the screening calculation from the brief and a month-by-month cash model, as tested code in a private repo, on made-up figures only. Still to do: an independent check, then a calculator page on the hub.</p>
-              </li>
-              <li class="pj-item" id="fl-project-page" data-surface="all" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--live">Live</span></div>
-                <p class="pj-item-title">The hub page</p>
-                <p class="pj-item-text">The project page is a place to read: the aim, the six gates, the working documents, and after sign-in the decisions made and a feed of what has happened.</p>
+                <p class="pj-item-title">Releasing the engine fixes</p>
+                <p class="pj-item-text">A second, independent implementation was compared with the engine over several hundred cases. The month-by-month model agreed to the cent. Two defects in the quick screen were found and fixed; the calculator is being updated to use the corrected figures.</p>
               </li>
             </ul>
           </div>
@@ -193,34 +183,19 @@
             <p class="pj-fold-intro">The first item goes first. The order after the brief may change with it.</p>
             <ul class="pj-items">
               <li class="pj-item" id="nx-brief" data-surface="all" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
-                <p class="pj-item-title">A calculator page on the hub</p>
-                <p class="pj-item-text">Private, behind sign-in: try a made-up case and see the result month by month.</p>
+                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--waiting">With Chris</span></div>
+                <p class="pj-item-title">Read the lender questions and the owner conversation guide</p>
+                <p class="pj-item-text">Both are drafted. They list what needs his approval before use: the wording, and who is approached.</p>
               </li>
               <li class="pj-item" id="nx-reader" data-surface="all" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
                 <p class="pj-item-title">The brief, readable on the hub</p>
                 <p class="pj-item-text">The knowledge base published from its Markdown into the private database and shown page by page, with comments. Markdown stays the source.</p>
               </li>
-              <li class="pj-item" id="nx-conversations" data-surface="all" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span></div>
-                <p class="pj-item-title">Questions for lenders and a guide for first conversations with owners</p>
-                <p class="pj-item-text">Drafts only. Nobody is contacted before Chris approves the wording and the list.</p>
-              </li>
               <li class="pj-item" id="nx-entry-points" data-surface="domain website members" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Domain</span></div>
                 <p class="pj-item-title">One address per job, as Q3 Interiors has</p>
                 <p class="pj-item-text">A proposal until the brief confirms it: <code class="pj-code">62lower.ie</code> becomes the public website for the business; the private area moves to its own address; each tool the business needs gets its own address; all of them share the one database. The names are chosen with the brief.</p>
-              </li>
-              <li class="pj-item" id="nx-website" data-surface="website" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">A public website that says what the company does</p>
-                <p class="pj-item-text">Replaces the holding page. What it says, and to whom, comes from the brief.</p>
-              </li>
-              <li class="pj-item" id="nx-code-current" data-surface="website members" data-commentable>
-                <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Website</span></div>
-                <p class="pj-item-title">Bring the site's code up to date</p>
-                <p class="pj-item-text">Apply or close the ten waiting updates, and bring the repo in line with how the newer projects are tested and released.</p>
               </li>
               <li class="pj-item" id="nx-mail" data-surface="domain" data-commentable>
                 <div class="pj-item-head"><span class="pj-item-date">2026-12-14</span><span class="pj-chip pj-chip--surface">Domain</span></div>
@@ -240,7 +215,7 @@
         <details class="pj-fold" id="waiting-chris" open>
           <summary><h2 class="pj-h2">Waiting on Chris</h2><span class="pj-fold-count" data-fold-count></span></summary>
           <div class="pj-fold-body">
-            <p class="pj-fold-intro">Nothing today.</p>
+            <p class="pj-fold-intro">Add the new address in Gmail so replies go out from it; read the two drafts; say when the website may be found by search engines.</p>
             <ul class="pj-items">
             </ul>
           </div>

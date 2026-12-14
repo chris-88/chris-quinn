@@ -4,7 +4,7 @@ import { createInput, type InputController } from './input'
 import { rescaleObstacles, spawnObstacle, stepObstacle, type ArenaContext } from './obstacles'
 import { emitBurst, emitRing, emitSparks, emitTrail, stepParticles } from './particles'
 import { createPlayer, resizePlayer, stepPlayer } from './player'
-import { Renderer } from './render'
+import { ENTRANCE_SECONDS, Renderer } from './render'
 import { loadBest, loadUnlocked, saveBest, saveUnlocked } from './storage'
 import type {
   GameHandle,
@@ -334,8 +334,9 @@ export function createGame(canvas: HTMLCanvasElement, options: GameOptions): Gam
       reducedMotion,
     })
 
-    // Nothing moves while idle/paused/over once particles have settled — stop burning frames.
-    if ((phase === 'paused' || phase === 'over' || (phase === 'idle' && reducedMotion)) && particles.length === 0) {
+    // Nothing moves while idle (after the entrance), paused or over once particles have settled: stop burning frames.
+    const idleStill = phase === 'idle' && (reducedMotion || clock > ENTRANCE_SECONDS)
+    if ((phase === 'paused' || phase === 'over' || idleStill) && particles.length === 0) {
       cancelAnimationFrame(raf)
       raf = 0
     }

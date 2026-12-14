@@ -7,9 +7,9 @@
  */
 export const site = {
   name: 'Chris Quinn',
-  title: 'Chris Quinn — The Playground',
+  title: 'Chris Quinn’s playground',
   description:
-    'A little corner of the internet where I build things, break things, test ideas and occasionally ship something useful. There’s a game, too.',
+    'Chris Quinn’s playground, not a portfolio: things he builds to find out what happens when an idea becomes code, and a small game you can play.',
   url: 'https://chrisquinn.ie',
   path: '~/chrisquinn/playground',
   year: 2026,

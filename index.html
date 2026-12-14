@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en-IE">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0B0F14" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <title>Chris Quinn — The Playground</title>
+    <title>Chris Quinn’s playground</title>
     <meta
       name="description"
-      content="A little corner of the internet where I build things, break things, test ideas and occasionally ship something useful. There's a game, too."
+      content="Chris Quinn’s playground, not a portfolio: things he builds to find out what happens when an idea becomes code, and a small game you can play."
     />
     <meta name="author" content="Chris Quinn" />
     <link rel="canonical" href="https://chrisquinn.ie/" />
@@ -20,25 +20,28 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Chris Quinn — The Playground" />
-    <meta property="og:title" content="Chris Quinn — The Playground" />
+    <meta property="og:site_name" content="Chris Quinn’s playground" />
+    <meta property="og:title" content="Chris Quinn’s playground" />
     <meta
       property="og:description"
-      content="A little corner of the internet where I build things, break things, test ideas and occasionally ship something useful. There's a game, too."
+      content="Chris Quinn’s playground, not a portfolio: things he builds to find out what happens when an idea becomes code, and a small game you can play."
     />
     <meta property="og:url" content="https://chrisquinn.ie/" />
     <meta property="og:image" content="https://chrisquinn.ie/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A dark terminal-style card reading: Hello, internet. There's a game, too." />
+    <meta
+      property="og:image:alt"
+      content="A white card reading Hello, internet, beside a forest green game field with a white square on the centre spot."
+    />
     <meta property="og:locale" content="en_IE" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chris Quinn — The Playground" />
+    <meta name="twitter:title" content="Chris Quinn’s playground" />
     <meta
       name="twitter:description"
-      content="A little corner of the internet where I build things, break things, test ideas and occasionally ship something useful. There's a game, too."
+      content="Chris Quinn’s playground, not a portfolio: things he builds to find out what happens when an idea becomes code, and a small game you can play."
     />
     <meta name="twitter:image" content="https://chrisquinn.ie/og-image.png" />
 
@@ -46,9 +49,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Chris Quinn — The Playground",
+        "name": "Chris Quinn’s playground",
         "url": "https://chrisquinn.ie/",
-        "description": "A little corner of the internet where I build things, break things, test ideas and occasionally ship something useful. There's a game, too.",
+        "description": "Chris Quinn’s playground, not a portfolio: things he builds to find out what happens when an idea becomes code, and a small game you can play.",
         "author": { "@type": "Person", "name": "Chris Quinn", "url": "https://chrisquinn.ie/" }
       }
     </script>
@@ -56,11 +59,17 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <main style="font-family: ui-monospace, monospace; padding: 2rem; color: #f2f4f7; background: #0b0f14; min-height: 100vh">
-        <p>● SYSTEM ONLINE (mostly)</p>
-        <h1>Hello, internet.</h1>
-        <p>I'm Chris. I like building things, figuring out how stuff works, and seeing what happens when an idea becomes code.</p>
-        <p>This page has a small game in it, which needs JavaScript. Everything else you've just read.</p>
+      <main
+        style="max-width: 40rem; padding: 3rem 16px; font-family: 'Red Hat Text Variable', ui-sans-serif, system-ui, sans-serif; line-height: 1.6; color: #1c2620; background: #ffffff"
+      >
+        <h1 style="margin: 0; font-family: 'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em">
+          Hello, internet.
+        </h1>
+        <p style="margin: 24px 0 0; font-size: 1.25rem; color: #48544d">
+          I’m Chris, and this is my playground. It’s not a portfolio. I build things to find out what happens when an
+          idea becomes code, and most of them stay unfinished.
+        </p>
+        <p style="margin: 16px 0 0; color: #5f6d67">The game needs JavaScript. Everything else you have just read.</p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

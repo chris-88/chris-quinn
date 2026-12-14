@@ -1,0 +1,40 @@
+/*
+ * house palette: chris (house 1.0.1)
+ * White paper, forest green as the one hue, soft green-cast blacks and greys.
+ * For chrisquinn.ie, the /projects/ pages and Chris's own surfaces. Light only.
+ * Ratios on paper: ink 15.6, ink-2 7.9, ink-3 5.4, hue 8.6, hue-hover 11.3, line-input 3.8 (hue-deep on tint 11.7).
+ */
+:root {
+  color-scheme: light;
+
+  --house-paper: #ffffff;
+  --house-surface: #ffffff;
+  --house-surface-2: #f3f6f4;
+  --house-surface-3: #e9eeeb;
+
+  --house-ink: #1c2620;
+  --house-ink-2: #48544d;
+  --house-ink-3: #5f6d67;
+  --house-faint: #8b958f;
+
+  --house-line: #dde4df;
+  --house-line-strong: #c3cdc6;
+  --house-line-input: #7a8680;
+
+  --house-hue: #245538;
+  --house-hue-hover: #1b4229;
+  --house-hue-deep: #132f1e;
+  --house-hue-tint: #dcebe0;
+  --house-hue-tint-2: #f0f6f1;
+  --house-on-hue: #ffffff;
+  --house-focus: #2e6a46;
+
+  --house-danger: #a93a3a;
+  --house-danger-tint: #f7e9e9;
+  --house-warning: #8a5f16;
+  --house-warning-tint: #f8f0df;
+  --house-success: #2e6a46;
+  --house-success-tint: #dcebe0;
+
+  --house-shadow-ink: 28 38 32;
+}

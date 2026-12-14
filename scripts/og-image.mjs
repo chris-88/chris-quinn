@@ -1,76 +1,84 @@
-// Generates public/og-image.png (1200x630) and public/apple-touch-icon.png from inline SVG.
-// Requires `rsvg-convert` (librsvg). Run with: npm run og:image
+// Generates public/og-image.png (1200x630) and public/apple-touch-icon.png from inline SVG, in the house
+// palette (chris, house 1.0.1) and faces. Requires `rsvg-convert` (librsvg). Run with: npm run og:image
+//
+// librsvg cannot read the self-hosted woff2 files and Red Hat is not installed system-wide, so text is set
+// as outlines with fontkit from public/fonts/ (the same files the /projects/ pages serve).
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+import * as fontkit from 'fontkit'
+
 const W = 1200
 const H = 630
-const SANS = "'Inter', 'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif"
-const MONO = "'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
 
-const grid = []
-for (let x = 30; x < W; x += 30) for (let y = 30; y < H; y += 30) grid.push(`<circle cx="${x}" cy="${y}" r="1.1"/>`)
+const C = {
+  paper: '#ffffff',
+  ink: '#1c2620',
+  ink2: '#48544d',
+  ink3: '#5f6d67',
+  hue: '#245538',
+  deep: '#132f1e',
+  tint: '#dcebe0',
+  danger: '#a93a3a',
+}
+
+const DISPLAY = fontkit.openSync('public/fonts/red-hat-display-latin-wght-normal.woff2')
+const TEXT = fontkit.openSync('public/fonts/red-hat-text-latin-wght-normal.woff2')
+
+/** One line of text as an SVG path: font, weight, size (px), x, baseline y, tracking (em), fill. */
+function line(font, wght, size, x, y, text, fill, tracking = 0) {
+  const face = font.getVariation({ wght })
+  const run = face.layout(text)
+  const s = size / face.unitsPerEm
+  let pen = 0
+  const parts = []
+  run.glyphs.forEach((g, i) => {
+    const pos = run.positions[i]
+    const d = g.path.toSVG()
+    if (d) parts.push(`<path transform="translate(${(x + (pen + pos.xOffset) * s).toFixed(2)} ${y}) scale(${s} ${-s})" d="${d}"/>`)
+    pen += pos.xAdvance + tracking * face.unitsPerEm
+  })
+  return `<g fill="${fill}">${parts.join('')}</g>`
+}
+
+// The field: a portrait pitch on the right with the halfway line, centre circle and spot in chalk.
+const F = { x: 664, y: 60, w: 476, h: 510 }
+const cx = F.x + F.w / 2
+const cy = F.y + F.h / 2
 
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <defs>
-    <radialGradient id="fade" cx="50%" cy="0%" r="90%">
-      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="gridmask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#A3E635" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#A3E635" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="${W}" height="${H}" fill="#0B0F14"/>
-  <g fill="#2F3946" mask="url(#gridmask)">${grid.join('')}</g>
+  <rect width="${W}" height="${H}" fill="${C.paper}"/>
 
-  <!-- status label -->
-  <circle cx="86" cy="118" r="6" fill="#A3E635"/>
-  <text x="104" y="123" font-family="${MONO}" font-size="18" letter-spacing="4" fill="#8993A4">SYSTEM ONLINE</text>
+  ${line(DISPLAY, 600, 104, 76, 232, 'Hello,', C.ink, -0.02)}
+  ${line(DISPLAY, 600, 104, 76, 340, 'internet.', C.ink, -0.02)}
 
-  <!-- headline -->
-  <text x="80" y="300" font-family="${SANS}" font-size="124" font-weight="600" letter-spacing="-5" fill="#F2F4F7">Hello, internet.</text>
+  ${line(TEXT, 400, 30, 80, 422, 'I’m Chris, and this is my playground.', C.ink2)}
+  ${line(TEXT, 400, 30, 80, 466, 'There’s a game on the green.', C.ink2)}
 
-  <!-- subhead -->
-  <text x="82" y="366" font-family="${SANS}" font-size="30" fill="#8993A4">A little corner of the internet for building, breaking</text>
-  <text x="82" y="408" font-family="${SANS}" font-size="30" fill="#8993A4">and occasionally shipping things. There’s a game, too.</text>
+  ${line(TEXT, 400, 24, 80, 562, 'chrisquinn.ie', C.ink3)}
 
-  <!-- path + cursor -->
-  <text x="82" y="540" font-family="${MONO}" font-size="22" fill="#5B6473"><tspan fill="#A3E635">➜</tspan>  ~/chrisquinn/playground</text>
-  <rect x="412" y="520" width="13" height="26" fill="#A3E635" opacity="0.9"/>
-
-  <!-- the player, mid-run -->
-  <g transform="translate(1010 330)">
-    <circle r="150" fill="url(#glow)"/>
-    <rect x="-70" y="-70" width="140" height="140" rx="26" fill="#A3E635" opacity="0.14"/>
-    <rect x="-48" y="-48" width="96" height="96" rx="18" fill="#A3E635" opacity="0.28"/>
-    <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#A3E635"/>
-    <rect x="-7" y="-7" width="14" height="14" rx="4" fill="#0B0F14" opacity="0.55"/>
+  <rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" rx="16" fill="${C.hue}"/>
+  <g stroke="${C.paper}" stroke-opacity="0.22" stroke-width="3" fill="none">
+    <line x1="${F.x}" y1="${cy}" x2="${F.x + F.w}" y2="${cy}"/>
+    <circle cx="${cx}" cy="${cy}" r="82"/>
   </g>
-  <!-- obstacles drifting in -->
-  <g fill="#1A222C" stroke="#F2F4F7" stroke-width="2" opacity="0.9">
-    <rect x="800" y="120" width="44" height="44" rx="6" transform="rotate(18 822 142)"/>
-    <rect x="1090" y="500" width="62" height="62" rx="8" transform="rotate(-12 1121 531)"/>
-    <rect x="720" y="470" width="30" height="30" rx="4" transform="rotate(33 735 485)"/>
-  </g>
-  <g fill="#FB7185" opacity="0.9">
-    <polygon points="1125,150 1147,172 1125,194 1103,172"/>
-  </g>
-  <!-- warning tick on the edge -->
-  <rect x="${W - 8}" y="300" width="8" height="90" fill="#A3E635" opacity="0.9"/>
+  <circle cx="${cx}" cy="${cy}" r="5" fill="${C.paper}" fill-opacity="0.22"/>
+  <rect x="${cx - 24}" y="${cy - 24}" width="48" height="48" rx="9" fill="${C.paper}"/>
 
-  <!-- footer line -->
-  <text x="${W - 80}" y="574" text-anchor="end" font-family="${MONO}" font-size="18" letter-spacing="2" fill="#5B6473">chrisquinn.ie</text>
+  <g fill="${C.deep}" stroke="${C.tint}" stroke-width="2">
+    <rect x="740" y="120" width="44" height="44" rx="6" transform="rotate(18 762 142)"/>
+    <rect x="1030" y="440" width="56" height="56" rx="8" transform="rotate(-12 1058 468)"/>
+    <rect x="730" y="470" width="30" height="30" rx="4" transform="rotate(33 745 485)"/>
+  </g>
+  <polygon points="1060,130 1082,152 1060,174 1038,152" fill="${C.danger}" stroke="${C.tint}" stroke-width="2"/>
+  <rect x="${F.x + F.w - 8}" y="250" width="8" height="90" fill="${C.paper}" fill-opacity="0.9"/>
 </svg>`
 
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0B0F14"/>
-  <rect x="18" y="18" width="28" height="28" rx="5" fill="#A3E635" opacity="0.18"/>
-  <rect x="22" y="22" width="20" height="20" rx="3" fill="#A3E635"/>
+  <rect width="64" height="64" fill="${C.hue}"/>
+  <rect x="21" y="21" width="22" height="22" rx="4" fill="${C.paper}"/>
 </svg>`
 
 const dir = mkdtempSync(join(tmpdir(), 'og-'))

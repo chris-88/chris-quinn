@@ -1,4 +1,4 @@
-# Design brief: chrisquinn.ie (redesign onto house 1.0.0)
+# Design brief: chrisquinn.ie (redesign onto house 1.0.1)
 
 Filled in from `~/code/house/brief.md` on 2026-12-14, before any UI code. Covers the home page (`src/`), the `/projects/` chrome (`public/projects/_shared/projects.css` and the landing pages) and the new `/projects/house/` folder. The shipped pages are graded against `~/code/house/tells.md`; scores go in section 7.
 
@@ -40,8 +40,8 @@ The hue's job here: it is the colour of anything you can press, and the colour o
 
 Two findings to send back to the house repo (not fixed locally; the copies stay untouched):
 
-- `line-strong` is 1.63:1 on paper, under the grammar's own 3:1 for UI edges, and `house-shadcn.css` uses it for `--input`. An input bordered only by it fails WCAG 1.4.11. Proposal for house 1.0.1: a darker `--house-line-input` (about `#8b958f`, 3.09) or move `--input` to it. Until then the two inputs in this repo (the footer shell, the specimen input) sit on a `surface-2` fill as well as the border, so the field still reads as a field.
-- The header comment of `chris.css` says ink-3 is 5.1:1; measured it is 5.43. Harmless, but the header should say what the file does.
+- `line-strong` is 1.63:1 on paper, under the grammar's own 3:1 for UI edges, and `house-shadcn.css` used it for `--input`. **Fixed in house 1.0.1:** a new `--house-line-input` (`#7a8680`, 3.78:1), `--input` points at it, and `house.css` has `--house-border-input`. The footer shell and the specimen input use it, on a `surface-2` fill.
+- The header comment of `chris.css` said ink-3 is 5.1:1; measured it is 5.43. Corrected in 1.0.1.
 
 ## 4. Type
 
@@ -55,6 +55,8 @@ Two findings to send back to the house repo (not fixed locally; the copies stay 
 **Concept:** a white page with one sentence about Chris at the top, running straight into a wide green pitch where the game waits on the centre spot; everything else is small, grey and below.
 
 Alignment: left, everywhere, including the copy inside the field. Content column 64rem on laptops (the field takes the full column); prose capped at 40rem.
+
+The wireframes below were drawn in round 1 with the proposed h1. As built, the h1 is "Hello, internet." (one line on both widths) and the lede opens with "I'm Chris, and this is my playground."; the field still starts at about 400 to 460px.
 
 ### Phone, 390 x 844 (16px gutters, first screen)
 
@@ -152,7 +154,7 @@ Renderer changes that follow (`src/game/render.ts`): the cached dot grid becomes
 
 ### Retro mode (Konami) stays, as the one dark moment
 
-`:root[data-theme='retro']` in `src/index.css` overrides the `--house-*` tokens (paper becomes a phosphor near-black, ink a pale amber, hue amber) and the `--game-*` tokens (field near-black, player amber), and keeps the scanlines. It is opt-in, behind the Konami code or `theme retro` in the shell. I recommend it stops being restored on the next visit (`restoreRetro` in `main.tsx`), so the first load is always the light page; it lasts for the visit. This is a recommendation for the orchestrator to accept or refuse.
+`:root[data-theme='retro']` in `src/index.css` overrides the `--house-*` tokens (paper becomes a phosphor near-black, ink a pale amber, hue amber) and the `--game-*` tokens (field near-black, player amber), and keeps the scanlines. It is opt-in, behind the Konami code or `theme retro` in the shell. Ruled (round 1): it is no longer restored on the next visit, so the first load is always the light page; it lasts one visit. Copy on the field reads `--field-ink`, `--field-ink-2` and `--field-scrim`, which retro remaps, so the idle copy stays legible in amber.
 
 ### The one bold element
 
@@ -176,8 +178,8 @@ The "System online" eyebrow and its pulsing dot; the blinking caret and the `➜
 ### Copy
 
 - `<title>` and `og:title`: "Chris Quinn's playground" (the old title used a spaced em dash).
-- h1: "I'm Chris, and this is my playground." (typographic apostrophes in the build).
-- Lede: "It's not a portfolio. I build things to find out what happens when an idea becomes code, and most of them stay unfinished. The one below is a game."
+- h1: "Hello, internet." Ruled (round 1): it is Chris's own line and what people know the site by; a greeting in his voice is a statement, not a label.
+- Lede: "I'm Chris, and this is my playground. It's not a portfolio. I build things to find out what happens when an idea becomes code, and most of them stay unfinished. The one below is a game."
 - Game h2: "One more run". Idle: "You could leave. Or you could try to beat my best." Tip lines kept from today, in sentence case.
 - Footer: "© 2026 Chris Quinn. Built because I could." and "No cookies and no tracking. Version x, build `sha`."
 - Retro toast: "Retro mode is on" / "30 extra lives granted. (Not really.)"; off: "Back to the future" / "Modern mode restored." Sentence case, no shouting.
@@ -209,7 +211,7 @@ Section 1 of `projects.css` becomes the chris palette and house tokens copied in
 **Would I have landed somewhere like this from a similar prompt with no brief?** My first pass, before writing this, was the default shadcn landing in green: a centred "Hello, internet." with a green "Play the game" button, the intro kept as three light cards with icons, the game in a bordered grey box with three stat tiles above it, the whole hero fading up on load. Every part of that is a default:
 
 - Centred hero with a CTA button: replaced by a left-aligned statement headline that runs straight into the field. The field's own Start button is the only call to action, and it is on the first screen on both widths, so the hero button is cut.
-- "Hello, internet." as the h1: a greeting with no name and no verb, a riff on "Hello, world". Replaced by "I'm Chris, and this is my playground.", which names him and carries the site's one idea. (If Chris wants the old line back, it is the only copy decision here I would hand him.)
+- "Hello, internet." as the h1: I proposed replacing it with "I'm Chris, and this is my playground." The orchestrator kept "Hello, internet." (Chris's own line, a statement in his voice) and moved my sentence to the start of the lede, so the name and the site's one idea are still in the first two lines.
 - Build / Break / Ship as cards: removed outright, not restyled. Its one useful sentence ("a playground, not a portfolio") moved into the h1 and lede.
 - A grey canvas in a bordered box: replaced by the field as the one hue fill. Green carries meaning here because the green thing is the thing you press and play.
 - A dot grid as texture: a generic "tech" background. Replaced inside the field by chalk lines that come from Chris's world. This is the riskiest choice in the plan; the fallback, if it reads as a gimmick in the screenshots, is a plain field with the centre spot only.
@@ -238,5 +240,34 @@ Section 1 of `projects.css` becomes the chris palette and house tokens copied in
 
 ## 7. Before shipping
 
-- Screenshots at 390 and 1280 graded against the rubric: _to fill in round 2_.
-- **Removed before shipping:** _to fill in round 2_. Candidate already identified: the hero's "Play" button, cut in section 6 because the field's own Start button is on the first screen.
+Builder's self-grade, round 2 (the orchestrator grades). Screenshots of the built preview at 390 x 844 and 1280 x 800, full page, in `/home/chris/.claude/jobs/f8cb0263/tmp/shots/`: home idle, running and game over; `/projects/`; `/projects/house/` (landing, plan, design); `/projects/q3/plan.html` and its landing; `/projects/62lower/`; plus home in retro mode at 1280. No horizontal scroll at 390 on any of them.
+
+**Tells walk.**
+
+| Page | Tells hit | Notes |
+|---|---|---|
+| Home (idle, running, over) | none | Mono only on scores, keys, the shell and the build hash. No eyebrow, caret, arrow, glow or lift. One hue fill (the field). |
+| `/projects/` | none | Three cards, each a project, a border and no shadow, no icon, no arrow. h1 is now a statement ("What I'm working on"). |
+| `/projects/house/` landing, plan, design | none | Swatch hex values are mono because they are code. "Next, in order" and the tells list are numbered because they are sequences or are referred to by number. |
+| `/projects/q3/plan.html` | 15, in content | "Today · Friday 11 December 2026" and "Website · q3interiors.ie" join with a middle dot in the Q3 plan's own content. Chrome is clean. Not changed: content is out of scope. |
+| `/projects/62lower/` | 15, in content | "Gate 1 · Calculator" in the gate headings. The arrows, uppercase heads and gate labels and mono gate numbers are gone, as ruled. Content unchanged as ruled. |
+| Retro mode | 1 and 4, by design | The named exception: an opt-in easter egg for one visit. |
+
+**Rubric (0 fails, 1 partly, 2 yes).**
+
+| Line | Home | `/projects/` chrome and house pages |
+|---|---|---|
+| Must: zero tells | 2 | 2 for chrome and house pages; Q3 plan and 62 Lower carry tell 15 in their own content (above) |
+| Must: palette is the brief's, hue only where it means something, one large fill | 2 | 2 |
+| Must: faces, scale and weights; sentence case | 2 | 2 (62 Lower's step names and some Q3 content keep 600 weights from their own markup) |
+| Must: radii, edges, no prose in cards | 2 | 2 (the hub's decision cards keep a coloured left edge for "open"; no shadow now) |
+| Must: one entrance, nothing on scroll, reduced motion | 2 | 2 |
+| Must: 390, no scroll, 16px gutters, 40px targets | 2 | 2 (crumbs and contents links padded to 40px; inline prose links are exempt) |
+| Must: AA contrast, visible focus | 2 | 2 (focus turns white on the field) |
+| Should: identity without the logo | 2 | 1 (calm and consistent, but the chrome is quieter than the home page by design) |
+| Should: one memorable element, seen first | 2 | 1 (the chrome has none of its own; the projects are the content) |
+| Should: hierarchy by type and space | 2 | 2 |
+| Should: copy reads as one person | 2 | 2 |
+| Should: something removed | 2 | 2 |
+
+**Removed before shipping:** the hero's "Play" button (the field's own Start button is on the first screen), and the HUD's speed and level readout (it changes nothing a player decides; the score and the best are what matter). The intro section with its three cards was removed outright in section 6.

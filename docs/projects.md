@@ -7,7 +7,9 @@ Every project Chris runs keeps two living documents on this site: a **plan** (wh
 ```
 public/projects/
   index.html                 the list of projects
-  _shared/projects.css       the chrome every project page uses (site palette, light and dark)
+  _shared/projects.css       the chrome every project page uses: section 1 is a copy of the house
+                             tokens and the chris palette (house version in its header), light only;
+                             the faces are self-hosted from /fonts/
   _shared/projects.js        contents, filters, carousels, comments (no framework, no build)
   q3/                        one folder per project, lower case
     index.html               landing: what it is, live surfaces, the two documents
@@ -17,7 +19,11 @@ public/projects/
     fonts/, *.svg            assets the components need, self-hosted
     screens/, screens.json   written by scripts/project-screens.mjs, never by hand
   Q3/index.html              redirects /projects/Q3/ to /projects/q3/ (Pages paths are case-sensitive)
+  house/                     the house design system: landing, plan, and design.html as a live specimen
+                             (house-specimen.css, scoped under .hs); no backend
 ```
+
+The chrome follows the house design system (github.com/chris-88/house): no eyebrows, no arrows on links, no uppercase labels, cards with a border and no shadow. When the house version changes, copy its palette and token blocks into section 1 of `projects.css` and bump the version in the header comment. Never style the chrome with a colour that is not a house token.
 
 Vite copies `public/` as it is, so these pages are served at `https://chrisquinn.ie/projects/...` with no build step of their own. They are not linked from the home page.
 

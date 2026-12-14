@@ -59,7 +59,12 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" v
 
   ${line(TEXT, 400, 24, 80, 562, 'chrisquinn.ie', C.ink3)}
 
+  <defs>
+    <clipPath id="field"><rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" rx="16"/></clipPath>
+  </defs>
   <rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" rx="16" fill="${C.hue}"/>
+  <!-- Every mark on the field is clipped to its rounded rectangle. -->
+  <g clip-path="url(#field)">
   <g stroke="${C.paper}" stroke-opacity="0.22" stroke-width="3" fill="none">
     <line x1="${F.x}" y1="${cy}" x2="${F.x + F.w}" y2="${cy}"/>
     <circle cx="${cx}" cy="${cy}" r="82"/>
@@ -73,7 +78,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" v
     <rect x="730" y="470" width="30" height="30" rx="4" transform="rotate(33 745 485)"/>
   </g>
   <polygon points="1060,130 1082,152 1060,174 1038,152" fill="${C.danger}" stroke="${C.tint}" stroke-width="2"/>
-  <rect x="${F.x + F.w - 8}" y="250" width="8" height="90" fill="${C.paper}" fill-opacity="0.9"/>
+  </g>
 </svg>`
 
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 64 64">

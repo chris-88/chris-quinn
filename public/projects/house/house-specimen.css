@@ -1,0 +1,371 @@
+/*
+ * /projects/house/: the live specimen on design.html. Everything is under .hs and reads the --house-*
+ * tokens that projects.css section 1 copies from the house repo (house 1.0.1). No colour of its own.
+ */
+
+/* Palette swatches ---------------------------------------------------------------------------- */
+.hs-swatches {
+  display: grid;
+  gap: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--house-border);
+}
+@media (min-width: 720px) {
+  .hs-swatches {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+}
+.hs-swatch {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: var(--house-border);
+}
+.hs-chip {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--house-radius-control);
+  background: var(--c);
+}
+/* White on white needs its edge, so the paper swatches carry a boundary. */
+.hs-chip--edge {
+  border: var(--house-border);
+}
+.hs-swatch-name {
+  font-weight: 500;
+}
+.hs-swatch-use {
+  display: block;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-2);
+}
+.hs-swatch-value {
+  text-align: right;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-3);
+}
+.hs-swatch-value code {
+  display: block;
+  font-family: var(--house-font-mono);
+  color: var(--house-ink);
+}
+
+/* Type scale --------------------------------------------------------------------------------- */
+.hs-scale {
+  display: grid;
+  margin: 16px 0 0;
+  border-top: var(--house-border);
+}
+.hs-scale-row {
+  display: grid;
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-bottom: var(--house-border);
+}
+@media (min-width: 720px) {
+  .hs-scale-row {
+    grid-template-columns: 10rem 1fr;
+    align-items: baseline;
+  }
+}
+.hs-scale-meta {
+  margin: 0;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-3);
+}
+.hs-scale-meta b {
+  display: block;
+  font-weight: 600;
+  color: var(--house-ink);
+}
+.hs-display {
+  font-family: var(--house-font-display);
+  font-size: var(--house-text-display);
+  line-height: var(--house-leading-display);
+  letter-spacing: var(--house-tracking-display);
+  font-weight: 600;
+}
+.hs-3xl,
+.hs-2xl,
+.hs-xl {
+  font-family: var(--house-font-display);
+  font-weight: 600;
+  line-height: var(--house-leading-heading);
+}
+.hs-3xl {
+  font-size: var(--house-text-3xl);
+  letter-spacing: var(--house-tracking-large);
+}
+.hs-2xl {
+  font-size: var(--house-text-2xl);
+  letter-spacing: var(--house-tracking-large);
+}
+.hs-xl {
+  font-size: var(--house-text-xl);
+  font-weight: 500;
+}
+.hs-lg {
+  font-size: var(--house-text-lg);
+  color: var(--house-ink-2);
+}
+.hs-md {
+  font-size: var(--house-text-md);
+}
+.hs-sm {
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-3);
+}
+.hs-mono {
+  font-family: var(--house-font-mono);
+  font-size: var(--house-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spacing steps ------------------------------------------------------------------------------ */
+.hs-steps {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: center;
+  gap: 16px;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.hs-step span:last-child {
+  display: block;
+  width: var(--w);
+  height: 12px;
+  border-radius: 2px;
+  background: var(--house-hue);
+}
+
+/* Shape table, drawn ------------------------------------------------------------------------- */
+.hs-shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-shape {
+  display: grid;
+  gap: 8px;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-2);
+}
+.hs-shape b {
+  display: block;
+  font-weight: 600;
+  color: var(--house-ink);
+}
+.hs-shape-box {
+  height: 72px;
+  border: 1px solid var(--house-line-input);
+  background: var(--house-surface-2);
+}
+.hs-shape-box--control {
+  height: 40px;
+  border-radius: var(--house-radius-control);
+}
+.hs-shape-box--card {
+  border-radius: var(--house-radius-card);
+}
+.hs-shape-box--sheet {
+  border-radius: var(--house-radius-sheet);
+}
+.hs-shape-box--media {
+  border-radius: var(--house-radius-media);
+}
+.hs-shape-box--pill {
+  width: 72px;
+  border-radius: var(--house-radius-pill);
+}
+
+/* Edge rules: three examples ----------------------------------------------------------------- */
+.hs-edges {
+  display: grid;
+  gap: 32px;
+  margin: 16px 0 0;
+}
+@media (min-width: 900px) {
+  .hs-edges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.hs-edge-caption {
+  margin: 12px 0 0;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-2);
+}
+.hs-edge-caption b {
+  color: var(--house-ink);
+}
+.hs-card {
+  padding: 24px;
+  border: var(--house-border);
+  border-radius: var(--house-radius-card);
+  background: var(--house-surface);
+}
+.hs-card p {
+  margin: 4px 0 0;
+  font-size: var(--house-text-sm);
+  color: var(--house-ink-2);
+}
+.hs-menu {
+  display: grid;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: var(--house-radius-sheet);
+  background: var(--house-surface);
+  box-shadow: var(--house-shadow-float);
+}
+.hs-menu li {
+  padding: 8px 12px;
+  border-radius: var(--house-radius-control);
+}
+.hs-menu li[aria-current='true'] {
+  background: var(--house-hue-tint-2);
+  color: var(--house-hue-deep);
+}
+.hs-fill {
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: var(--house-radius-card);
+  background: var(--house-surface-2);
+  font-family: var(--house-font-mono);
+  font-size: var(--house-text-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Controls ----------------------------------------------------------------------------------- */
+.hs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--house-control);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--house-radius-control);
+  background: var(--house-hue);
+  color: var(--house-on-hue);
+  font: inherit;
+  font-size: var(--house-text-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--house-dur-feedback) var(--house-ease-out),
+    border-color var(--house-dur-feedback) var(--house-ease-out),
+    color var(--house-dur-feedback) var(--house-ease-out);
+}
+.hs-btn:hover {
+  background: var(--house-hue-hover);
+}
+.hs-btn:active {
+  transform: translateY(1px);
+}
+.hs-btn--outline {
+  border-color: var(--house-line-input);
+  background: var(--house-paper);
+  color: var(--house-ink);
+}
+.hs-btn--outline:hover {
+  border-color: var(--house-ink-3);
+  background: var(--house-paper);
+}
+.hs-btn--quiet {
+  background: none;
+  color: var(--house-ink-2);
+}
+.hs-btn--quiet:hover {
+  background: var(--house-surface-2);
+  color: var(--house-ink);
+}
+.hs-btn--lg {
+  height: var(--house-control-lg);
+  padding: 0 20px;
+}
+.hs-btn--sm {
+  height: var(--house-control-sm);
+  padding: 0 12px;
+  font-size: var(--house-text-sm);
+}
+.hs-field {
+  display: grid;
+  gap: 4px;
+  max-width: 24rem;
+  margin: 16px 0 0;
+  font-size: var(--house-text-sm);
+  font-weight: 500;
+}
+.hs-input {
+  height: var(--house-control);
+  padding: 0 12px;
+  border: var(--house-border-input);
+  border-radius: var(--house-radius-control);
+  background: var(--house-surface-2);
+  color: var(--house-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.hs-hint {
+  font-weight: 400;
+  color: var(--house-ink-3);
+}
+.hs-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--house-radius-pill);
+  background: var(--house-hue-tint);
+  color: var(--house-hue-deep);
+  font-size: var(--house-text-sm);
+  font-weight: 500;
+}
+.hs-pill--warning {
+  background: var(--house-warning-tint);
+  color: var(--house-warning);
+}
+.hs-pill--danger {
+  background: var(--house-danger-tint);
+  color: var(--house-danger);
+}
+
+/* Tells -------------------------------------------------------------------------------------- */
+.hs-tells {
+  margin: 12px 0 0;
+  padding-left: 2rem;
+  max-width: 68ch;
+  font-variant-numeric: tabular-nums;
+}
+.hs-tells li + li {
+  margin-top: 4px;
+}
+.hs-tells-group {
+  margin: 24px 0 0;
+  font-size: var(--house-text-md);
+  font-weight: 600;
+}

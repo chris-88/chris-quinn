@@ -1,0 +1,266 @@
+<!doctype html>
+<!--
+  The house design system: the living design document, a specimen drawn with the real tokens.
+  Public page: read "These pages are public" in docs/projects.md. No backend, so no comments.
+
+  HOW TO UPDATE
+  - Values come from ~/code/house (palettes/chris.css, css/house.css, tells.md). When the house
+    version changes, copy the tokens into projects.css section 1, then update the ratios and the
+    version here and on index.html.
+  - The specimen's own styles are in house-specimen.css, scoped under .hs.
+-->
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design · House design system</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/projects/_shared/projects.css" />
+    <link rel="stylesheet" href="house-specimen.css" />
+    <script src="/projects/_shared/projects.js" defer></script>
+  </head>
+  <body class="pj" data-project="house" data-doc="design">
+    <a class="pj-skip" href="#main">Skip to content</a>
+    <header class="pj-top">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/projects/">projects</a><span class="pj-sep" aria-hidden="true">/</span>
+        <a href="/projects/house/">house</a><span class="pj-sep" aria-hidden="true">/</span>
+        <span aria-current="page">design</span>
+      </nav>
+    </header>
+
+    <div class="pj-shell pj-with-toc">
+      <nav class="pj-toc" data-toc aria-label="Contents">
+        <button class="pj-toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+          <span>Contents</span><span class="pj-toc-current"></span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </button>
+        <p class="pj-toc-title">Contents</p>
+        <ul class="pj-toc-list" id="toc-list">
+          <li><a href="#principles">How it works</a></li>
+          <li><a href="#palette">Palette</a></li>
+          <li><a href="#type">Type</a></li>
+          <li><a href="#space">Space</a></li>
+          <li><a href="#shape">Shape</a></li>
+          <li><a href="#edges">Edges</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#tells">The tells we refuse</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="pj-main hs">
+        <div class="pj-hero" style="padding-bottom: 8px">
+          <h1 class="pj-h1">Design</h1>
+          <p class="pj-meta">House 1.0.1, chris palette. Everything below is drawn with the live tokens.</p>
+        </div>
+
+        <section class="pj-section" id="principles" aria-labelledby="principles-h" style="padding-top: 16px">
+          <h2 class="pj-h2" id="principles-h">How it works</h2>
+          <div class="pj-prose" style="margin-top: 12px">
+            <p>
+              The page is white and most of what is on it is ink and grey, so colour appearing is a
+              signal. Forest green is the one hue: it marks what you can press and the one brand
+              moment, and it may fill one large area per page. Type carries the personality. A
+              border is a boundary, a shadow is height and a fill is a quiet grouping, never two on
+              one element. Cards hold objects, not paragraphs. There is one entrance per page and
+              nothing moves on scroll. Every page spends its boldness in one place and keeps the
+              rest quiet.
+            </p>
+          </div>
+        </section>
+
+        <section class="pj-section" id="palette" aria-labelledby="palette-h">
+          <h2 class="pj-h2" id="palette-h">Palette</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            The ratio is the contrast against white paper. Text needs 4.5:1; large text and the edges
+            of controls need 3:1. Faint is for disabled and decorative things only.
+          </p>
+          <ul class="hs-swatches">
+            <li class="hs-swatch"><span class="hs-chip hs-chip--edge" style="--c: var(--house-paper)"></span><span><span class="hs-swatch-name">Paper</span><span class="hs-swatch-use">The page, and text on the hue</span></span><span class="hs-swatch-value"><code>#ffffff</code>on green 8.64</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-surface-2)"></span><span><span class="hs-swatch-name">Surface 2</span><span class="hs-swatch-use">Quiet fills: code, asides, fields</span></span><span class="hs-swatch-value"><code>#f3f6f4</code>1.09</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-ink)"></span><span><span class="hs-swatch-name">Ink</span><span class="hs-swatch-use">Headings and body</span></span><span class="hs-swatch-value"><code>#1c2620</code>15.58</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-ink-2)"></span><span><span class="hs-swatch-name">Ink 2</span><span class="hs-swatch-use">Supporting text</span></span><span class="hs-swatch-value"><code>#48544d</code>7.92</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-ink-3)"></span><span><span class="hs-swatch-name">Ink 3</span><span class="hs-swatch-use">Metadata</span></span><span class="hs-swatch-value"><code>#5f6d67</code>5.43</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-faint)"></span><span><span class="hs-swatch-name">Faint</span><span class="hs-swatch-use">Disabled and decorative only</span></span><span class="hs-swatch-value"><code>#8b958f</code>3.09</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-line)"></span><span><span class="hs-swatch-name">Line</span><span class="hs-swatch-use">Borders at rest, rules</span></span><span class="hs-swatch-value"><code>#dde4df</code>1.29</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-line-input)"></span><span><span class="hs-swatch-name">Line input</span><span class="hs-swatch-use">The edge of a field or an outlined button</span></span><span class="hs-swatch-value"><code>#7a8680</code>3.78</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-hue)"></span><span><span class="hs-swatch-name">Hue, forest green</span><span class="hs-swatch-use">Links, buttons, focus, the one large fill</span></span><span class="hs-swatch-value"><code>#245538</code>8.64</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-hue-hover)"></span><span><span class="hs-swatch-name">Hue hover</span><span class="hs-swatch-use">Hover on links and buttons</span></span><span class="hs-swatch-value"><code>#1b4229</code>11.30</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-hue-deep)"></span><span><span class="hs-swatch-name">Hue deep</span><span class="hs-swatch-use">Text on the tint</span></span><span class="hs-swatch-value"><code>#132f1e</code>on tint 11.70</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-hue-tint)"></span><span><span class="hs-swatch-name">Hue tint</span><span class="hs-swatch-use">Selection, status pills</span></span><span class="hs-swatch-value"><code>#dcebe0</code>1.24</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-danger)"></span><span><span class="hs-swatch-name">Danger</span><span class="hs-swatch-use">Errors and destructive state only</span></span><span class="hs-swatch-value"><code>#a93a3a</code>6.26</span></li>
+            <li class="hs-swatch"><span class="hs-chip" style="--c: var(--house-warning)"></span><span><span class="hs-swatch-name">Warning</span><span class="hs-swatch-use">Waiting, needs attention</span></span><span class="hs-swatch-value"><code>#8a5f16</code>5.63</span></li>
+          </ul>
+        </section>
+
+        <section class="pj-section" id="type" aria-labelledby="type-h">
+          <h2 class="pj-h2" id="type-h">Type</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            Red Hat Display for headings, Red Hat Text for everything you read, JetBrains Mono only
+            for code and tables of numbers. Headings are 600 or 500, never bolder. Sentence case
+            everywhere.
+          </p>
+          <div class="hs-scale">
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>Display</b>44 to 68px, 600</p><p class="hs-display" style="margin: 0">Hello, internet.</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>3xl</b>40px, 600</p><p class="hs-3xl" style="margin: 0">A page title says something</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>2xl</b>30px, 600</p><p class="hs-2xl" style="margin: 0">A section heading</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>xl</b>24px, 500</p><p class="hs-xl" style="margin: 0">A smaller heading for a group</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>lg</b>20px, 400</p><p class="hs-lg" style="margin: 0">A lede: the sentence under a title that tells you what the page is for.</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>md</b>17px from 640px up, 400</p><p class="hs-md" style="margin: 0">Body text runs 60 to 72 characters to a line, at a line height of 1.6, so a paragraph reads easily on a phone and on a laptop.</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>sm</b>13px, 400</p><p class="hs-sm" style="margin: 0">Metadata, such as when something was last updated.</p></div>
+            <div class="hs-scale-row"><p class="hs-scale-meta"><b>Mono</b>tabular figures</p><p class="hs-mono" style="margin: 0">0420 0610 1.4.0 9da3bb6</p></div>
+          </div>
+        </section>
+
+        <section class="pj-section" id="space" aria-labelledby="space-h">
+          <h2 class="pj-h2" id="space-h">Space</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            A 4px base with nine steps and nothing in between. 8 to 24 inside a component, 24 to 32
+            between components, 64 between sections on a phone and 96 on a laptop.
+          </p>
+          <ul class="hs-steps">
+            <li class="hs-step"><span>4</span><span style="--w: 4px"></span></li>
+            <li class="hs-step"><span>8</span><span style="--w: 8px"></span></li>
+            <li class="hs-step"><span>12</span><span style="--w: 12px"></span></li>
+            <li class="hs-step"><span>16</span><span style="--w: 16px"></span></li>
+            <li class="hs-step"><span>24</span><span style="--w: 24px"></span></li>
+            <li class="hs-step"><span>32</span><span style="--w: 32px"></span></li>
+            <li class="hs-step"><span>48</span><span style="--w: 48px"></span></li>
+            <li class="hs-step"><span>64</span><span style="--w: 64px"></span></li>
+            <li class="hs-step"><span>96</span><span style="--w: 96px"></span></li>
+          </ul>
+        </section>
+
+        <section class="pj-section" id="shape" aria-labelledby="shape-h">
+          <h2 class="pj-h2" id="shape-h">Shape</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            The radius says what kind of thing it is. One radius on everything is the commonest tell.
+          </p>
+          <ul class="hs-shapes">
+            <li class="hs-shape"><span class="hs-shape-box hs-shape-box--control"></span><span><b>10px</b>Buttons, inputs, chips</span></li>
+            <li class="hs-shape"><span class="hs-shape-box hs-shape-box--media"></span><span><b>12px</b>Images and video</span></li>
+            <li class="hs-shape"><span class="hs-shape-box hs-shape-box--card"></span><span><b>16px</b>Cards and panels</span></li>
+            <li class="hs-shape"><span class="hs-shape-box hs-shape-box--sheet"></span><span><b>20px</b>Sheets, dialogs, popovers</span></li>
+            <li class="hs-shape"><span class="hs-shape-box hs-shape-box--pill"></span><span><b>Full</b>Status pills, avatars</span></li>
+          </ul>
+        </section>
+
+        <section class="pj-section" id="edges" aria-labelledby="edges-h">
+          <h2 class="pj-h2" id="edges-h">Edges</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            Each edge says one thing. Never a border and a shadow on the same element, never a shadow
+            on a card at rest, never a shadow that appears on hover.
+          </p>
+          <div class="hs-edges">
+            <figure style="margin: 0">
+              <div class="hs-card">
+                <p style="margin: 0; color: var(--house-ink); font-weight: 600">Q3 Interiors</p>
+                <p>A project you might open, next to others like it.</p>
+              </div>
+              <figcaption class="hs-edge-caption"><b>A border is a boundary.</b> A card that is an object, a field, a table cell.</figcaption>
+            </figure>
+            <figure style="margin: 0">
+              <ul class="hs-menu" aria-label="Example menu">
+                <li>Open the plan</li>
+                <li aria-current="true">Open the design</li>
+                <li>Copy the link</li>
+              </ul>
+              <figcaption class="hs-edge-caption"><b>A shadow is height.</b> Only things that float: menus, dialogs, toasts.</figcaption>
+            </figure>
+            <figure style="margin: 0">
+              <pre class="hs-fill">npm install @fontsource-variable/red-hat-text</pre>
+              <figcaption class="hs-edge-caption"><b>A fill is a quiet grouping.</b> A code block, an aside, a form section.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="pj-section" id="controls" aria-labelledby="controls-h">
+          <h2 class="pj-h2" id="controls-h">Controls</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            Buttons are 40px tall (44 large, 32 small) and say what happens. Feedback is colour,
+            border and a 1px press. No lift, no glow, no arrows.
+          </p>
+          <div class="hs-row">
+            <button class="hs-btn hs-btn--lg" type="button">Start a run</button>
+            <button class="hs-btn" type="button">Save changes</button>
+            <button class="hs-btn hs-btn--outline" type="button">Cancel</button>
+            <button class="hs-btn hs-btn--quiet" type="button">Not now</button>
+            <button class="hs-btn hs-btn--sm hs-btn--outline" type="button">Edit</button>
+          </div>
+          <label class="hs-field">
+            Your email
+            <input class="hs-input" type="email" placeholder="you@example.ie" autocomplete="off" />
+            <span class="hs-hint">A field's edge is line input, 3.8:1, on a surface 2 fill.</span>
+          </label>
+          <div class="hs-row">
+            <span class="pj-chip pj-chip--live">Live</span>
+            <span class="pj-chip pj-chip--doing">Doing</span>
+            <span class="pj-chip pj-chip--waiting">Waiting</span>
+            <span class="pj-chip pj-chip--parked">Parked</span>
+          </div>
+          <div class="hs-row">
+            <span class="hs-pill">New best</span>
+            <span class="hs-pill hs-pill--warning">Needs a look</span>
+            <span class="hs-pill hs-pill--danger">Failed</span>
+          </div>
+          <p style="margin: 16px 0 0; max-width: 68ch">
+            A link says where it goes, like <a class="pj-link" href="https://github.com/chris-88/house">the house repo on GitHub</a>,
+            and turns a darker green on hover.
+          </p>
+        </section>
+
+        <section class="pj-section" id="tells" aria-labelledby="tells-h">
+          <h2 class="pj-h2" id="tells-h">The tells we refuse</h2>
+          <p class="pj-muted" style="margin: 12px 0 0; max-width: 68ch">
+            Each is a default that turns up whatever the subject. Together they say "generated". A
+            page ships at zero, graded from screenshots at 390 and 1280. They are numbered because
+            the grading refers to them by number.
+          </p>
+          <h3 class="hs-tells-group">Colour and surface</h3>
+          <ol class="hs-tells" start="1">
+            <li>A near-black page with one acid green, lime or vermilion accent.</li>
+            <li>A cream page with a high-contrast serif and a terracotta accent.</li>
+            <li>Indigo, violet or purple as the primary colour.</li>
+            <li>A tinted near-black standing in for black.</li>
+            <li>Gradient text, gradient washes, blurred colour blobs, glass panels, grain.</li>
+            <li>A broadsheet layout: hairline rules everywhere, zero radius, dense columns.</li>
+          </ol>
+          <h3 class="hs-tells-group">Shape and layout</h3>
+          <ol class="hs-tells" start="7">
+            <li>Content chopped into identical rounded cards with the same grey shadow.</li>
+            <li>Three or four cards in a row, each with an icon, a short title and a blurb.</li>
+            <li>A hero made of a big number, a small label and supporting stats.</li>
+            <li>Bento grids of unequal cards.</li>
+            <li>A border and a shadow on the same element, or a shadow on hover.</li>
+          </ol>
+          <h3 class="hs-tells-group">Type and labels</h3>
+          <ol class="hs-tells" start="12">
+            <li>Inter, Geist, Roboto or the system sans, with no choice made.</li>
+            <li>A tracked-out capitals label above headings.</li>
+            <li>One word in a headline in another colour, weight or italic.</li>
+            <li>Labels built with a spaced dash, or details joined with middle dots.</li>
+            <li>A monospace face used for decoration: small labels, timestamps, "system" chrome.</li>
+            <li>Numbered markers on content that is not a sequence.</li>
+            <li>A muted grey label above every value.</li>
+          </ol>
+          <h3 class="hs-tells-group">Motion and interaction</h3>
+          <ol class="hs-tells" start="19">
+            <li>Every section fading and sliding up as it scrolls into view.</li>
+            <li>Hover lift, hover scale, hover glow, rotating icons.</li>
+            <li>A typing cursor or a blinking caret as decoration.</li>
+          </ol>
+          <h3 class="hs-tells-group">Copy</h3>
+          <ol class="hs-tells" start="22">
+            <li>An arrow added to the end of links and buttons.</li>
+            <li>"Learn more", "Get started", "Explore", "Discover".</li>
+            <li>Marketing verbs and triplets for rhythm's sake.</li>
+            <li>An icon beside every heading or list item.</li>
+          </ol>
+        </section>
+
+        <footer class="pj-footer">Working documents for Chris and his assistant. Not indexed. Source: <code class="pj-code">chris-88/house</code>.</footer>
+      </main>
+    </div>
+  </body>
+</html>

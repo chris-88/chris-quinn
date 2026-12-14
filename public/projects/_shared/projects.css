@@ -1,63 +1,183 @@
 /*
  * chrisquinn.ie /projects/: the chrome every project page shares (index, landing, plan, design).
  *
- * Palette and type come from the site itself (src/index.css): the dark tokens are the site's own;
- * the light set is the same roles for a light screen. Every chrome rule is a class (.pj-*) or sits
- * under .pj-prose, so a product's own components (for example .q3 on the Q3 design page) never
- * inherit them. Light and dark follow prefers-color-scheme.
+ * Built on the house design system (house 1.0.1, github.com/chris-88/house): section 1 is a copy of the
+ * chris palette and the house tokens, with the version written here so drift is visible. Light only.
+ * The --pj-* names are kept as aliases onto the house tokens, because projects.js, hub.css and the
+ * product pages read them. Every chrome rule is a class (.pj-*) or sits under .pj-prose, so a product's
+ * own components (for example .q3 on the Q3 design page) never inherit them.
  *
- * Sections: 1 tokens, 2 base, 3 layout and contents, 4 type and prose, 5 parts (chips, cards,
+ * Sections: 1 tokens and faces, 2 base, 3 layout and contents, 4 type and prose, 5 parts (chips, cards,
  * filters, folds, items), 6 carousel, 7 comments, 8 motion.
  */
 
-/* 1. Tokens ---------------------------------------------------------------------------------- */
-:root {
-  color-scheme: light dark;
-  --pj-bg: #f6f7f9;
-  --pj-surface: #ffffff;
-  --pj-surface-2: #eef1f4;
-  --pj-fg: #0b0f14;
-  --pj-muted: #4f5868;
-  --pj-faint: #6b7483;
-  --pj-line: #e2e6eb;
-  --pj-line-strong: #c9d0d9;
-  --pj-accent: #a3e635;
-  --pj-accent-ink: #0b0f14;
-  --pj-link: #3f6212;
-  --pj-focus: #3f6212;
-  --pj-danger: #be123c;
-  --pj-shadow: 0 1px 2px rgb(11 15 20 / 0.06), 0 4px 16px rgb(11 15 20 / 0.06);
-  --pj-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
-  --pj-mono:
-    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-  --pj-radius: 10px;
-  --pj-gutter: 16px;
-  --pj-top: 56px;
+/* 1. Tokens and faces ------------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Red Hat Text Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/red-hat-text-latin-wght-normal.woff2') format('woff2-variations');
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pj-bg: #0b0f14;
-    --pj-surface: #141a22;
-    --pj-surface-2: #1a222c;
-    --pj-fg: #f2f4f7;
-    --pj-muted: #8993a4;
-    --pj-faint: #6e7889;
-    --pj-line: #232b36;
-    --pj-line-strong: #2f3946;
-    --pj-accent: #a3e635;
-    --pj-accent-ink: #0b0f14;
-    --pj-link: #a3e635;
-    --pj-focus: #a3e635;
-    --pj-danger: #fb7185;
-    --pj-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
-  }
+@font-face {
+  font-family: 'Red Hat Display Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('/fonts/red-hat-display-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* house palette: chris (house 1.0.1) */
+:root {
+  color-scheme: light;
+
+  --house-paper: #ffffff;
+  --house-surface: #ffffff;
+  --house-surface-2: #f3f6f4;
+  --house-surface-3: #e9eeeb;
+
+  --house-ink: #1c2620;
+  --house-ink-2: #48544d;
+  --house-ink-3: #5f6d67;
+  --house-faint: #8b958f;
+
+  --house-line: #dde4df;
+  --house-line-strong: #c3cdc6;
+  --house-line-input: #7a8680;
+
+  --house-hue: #245538;
+  --house-hue-hover: #1b4229;
+  --house-hue-deep: #132f1e;
+  --house-hue-tint: #dcebe0;
+  --house-hue-tint-2: #f0f6f1;
+  --house-on-hue: #ffffff;
+  --house-focus: #2e6a46;
+
+  --house-danger: #a93a3a;
+  --house-danger-tint: #f7e9e9;
+  --house-warning: #8a5f16;
+  --house-warning-tint: #f8f0df;
+  --house-success: #2e6a46;
+  --house-success-tint: #dcebe0;
+
+  --house-shadow-ink: 28 38 32;
+}
+
+/* house.css tokens (house 1.0.1): type, space, shape, edges, motion */
+:root {
+  --house-font-text: 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --house-font-display: 'Red Hat Display Variable', 'Red Hat Display', var(--house-font-text);
+  --house-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --house-text-sm: 0.8125rem;
+  --house-text-base: 1rem;
+  --house-text-md: 1rem;
+  --house-text-lg: 1.25rem;
+  --house-text-xl: 1.5rem;
+  --house-text-2xl: 1.875rem;
+  --house-text-3xl: 2.5rem;
+  --house-text-display: clamp(2.75rem, 7vw, 4.25rem);
+
+  --house-leading-body: 1.6;
+  --house-leading-heading: 1.15;
+  --house-leading-display: 1.05;
+
+  --house-weight-text: 400;
+  --house-weight-medium: 500;
+  --house-weight-heading: 600;
+
+  --house-tracking-heading: 0;
+  --house-tracking-large: -0.01em;
+  --house-tracking-display: -0.02em;
+
+  --house-space-1: 4px;
+  --house-space-2: 8px;
+  --house-space-3: 12px;
+  --house-space-4: 16px;
+  --house-space-6: 24px;
+  --house-space-8: 32px;
+  --house-space-12: 48px;
+  --house-space-16: 64px;
+  --house-space-24: 96px;
+
+  --house-gutter: 16px;
+  --house-section: var(--house-space-16);
+  --house-measure: 40rem;
+  --house-layout: 64rem;
+
+  --house-radius-control: 10px;
+  --house-radius-card: 16px;
+  --house-radius-sheet: 20px;
+  --house-radius-media: 12px;
+  --house-radius-pill: 9999px;
+
+  --house-control: 40px;
+  --house-control-lg: 44px;
+  --house-control-sm: 32px;
+
+  --house-border: 1px solid var(--house-line);
+  --house-border-strong: 1px solid var(--house-line-strong);
+  --house-border-input: 1px solid var(--house-line-input);
+  --house-shadow-float:
+    0 1px 2px rgb(var(--house-shadow-ink) / 0.08), 0 8px 24px rgb(var(--house-shadow-ink) / 0.1);
+  --house-shadow-modal:
+    0 2px 4px rgb(var(--house-shadow-ink) / 0.08), 0 24px 48px rgb(var(--house-shadow-ink) / 0.16);
+  --house-ring: 0 0 0 2px var(--house-focus);
+
+  --house-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --house-dur-feedback: 160ms;
+  --house-dur-change: 240ms;
+  --house-dur-entrance: 360ms;
 }
 @media (min-width: 640px) {
   :root {
-    --pj-gutter: 24px;
+    --house-text-md: 1.0625rem;
+    --house-gutter: 24px;
   }
+}
+@media (min-width: 1024px) {
+  :root {
+    --house-section: var(--house-space-24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --house-dur-feedback: 0ms;
+    --house-dur-change: 0ms;
+    --house-dur-entrance: 0ms;
+  }
+}
+
+/* The chrome's own names, kept as aliases (projects.js, hub.css and the product pages read them). */
+:root {
+  --pj-bg: var(--house-paper);
+  --pj-surface: var(--house-surface);
+  --pj-surface-2: var(--house-surface-2);
+  --pj-fg: var(--house-ink);
+  --pj-muted: var(--house-ink-2);
+  --pj-faint: var(--house-ink-3);
+  --pj-line: var(--house-line);
+  --pj-line-strong: var(--house-line-strong);
+  --pj-accent: var(--house-hue);
+  --pj-accent-ink: var(--house-on-hue);
+  --pj-link: var(--house-hue);
+  --pj-focus: var(--house-focus);
+  --pj-danger: var(--house-danger);
+  /* Its role was "a card at rest", and cards at rest take no shadow. Floating things use the house shadows. */
+  --pj-shadow: none;
+  --pj-sans: var(--house-font-text);
+  --pj-display: var(--house-font-display);
+  --pj-mono: var(--house-font-mono);
+  --pj-radius: var(--house-radius-card);
+  --pj-gutter: var(--house-gutter);
+  --pj-top: 56px;
 }
 
 /* 2. Base ------------------------------------------------------------------------------------ */
@@ -68,6 +188,7 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--pj-bg);
   /* Below 1024px the contents bar sits under the top bar, so leave room for both. */
   scroll-padding-top: calc(var(--pj-top) + 60px);
 }
@@ -82,9 +203,10 @@ body.pj {
   background: var(--pj-bg);
   color: var(--pj-fg);
   font-family: var(--pj-sans);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--house-text-md);
+  line-height: var(--house-leading-body);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   overflow-wrap: break-word;
 }
@@ -92,6 +214,9 @@ body.pj {
   outline: 2px solid var(--pj-focus);
   outline-offset: 3px;
   border-radius: 4px;
+}
+.pj ::selection {
+  background: var(--house-hue-tint);
 }
 .pj-sr {
   position: absolute !important;
@@ -110,10 +235,10 @@ body.pj {
   top: -48px;
   z-index: 100;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--house-radius-control);
   background: var(--pj-accent);
   color: var(--pj-accent-ink);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 .pj-skip:focus {
@@ -130,9 +255,7 @@ body.pj {
   gap: 12px;
   min-height: var(--pj-top);
   padding: 8px var(--pj-gutter);
-  background: color-mix(in srgb, var(--pj-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--pj-bg);
   border-bottom: 1px solid var(--pj-line);
 }
 .pj-crumbs {
@@ -141,10 +264,12 @@ body.pj {
   align-items: center;
   gap: 4px 8px;
   min-width: 0;
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
 }
 .pj-crumbs a {
+  /* Inline padding widens the tap target to 40px without moving the line. */
+  padding-block: 10px;
   color: inherit;
   text-decoration: none;
 }
@@ -154,10 +279,10 @@ body.pj {
 }
 .pj-crumbs [aria-current] {
   color: var(--pj-fg);
-  font-weight: 600;
+  font-weight: 500;
 }
 .pj-crumbs .pj-sep {
-  color: var(--pj-faint);
+  color: var(--house-faint);
 }
 .pj-top-end {
   margin-left: auto;
@@ -168,12 +293,12 @@ body.pj {
 
 .pj-shell {
   width: 100%;
-  max-width: 1160px;
+  max-width: calc(var(--house-layout) + 2 * var(--pj-gutter));
   margin: 0 auto;
   padding: 0 var(--pj-gutter) 96px;
 }
 .pj-shell--narrow {
-  max-width: 760px;
+  max-width: calc(var(--house-measure) + 2 * var(--pj-gutter));
 }
 .pj-with-toc {
   display: block;
@@ -181,7 +306,7 @@ body.pj {
 @media (min-width: 1024px) {
   .pj-with-toc {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 48px;
     align-items: start;
   }
@@ -212,8 +337,8 @@ body.pj {
   background: none;
   color: var(--pj-fg);
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--house-text-sm);
+  font-weight: 500;
   cursor: pointer;
 }
 .pj-toc-toggle .pj-toc-current {
@@ -226,7 +351,7 @@ body.pj {
 }
 .pj-toc-toggle svg {
   flex-shrink: 0;
-  transition: transform 0.15s;
+  transition: transform var(--house-dur-change) var(--house-ease-out);
 }
 .pj-toc-toggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
@@ -244,11 +369,11 @@ body.pj {
 }
 .pj-toc-list a {
   display: block;
-  padding: 6px 10px;
+  padding: 11px 12px;
   border-left: 2px solid transparent;
   color: var(--pj-muted);
-  font-size: 0.875rem;
-  line-height: 1.35;
+  font-size: var(--house-text-sm);
+  line-height: 1.4;
   text-decoration: none;
 }
 .pj-toc-list a:hover {
@@ -257,11 +382,10 @@ body.pj {
 .pj-toc-list a[aria-current='true'] {
   color: var(--pj-fg);
   border-left-color: var(--pj-accent);
-  font-weight: 600;
+  font-weight: 500;
 }
 .pj-toc-list .pj-toc-sub a {
-  padding-left: 22px;
-  font-size: 0.8125rem;
+  padding-left: 24px;
 }
 @media (min-width: 1024px) {
   .pj-toc {
@@ -281,13 +405,15 @@ body.pj {
     max-height: none;
     padding: 0;
   }
+  .pj-toc-list a {
+    padding-block: 4px;
+  }
   .pj-toc-title {
     display: block;
     margin: 0 0 8px;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--pj-faint);
+    font-size: var(--house-text-sm);
+    font-weight: 500;
+    color: var(--pj-fg);
   }
 }
 .pj-toc-title {
@@ -296,70 +422,77 @@ body.pj {
 
 /* 4. Type and prose ------------------------------------------------------------------------- */
 .pj-hero {
-  padding: 40px 0 24px;
+  padding: 48px 0 24px;
 }
+/* Kept for old markup; the house has no eyebrows, so a stray one reads as plain metadata. */
 .pj-eyebrow {
   margin: 0 0 8px;
-  font-family: var(--pj-mono);
-  font-size: 0.8125rem;
-  color: var(--pj-link);
+  font-size: var(--house-text-sm);
+  color: var(--pj-faint);
 }
 .pj-h1 {
   margin: 0;
-  font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-family: var(--pj-display);
+  font-size: var(--house-text-3xl);
+  line-height: var(--house-leading-heading);
+  letter-spacing: var(--house-tracking-large);
+  font-weight: 600;
   text-wrap: balance;
 }
 .pj-lede {
   margin: 16px 0 0;
-  max-width: 62ch;
-  font-size: 1.0625rem;
+  max-width: var(--house-measure);
+  font-size: var(--house-text-lg);
+  line-height: 1.5;
   color: var(--pj-muted);
   text-wrap: pretty;
 }
 .pj-meta {
   margin: 12px 0 0;
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-faint);
 }
 .pj-h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 700;
+  font-family: var(--pj-display);
+  font-size: var(--house-text-2xl);
+  line-height: var(--house-leading-heading);
+  letter-spacing: var(--house-tracking-large);
+  font-weight: 600;
+  text-wrap: balance;
 }
 .pj-h3 {
   margin: 0;
-  font-size: 1.1875rem;
-  line-height: 1.3;
-  font-weight: 650;
+  font-family: var(--pj-display);
+  font-size: var(--house-text-xl);
+  line-height: var(--house-leading-heading);
+  font-weight: 500;
+  text-wrap: balance;
 }
 .pj-h4 {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.35;
-  font-weight: 650;
+  font-size: var(--house-text-md);
+  line-height: 1.4;
+  font-weight: 600;
 }
 .pj-part {
-  padding-top: 56px;
+  padding-top: 64px;
 }
 .pj-part > header {
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--pj-line);
 }
+/* "Part 1" is a real sequence, so the number stays; it is metadata in the text face. */
 .pj-part-no {
   display: block;
   margin-bottom: 4px;
-  font-family: var(--pj-mono);
-  font-size: 0.8125rem;
-  color: var(--pj-link);
+  font-size: var(--house-text-sm);
+  color: var(--pj-faint);
+  font-variant-numeric: tabular-nums;
 }
 .pj-section {
-  padding-top: 40px;
+  padding-top: 48px;
 }
 .pj-section > .pj-h3,
 .pj-section > header {
@@ -369,7 +502,7 @@ body.pj {
   color: var(--pj-muted);
 }
 .pj-small {
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
 }
 .pj-prose {
   max-width: 68ch;
@@ -384,23 +517,28 @@ body.pj {
   padding-left: 1.25rem;
 }
 .pj-prose li + li {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .pj-prose a,
 a.pj-link {
   color: var(--pj-link);
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.pj-prose a:hover,
+a.pj-link:hover {
+  color: var(--house-hue-hover);
 }
 .pj-prose code,
 .pj-code {
   font-family: var(--pj-mono);
-  font-size: 0.875em;
-  padding: 1px 5px;
+  font-size: 0.9em;
+  padding: 0 4px;
   border-radius: 4px;
   background: var(--pj-surface-2);
 }
 .pj-prose strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* 5. Parts ---------------------------------------------------------------------------------- */
@@ -408,22 +546,29 @@ a.pj-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--pj-line-strong);
-  border-radius: 8px;
+  gap: 8px;
+  min-height: var(--house-control);
+  padding: 0 16px;
+  border: 1px solid var(--house-line-input);
+  border-radius: var(--house-radius-control);
   background: var(--pj-surface);
   color: var(--pj-fg);
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--house-text-base);
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--house-dur-feedback) var(--house-ease-out),
+    border-color var(--house-dur-feedback) var(--house-ease-out),
+    color var(--house-dur-feedback) var(--house-ease-out);
 }
 .pj-btn:hover {
   border-color: var(--pj-faint);
+}
+.pj-btn:active {
+  transform: translateY(1px);
 }
 .pj-btn[disabled] {
   opacity: 0.5;
@@ -435,8 +580,8 @@ a.pj-link {
   color: var(--pj-accent-ink);
 }
 .pj-btn--primary:hover {
-  border-color: #b5f04a;
-  background: #b5f04a;
+  border-color: var(--house-hue-hover);
+  background: var(--house-hue-hover);
 }
 .pj-btn--quiet {
   border-color: transparent;
@@ -445,36 +590,37 @@ a.pj-link {
 }
 .pj-btn--quiet:hover {
   color: var(--pj-fg);
-  border-color: var(--pj-line);
+  border-color: transparent;
+  background: var(--pj-surface-2);
 }
 .pj-btn--small {
-  min-height: 32px;
-  padding: 0 10px;
-  font-size: 0.8125rem;
+  min-height: var(--house-control-sm);
+  padding: 0 12px;
+  font-size: var(--house-text-sm);
 }
 .pj-btn--danger {
   color: var(--pj-danger);
 }
 
-/* Status chips: the word carries the meaning, colour only repeats it. */
+/* Status chips: the word carries the meaning, colour only repeats it. Full radius: they are pills. */
 .pj-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 8px;
+  padding: 0 8px;
   border: 1px solid var(--pj-line-strong);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.5;
+  border-radius: var(--house-radius-pill);
+  font-size: var(--house-text-sm);
+  font-weight: 500;
+  line-height: 1.6;
   white-space: nowrap;
   color: var(--pj-muted);
 }
 .pj-chip--live,
 .pj-chip--done {
-  border-color: var(--pj-accent);
-  background: var(--pj-accent);
-  color: var(--pj-accent-ink);
+  border-color: var(--house-hue-tint);
+  background: var(--house-hue-tint);
+  color: var(--house-hue-deep);
 }
 .pj-chip--doing,
 .pj-chip--picked_up {
@@ -482,20 +628,21 @@ a.pj-link {
   color: var(--pj-link);
 }
 .pj-chip--waiting {
-  border-style: dashed;
-  color: var(--pj-fg);
+  border-color: var(--house-warning-tint);
+  background: var(--house-warning-tint);
+  color: var(--house-warning);
 }
 .pj-chip--parked {
   color: var(--pj-faint);
   border-color: var(--pj-line);
 }
 .pj-chip--surface {
-  font-weight: 500;
-  border-color: var(--pj-line);
+  font-weight: 400;
+  border-color: var(--pj-surface-2);
   background: var(--pj-surface-2);
 }
 
-/* Cards (landing and index). */
+/* Cards (landing and index): each holds one object you choose between. A border at rest, no shadow. */
 .pj-cards {
   display: grid;
   gap: 16px;
@@ -513,18 +660,21 @@ a.pj-link {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 20px;
+  padding: 24px;
   border: 1px solid var(--pj-line);
   border-radius: var(--pj-radius);
   background: var(--pj-surface);
-  box-shadow: var(--pj-shadow);
+  transition: border-color var(--house-dur-feedback) var(--house-ease-out);
 }
 .pj-card:has(a.pj-card-link:hover) {
-  border-color: var(--pj-line-strong);
+  border-color: var(--house-line-input);
 }
 .pj-card a.pj-card-link {
   color: var(--pj-fg);
   text-decoration: none;
+}
+.pj-card a.pj-card-link:hover {
+  color: var(--pj-link);
 }
 .pj-card a.pj-card-link::after {
   content: '';
@@ -546,8 +696,8 @@ a.pj-link {
 .pj-card .pj-card-go {
   margin-top: auto;
   padding-top: 8px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--house-text-sm);
+  font-weight: 500;
   color: var(--pj-link);
 }
 
@@ -568,8 +718,9 @@ a.pj-link {
 }
 .pj-list a {
   color: var(--pj-link);
-  font-weight: 600;
-  text-underline-offset: 0.18em;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 /* Filters. */
@@ -581,30 +732,33 @@ a.pj-link {
   margin: 0 0 8px;
 }
 .pj-filters-label {
-  font-size: 0.8125rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
   margin-right: 4px;
 }
 .pj-filter {
-  min-height: 36px;
+  min-height: var(--house-control-sm);
   padding: 0 12px;
-  border: 1px solid var(--pj-line-strong);
-  border-radius: 999px;
+  border: 1px solid var(--house-line-input);
+  border-radius: var(--house-radius-control);
   background: var(--pj-surface);
   color: var(--pj-fg);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--house-text-sm);
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color var(--house-dur-feedback) var(--house-ease-out),
+    border-color var(--house-dur-feedback) var(--house-ease-out);
 }
 .pj-filter[aria-pressed='true'] {
-  border-color: var(--pj-fg);
-  background: var(--pj-fg);
-  color: var(--pj-bg);
+  border-color: var(--house-hue);
+  background: var(--house-hue-tint-2);
+  color: var(--house-hue-deep);
 }
 .pj-filter .pj-count {
   margin-left: 4px;
-  opacity: 0.7;
+  color: var(--pj-faint);
   font-variant-numeric: tabular-nums;
 }
 
@@ -616,7 +770,7 @@ a.pj-link {
 .pj-fold > summary {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 56px;
   padding: 12px 0;
   list-style: none;
@@ -626,10 +780,11 @@ a.pj-link {
   display: none;
 }
 .pj-fold > summary .pj-h2 {
-  font-size: clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);
+  font-size: var(--house-text-xl);
+  letter-spacing: 0;
 }
 .pj-fold > summary .pj-fold-count {
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -642,7 +797,7 @@ a.pj-link {
   border-right: 2px solid var(--pj-muted);
   border-bottom: 2px solid var(--pj-muted);
   transform: rotate(45deg) translate(-3px, -3px);
-  transition: transform 0.15s;
+  transition: transform var(--house-dur-change) var(--house-ease-out);
 }
 .pj-fold[open] > summary::after {
   transform: rotate(225deg) translate(-3px, -3px);
@@ -667,7 +822,7 @@ a.pj-link {
   display: grid;
   grid-template-columns: 1fr;
   gap: 4px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--pj-line);
 }
 .pj-item[hidden] {
@@ -677,7 +832,7 @@ a.pj-link {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: 4px 8px;
 }
 .pj-item-title {
   margin: 0;
@@ -690,8 +845,7 @@ a.pj-link {
   max-width: 70ch;
 }
 .pj-item-date {
-  font-family: var(--pj-mono);
-  font-size: 0.75rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-faint);
   font-variant-numeric: tabular-nums;
 }
@@ -711,45 +865,42 @@ a.pj-link {
   content: counter(step);
   position: absolute;
   left: 0;
-  top: 14px;
+  top: 16px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
   background: var(--pj-surface-2);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--house-text-sm);
+  font-weight: 600;
   line-height: 24px;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .pj-empty {
-  padding: 14px 0;
+  padding: 16px 0;
   color: var(--pj-faint);
-  font-style: italic;
 }
 .pj-surface-group + .pj-surface-group {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .pj-surface-group > h3 {
   margin: 8px 0 0;
 }
 
-/* "Today": the short dated status at the top of a plan. */
+/* "Today": the short dated status at the top of a plan. A quiet fill, not a card. */
 .pj-today {
   margin: 8px 0 32px;
-  padding: 16px 18px;
-  border: 1px solid var(--pj-line);
-  border-left: 4px solid var(--pj-accent);
+  padding: 16px 24px;
   border-radius: var(--pj-radius);
-  background: var(--pj-surface);
-  box-shadow: var(--pj-shadow);
+  background: var(--pj-surface-2);
 }
 .pj-today-title {
   margin: 0 0 8px;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--house-text-md);
+  font-weight: 600;
 }
 .pj-today-title time {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--pj-muted);
 }
 .pj-today ul {
@@ -757,25 +908,24 @@ a.pj-link {
   padding-left: 1.1rem;
 }
 .pj-today li + li {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .pj-today strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 
+/* A note: an aside, so a fill and no boundary. */
 .pj-note {
-  padding: 12px 14px;
-  border: 1px solid var(--pj-line);
-  border-left: 3px solid var(--pj-accent);
-  border-radius: 6px;
-  background: var(--pj-surface);
-  font-size: 0.9375rem;
+  padding: 12px 16px;
+  border-radius: var(--house-radius-control);
+  background: var(--pj-surface-2);
+  font-size: var(--house-text-base);
 }
 .pj-note p {
   margin: 0;
 }
 .pj-note p + p {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 /* Tables (tokens, type scale). */
@@ -786,11 +936,11 @@ a.pj-link {
 .pj-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
 }
 .pj-table th,
 .pj-table td {
-  padding: 8px 10px 8px 0;
+  padding: 8px 12px 8px 0;
   border-bottom: 1px solid var(--pj-line);
   text-align: left;
   vertical-align: top;
@@ -798,31 +948,30 @@ a.pj-link {
 .pj-table th {
   font-weight: 600;
   color: var(--pj-muted);
-  font-size: 0.8125rem;
 }
 
 /* Component entries on a design page: name, where used, the live stage, rules and states. */
 .pj-group {
-  padding-top: 40px;
+  padding-top: 48px;
 }
 .pj-group > .pj-h3 {
   margin-bottom: 4px;
 }
 .pj-comp {
-  padding: 28px 0 8px;
+  padding: 32px 0 8px;
   border-top: 1px solid var(--pj-line);
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .pj-comp-head {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .pj-comp-head p {
   margin: 4px 0 0;
   color: var(--pj-muted);
-  font-size: 0.9375rem;
+  font-size: var(--house-text-base);
 }
 .pj-comp-where {
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
 }
 .pj-comp-where::before {
   content: 'Used on: ';
@@ -833,7 +982,7 @@ a.pj-link {
   display: grid;
   gap: 4px 32px;
   margin-top: 16px;
-  font-size: 0.9375rem;
+  font-size: var(--house-text-base);
 }
 @media (min-width: 900px) {
   .pj-comp-notes {
@@ -841,11 +990,10 @@ a.pj-link {
   }
 }
 .pj-comp-notes h5 {
-  margin: 0 0 6px;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pj-faint);
+  margin: 0 0 8px;
+  font-size: var(--house-text-sm);
+  font-weight: 600;
+  color: var(--pj-fg);
 }
 .pj-comp-notes ul {
   margin: 0 0 12px;
@@ -855,8 +1003,8 @@ a.pj-link {
   margin-top: 4px;
 }
 .pj-differs {
-  margin-top: 10px;
-  font-size: 0.875rem;
+  margin-top: 12px;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
 }
 .pj-differs::before {
@@ -878,34 +1026,34 @@ a.pj-link {
 }
 .pj-col-title {
   margin: 0 0 8px;
-  font-size: 0.9375rem;
-  font-weight: 650;
+  font-size: var(--house-text-base);
+  font-weight: 600;
 }
 .pj-col-note {
   margin: 8px 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
 }
 
-/* 6. Carousel------------------------------------------------------------------------------- */
+/* 6. Carousel ------------------------------------------------------------------------------- */
 .pj-journey {
-  padding-top: 40px;
+  padding-top: 48px;
 }
 .pj-journey-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .pj-journey-desc {
   margin: 0 0 16px;
   color: var(--pj-muted);
   max-width: 70ch;
 }
+/* The stage is a quiet fill holding the screens; it is a grouping, not a boundary. */
 .pj-carousel {
   position: relative;
-  border: 1px solid var(--pj-line);
   border-radius: var(--pj-radius);
   background: var(--pj-surface-2);
 }
@@ -942,10 +1090,10 @@ a.pj-link {
   position: relative;
   width: 100%;
   max-width: 360px;
-  border-radius: 8px;
+  border: 1px solid var(--pj-line);
+  border-radius: var(--house-radius-media);
   overflow: hidden;
   background: #fff;
-  box-shadow: var(--pj-shadow);
 }
 .pj-shot--desktop {
   max-width: 880px;
@@ -960,7 +1108,7 @@ a.pj-link {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 8px 12px;
-  padding: 10px 12px;
+  padding: 12px;
   border-top: 1px solid var(--pj-line);
   background: var(--pj-surface);
   border-radius: 0 0 var(--pj-radius) var(--pj-radius);
@@ -971,18 +1119,18 @@ a.pj-link {
 }
 .pj-carousel-caption .pj-pos {
   display: block;
-  font-family: var(--pj-mono);
-  font-size: 0.75rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-faint);
+  font-variant-numeric: tabular-nums;
 }
 .pj-carousel-caption .pj-cap-title {
   display: block;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.3;
 }
 .pj-carousel-caption .pj-cap-note {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
   line-height: 1.4;
 }
@@ -997,12 +1145,12 @@ a.pj-link {
   flex-wrap: wrap;
   justify-content: center;
   gap: 2px;
-  padding: 0 12px 10px;
+  padding: 0 12px 12px;
   background: var(--pj-surface);
   border-radius: 0 0 var(--pj-radius) var(--pj-radius);
 }
 .pj-carousel-bar + .pj-dots {
-  margin-top: -6px;
+  margin-top: -8px;
 }
 .pj-dot {
   width: 24px;
@@ -1038,10 +1186,11 @@ a.pj-link {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* 7. Comments ------------------------------------------------------------------------------- */
+/* Pins: open is a warning (waiting on the assistant), picked up is the hue, done is grey. */
 [data-comment-target] {
   position: relative;
 }
@@ -1058,20 +1207,20 @@ body[data-signed-in] .pj-comment-btn {
   height: 28px;
   margin: -14px 0 0 -14px;
   padding: 0;
-  border: 2px solid #fff;
+  border: 2px solid var(--house-paper);
   border-radius: 50% 50% 50% 4px;
-  background: #ff5a1f;
-  color: #fff;
-  font: 700 0.75rem/24px var(--pj-sans);
+  background: var(--house-warning);
+  color: var(--house-paper);
+  font: 600 0.75rem/24px var(--pj-sans);
   text-align: center;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  box-shadow: var(--house-shadow-float);
   cursor: pointer;
 }
 .pj-pin[data-status='picked_up'] {
-  background: #2563eb;
+  background: var(--house-hue);
 }
 .pj-pin[data-status='done'] {
-  background: #6b7280;
+  background: var(--house-ink-3);
 }
 .pj-pick-layer {
   position: absolute;
@@ -1081,8 +1230,8 @@ body[data-signed-in] .pj-comment-btn {
   align-items: flex-start;
   justify-content: center;
   padding: 8px;
-  background: rgb(255 90 31 / 0.08);
-  outline: 2px dashed #ff5a1f;
+  background: rgb(138 95 22 / 0.08);
+  outline: 2px dashed var(--house-warning);
   outline-offset: -2px;
   cursor: crosshair;
 }
@@ -1093,22 +1242,23 @@ body[data-signed-in] .pj-comment-btn {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   max-width: 100%;
-  padding: 6px 8px;
-  border-radius: 8px;
-  background: #0b0f14;
-  color: #fff;
-  font: 500 0.8125rem/1.3 var(--pj-sans);
+  padding: 8px;
+  border-radius: var(--house-radius-control);
+  background: var(--house-ink);
+  color: var(--house-paper);
+  font: 500 var(--house-text-sm) / 1.3 var(--pj-sans);
+  box-shadow: var(--house-shadow-float);
   cursor: default;
 }
 .pj-pick-layer button {
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid #fff;
-  border-radius: 6px;
+  min-height: var(--house-control-sm);
+  padding: 0 12px;
+  border: 1px solid var(--house-paper);
+  border-radius: var(--house-radius-control);
   background: transparent;
-  color: #fff;
+  color: var(--house-paper);
   font: inherit;
   cursor: pointer;
 }
@@ -1119,9 +1269,9 @@ body[data-signed-in] .pj-comment-btn {
   display: none;
 }
 .pj-comments > h4 {
-  margin: 0 0 6px;
-  font-size: 0.875rem;
-  font-weight: 650;
+  margin: 0 0 8px;
+  font-size: var(--house-text-sm);
+  font-weight: 600;
 }
 .pj-comments ol {
   margin: 0;
@@ -1131,30 +1281,30 @@ body[data-signed-in] .pj-comment-btn {
 .pj-comment {
   display: grid;
   grid-template-columns: 28px 1fr;
-  gap: 4px 10px;
-  padding: 10px 0;
+  gap: 4px 12px;
+  padding: 12px 0;
   border-top: 1px solid var(--pj-line);
-  font-size: 0.9375rem;
+  font-size: var(--house-text-base);
 }
 .pj-comment.pj-flash {
-  background: color-mix(in srgb, var(--pj-accent) 18%, transparent);
+  background: var(--house-hue-tint-2);
 }
 .pj-comment-no {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #ff5a1f;
-  color: #fff;
+  background: var(--house-warning);
+  color: var(--house-paper);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 24px;
   text-align: center;
 }
 .pj-comment[data-status='picked_up'] .pj-comment-no {
-  background: #2563eb;
+  background: var(--house-hue);
 }
 .pj-comment[data-status='done'] .pj-comment-no {
-  background: #6b7280;
+  background: var(--house-ink-3);
 }
 .pj-comment-body {
   margin: 0;
@@ -1164,21 +1314,21 @@ body[data-signed-in] .pj-comment-btn {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  font-size: 0.8125rem;
+  gap: 4px 12px;
+  font-size: var(--house-text-sm);
   color: var(--pj-faint);
 }
 .pj-comment-reply {
   margin: 4px 0 0;
-  padding: 6px 10px;
-  border-left: 3px solid var(--pj-link);
+  padding: 8px 12px;
+  border-radius: var(--house-radius-control);
   background: var(--pj-surface-2);
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
   white-space: pre-wrap;
 }
 .pj-comment-reply::before {
   content: 'Reply: ';
-  font-weight: 650;
+  font-weight: 600;
 }
 .pj-comment > :not(.pj-comment-no) {
   grid-column: 2;
@@ -1188,7 +1338,7 @@ body[data-signed-in] .pj-comment-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8125rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-muted);
 }
 .pj-auth .pj-who {
@@ -1202,6 +1352,7 @@ body[data-signed-in] .pj-comment-btn {
     display: none;
   }
 }
+/* The status toast floats: the float shadow, no border, the popover radius. */
 .pj-status {
   position: fixed;
   left: 50%;
@@ -1210,32 +1361,32 @@ body[data-signed-in] .pj-comment-btn {
   width: max-content;
   max-width: calc(100% - 32px);
   transform: translateX(-50%);
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: var(--pj-fg);
-  color: var(--pj-bg);
-  font-size: 0.875rem;
-  box-shadow: var(--pj-shadow);
+  padding: 12px 16px;
+  border-radius: var(--house-radius-sheet);
+  background: var(--house-ink);
+  color: var(--house-paper);
+  font-size: var(--house-text-sm);
+  box-shadow: var(--house-shadow-float);
 }
 .pj-status:empty {
   display: none;
 }
 .pj-status[data-tone='error'] {
   background: var(--pj-danger);
-  color: #fff;
+  color: var(--house-paper);
 }
 
 dialog.pj-dialog {
   width: min(440px, calc(100% - 32px));
-  padding: 20px;
-  border: 1px solid var(--pj-line-strong);
-  border-radius: 12px;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--house-radius-sheet);
   background: var(--pj-surface);
   color: var(--pj-fg);
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  box-shadow: var(--house-shadow-modal);
 }
 dialog.pj-dialog::backdrop {
-  background: rgb(11 15 20 / 0.55);
+  background: rgb(var(--house-shadow-ink) / 0.4);
 }
 .pj-form {
   display: flex;
@@ -1246,16 +1397,16 @@ dialog.pj-dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--house-text-sm);
+  font-weight: 500;
 }
 .pj-input {
   width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--pj-line-strong);
-  border-radius: 8px;
-  background: var(--pj-bg);
+  min-height: var(--house-control);
+  padding: 8px 12px;
+  border: var(--house-border-input);
+  border-radius: var(--house-radius-control);
+  background: var(--pj-surface);
   color: var(--pj-fg);
   font: inherit;
   font-size: 1rem;
@@ -1274,7 +1425,7 @@ textarea.pj-input {
 .pj-form-error {
   margin: 0;
   color: var(--pj-danger);
-  font-size: 0.875rem;
+  font-size: var(--house-text-sm);
 }
 .pj-form-error:empty {
   display: none;
@@ -1284,7 +1435,7 @@ textarea.pj-input {
   margin-top: 64px;
   padding-top: 16px;
   border-top: 1px solid var(--pj-line);
-  font-size: 0.8125rem;
+  font-size: var(--house-text-sm);
   color: var(--pj-faint);
 }
 

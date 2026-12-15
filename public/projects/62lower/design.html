@@ -4,13 +4,16 @@
   docs/projects.md before adding anything.
 
   HOW TO UPDATE
-  - Part 1 (core design) is prose and tables. It records the July 2026 site until the brief
-    sets a new direction.
-  - Part 2 (components): add one <section class="pj-comp" id="c-<id>"
+  - Part 1 (core design) is prose, tables and specimens. Its source of truth is the brand kit in
+    chris-88/62-site (brand/index.html, brand/*.svg, src/index.css). Copy marks into brand/ here
+    (never hot-link the other repo) and recompute contrast when a token changes.
+  - Part 2 (components): one <section class="pj-comp" id="c-<id>"
     data-comment-section="component/<id>"> per component, with the live component in a
-    .l62.l62-stage marked data-comment-surface. Copy real values from chris-88/62-site.
+    .l62.l62-stage marked data-comment-surface. Show light and dark side by side (.l62--dark),
+    because the chrome is light only. Copy real values from chris-88/62-site and the calculator.
   - Part 3 (screens): written by scripts/project-screens.mjs into screens/ and screens.json.
-    Name the journeys you expect in data-expected below.
+    Name the journeys you expect in data-expected below. Nothing behind the calculator's
+    sign-in is ever shown here.
 -->
 <html lang="en-IE">
   <head>
@@ -43,12 +46,16 @@
         <p class="pj-toc-title">Contents</p>
         <ul class="pj-toc-list" id="toc-list">
           <li><a href="#core">1. Core design</a></li>
-          <li class="pj-toc-sub"><a href="#status">Status</a></li>
+          <li class="pj-toc-sub"><a href="#idea">The idea</a></li>
           <li class="pj-toc-sub"><a href="#surfaces">Surfaces</a></li>
+          <li class="pj-toc-sub"><a href="#marks">Wordmark and mark</a></li>
           <li class="pj-toc-sub"><a href="#colour">Colour</a></li>
           <li class="pj-toc-sub"><a href="#type">Type</a></li>
-          <li class="pj-toc-sub"><a href="#rules">Rules that carry over</a></li>
+          <li class="pj-toc-sub"><a href="#voice">Voice</a></li>
+          <li class="pj-toc-sub"><a href="#rules">Rules</a></li>
           <li><a href="#components">2. Components</a></li>
+          <li class="pj-toc-sub"><a href="#g-site">Website</a></li>
+          <li class="pj-toc-sub"><a href="#g-calc">Calculator</a></li>
           <li><a href="#screens">3. Screens by journey</a></li>
         </ul>
       </nav>
@@ -57,11 +64,11 @@
         <div class="pj-hero">
           <h1 class="pj-h1">Design</h1>
           <p class="pj-lede">
-            How 62 Lower looks. The public site and the calculator share one identity: warm paper,
-            charcoal text, one sage green accent, light by default. The swatches below are the
-            older dark set and are due a refresh from the live site.
+            How 62 Lower looks today. The public website and the private calculator share one
+            identity: warm paper, charcoal ink, one sage accent and one typeface, Geist. Light by
+            default; dark when the device asks for it.
           </p>
-          <p class="pj-meta">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+          <p class="pj-meta">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
         </div>
 
         <!-- ================================================================================ -->
@@ -73,14 +80,19 @@
             <h2 class="pj-h2" id="core-h">Core design</h2>
           </header>
 
-          <section class="pj-section" id="status" aria-labelledby="status-h" style="padding-top: 0">
-            <h3 class="pj-h3" id="status-h">Status</h3>
+          <section class="pj-section" id="idea" aria-labelledby="idea-h" style="padding-top: 0">
+            <h3 class="pj-h3" id="idea-h">The idea</h3>
             <div class="pj-prose">
               <p>
-                Nothing here has been designed for the business yet. The July site was made for a
-                small private audience: a quiet holding page and a reading experience behind a
-                sign-in. A public website for a company that approaches other businesses has a
-                different job, and its look, voice and wording are open until the brief.
+                It should read like a well-set letter from a serious, modest firm. The reader is
+                careful, reads slowly on a phone or a laptop, and may show the page to their
+                accountant. So the design stays out of the way: one column, generous type, real
+                hierarchy and calm spacing.
+              </p>
+              <p>
+                There is no stock imagery, no icons, no gradients, no cards and no animation beyond
+                a gentle change on hover and focus. Hairline rules do the work that boxes would do
+                elsewhere.
               </p>
             </div>
           </section>
@@ -89,64 +101,197 @@
             <h3 class="pj-h3" id="surfaces-h">Surfaces</h3>
             <div class="pj-table-wrap">
               <table class="pj-table">
-                <caption class="pj-sr">The surfaces of 62 Lower and where each stands</caption>
+                <caption class="pj-sr">The surfaces that carry the 62 Lower identity</caption>
                 <thead>
-                  <tr><th scope="col">Surface</th><th scope="col">Today</th><th scope="col">Proposed</th></tr>
+                  <tr><th scope="col">Surface</th><th scope="col">What it is</th><th scope="col">How it uses the identity</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Public website</th><td>A holding page: name, motto, one line, a way in.</td><td>A website at 62lower.ie that says what the company does.</td></tr>
-                  <tr><th scope="row">Private area</th><td>Sign-in and a wiki at the same address. Not working.</td><td>Parked. If it returns, its own address on the new database.</td></tr>
-                  <tr><th scope="row">Tools</th><td>The hub page, for reading.</td><td>A private calculator first; one address per tool once a tool needs its own.</td></tr>
+                  <tr><th scope="row">Website</th><td>One public page at 62lower.ie for owners of established Irish businesses.</td><td>The full identity: drawn wordmark, display type, sage for the main action and small marks.</td></tr>
+                  <tr><th scope="row">Calculator</th><td>A private working tool behind a sign-in. Only its sign-in screen appears on this page.</td><td>The same tokens, plus a card colour and two quiet signal tones, clay and ochre. A text wordmark.</td></tr>
+                  <tr><th scope="row">Brand kit</th><td>Marks, a letterhead and an email signature.</td><td>Charcoal on paper. Email falls back to Arial, because web fonts do not travel in email.</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
+          <section class="pj-section" id="marks" aria-labelledby="marks-h">
+            <h3 class="pj-h3" id="marks-h">Wordmark and mark</h3>
+            <div class="pj-prose" style="margin-bottom: 16px">
+              <p>
+                "62 Lower" in Geist, sentence case, with a short rule under the numerals, the way a
+                house number sits over a door. The mark is the numerals and the rule alone, for small
+                spaces: the favicon, an avatar, an app icon. Both are drawn as outlines, so they need
+                no font and look the same everywhere.
+              </p>
+            </div>
+            <div class="l62" data-comment-surface>
+              <div class="l62-marks">
+                <div>
+                  <div class="l62-mark-tile"><img src="brand/wordmark-charcoal.svg" alt="Wordmark, charcoal on paper" width="168" height="39" /></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Charcoal on paper.</strong> The default: site header, letterhead, documents.</p>
+                </div>
+                <div>
+                  <div class="l62-mark-tile l62-mark-tile--charcoal"><img src="brand/wordmark-paper.svg" alt="Wordmark, paper on charcoal" width="168" height="39" /></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Paper on charcoal.</strong> Dark backgrounds only, never on a photograph.</p>
+                </div>
+                <div>
+                  <div class="l62-mark-tile l62-mark-tile--white"><img src="brand/wordmark-mono.svg" alt="Wordmark, single colour" width="168" height="39" /></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Single colour.</strong> One-colour print and stamps. Recolour to one ink only.</p>
+                </div>
+              </div>
+              <div class="l62-marks" style="margin-top: 16px">
+                <div>
+                  <div class="l62-mark-tile"><img src="brand/mark-charcoal-on-paper.svg" alt="Mark, charcoal on paper, at 72, 32 and 16 pixels" width="72" height="72" /><img src="brand/mark-charcoal-on-paper.svg" alt="" width="32" height="32" /><img src="brand/mark-charcoal-on-paper.svg" alt="" width="16" height="16" /></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Mark on paper.</strong> Avatars on light surfaces.</p>
+                </div>
+                <div>
+                  <div class="l62-mark-tile l62-mark-tile--charcoal"><img src="brand/mark-paper-on-charcoal.svg" alt="Mark, paper on charcoal, at 72, 32 and 16 pixels" width="72" height="72" /><img src="brand/mark-paper-on-charcoal.svg" alt="" width="32" height="32" /><img src="brand/mark-paper-on-charcoal.svg" alt="" width="16" height="16" /></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Mark on charcoal.</strong> The favicon. Holds up on light and dark browser tabs.</p>
+                </div>
+                <div>
+                  <div class="l62-mark-tile l62-mark-tile--white"><div class="l62-clear"><img src="brand/wordmark-charcoal.svg" alt="Wordmark with its clear space marked by a dashed line" width="130" height="30" /></div></div>
+                  <p class="pj-small" style="margin: 8px 0 0"><strong>Clear space.</strong> The height of the "o" on every side, shown by the dashed line.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pj-comp-notes">
+              <div><h5>Sizes</h5><ul>
+                <li>Wordmark: at least 80 px wide on screen, 25 mm in print. Below that, use the mark.</li>
+                <li>Mark: down to 16 px on screen, 6 mm in print.</li>
+                <li>The rule under 62 is a shape, not a colour, so a greyscale print loses nothing.</li>
+              </ul></div>
+              <div><h5>Never</h5><ul>
+                <li>Stretch, outline, add a shadow, rotate or re-set it in another face.</li>
+                <li>Recolour the rule alone, or set the mark in sage. Sage is not a logo colour.</li>
+                <li>Put it on a photograph or lock it up with a strapline.</li>
+              </ul></div>
+            </div>
+          </section>
+
           <section class="pj-section" id="colour" aria-labelledby="colour-h">
             <h3 class="pj-h3" id="colour-h">Colour</h3>
-            <p class="pj-muted" style="margin: 0 0 16px; max-width: 70ch">
-              Dark first: charcoal greys with one sage green accent, used sparingly. A light set
-              exists in the code and is not shown to visitors.
+            <div class="pj-prose" style="margin-bottom: 16px">
+              <p>
+                Warm paper, charcoal ink in three strengths, one sage accent. The tokens are written
+                in OKLCH in the code; the hex values here are what they come out as. Contrast is the
+                WCAG ratio against the paper of the same theme. Text needs 4.5:1, and every text
+                colour clears it in both themes. Figures in grey are below that: those colours are
+                for lines and fills, never text.
+              </p>
+            </div>
+            <div class="pj-table-wrap">
+              <table class="pj-table l62-ctable">
+                <caption class="pj-sr">Colour tokens in light and dark, with contrast against the paper</caption>
+                <thead>
+                  <tr><th scope="col">Token</th><th scope="col">Used for</th><th scope="col">Light</th><th scope="col">On paper</th><th scope="col">Dark</th><th scope="col">On dark paper</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">paper</th><td>The page</td><td><span class="l62-chip" style="background: #f9f6f2"></span>#f9f6f2</td><td class="l62-low">1.00</td><td><span class="l62-chip" style="background: #171614"></span>#171614</td><td class="l62-low">1.00</td></tr>
+                  <tr><th scope="row">ink</th><td>Headings, body in the calculator</td><td><span class="l62-chip" style="background: #211f1c"></span>#211f1c</td><td>15.26</td><td><span class="l62-chip" style="background: #edebe7"></span>#edebe7</td><td>15.19</td></tr>
+                  <tr><th scope="row">ink-soft</th><td>Body text on the site, lede, nav</td><td><span class="l62-chip" style="background: #46413e"></span>#46413e</td><td>9.34</td><td><span class="l62-chip" style="background: #cac7c2"></span>#cac7c2</td><td>10.73</td></tr>
+                  <tr><th scope="row">muted</th><td>Notes, labels, the footer</td><td><span class="l62-chip" style="background: #645f5c"></span>#645f5c</td><td>5.85</td><td><span class="l62-chip" style="background: #a4a19c"></span>#a4a19c</td><td>7.02</td></tr>
+                  <tr><th scope="row">sage</th><td>The main button, eyebrow, step numbers, focus ring</td><td><span class="l62-chip" style="background: #3e6550"></span>#3e6550</td><td>6.13</td><td><span class="l62-chip" style="background: #96c0a8"></span>#96c0a8</td><td>8.96</td></tr>
+                  <tr><th scope="row">sage-strong</th><td>Hover on sage</td><td><span class="l62-chip" style="background: #2b513d"></span>#2b513d</td><td>8.30</td><td><span class="l62-chip" style="background: #afd5bf"></span>#afd5bf</td><td>11.27</td></tr>
+                  <tr><th scope="row">on-sage</th><td>Text on the sage button</td><td><span class="l62-chip" style="background: #fcfaf6"></span>#fcfaf6</td><td>6.33 on sage</td><td><span class="l62-chip" style="background: #171614"></span>#171614</td><td>8.96 on sage</td></tr>
+                  <tr><th scope="row">rule</th><td>Hairlines between sections and rows</td><td><span class="l62-chip" style="background: #d9d5cf"></span>#d9d5cf</td><td class="l62-low">1.36</td><td><span class="l62-chip" style="background: #353230"></span>#353230</td><td class="l62-low">1.42</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="pj-muted pj-small" style="margin: 20px 0 8px; max-width: 70ch">
+              The calculator adds a card colour and two signal tones. Every signal also has a word or
+              a mark, so colour is never the only cue. Each tone has a pale wash of itself (11 to 14 %)
+              for the background of a notice.
             </p>
-            <div class="l62 l62-stage">
-              <div class="l62-swatches">
-                <div class="l62-swatch"><i style="background: var(--l62-background)"></i><b>background</b><small>The page. Charcoal.</small></div>
-                <div class="l62-swatch"><i style="background: var(--l62-card)"></i><b>card</b><small>Panels and the menu.</small></div>
-                <div class="l62-swatch"><i style="background: var(--l62-muted)"></i><b>muted</b><small>Quiet fills.</small></div>
-                <div class="l62-swatch"><i style="background: var(--l62-foreground)"></i><b>foreground</b><small>Text and headings.</small></div>
-                <div class="l62-swatch"><i style="background: var(--l62-muted-foreground)"></i><b>muted-foreground</b><small>Hints and captions.</small></div>
-                <div class="l62-swatch"><i style="background: var(--l62-brand)"></i><b>brand</b><small>Sage green: links, the one accent.</small></div>
+            <div class="pj-table-wrap">
+              <table class="pj-table l62-ctable">
+                <caption class="pj-sr">Calculator-only colour tokens</caption>
+                <thead>
+                  <tr><th scope="col">Token</th><th scope="col">Used for</th><th scope="col">Light</th><th scope="col">On paper</th><th scope="col">Dark</th><th scope="col">On dark paper</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">card</th><td>Fields and panels, one step off the paper</td><td><span class="l62-chip" style="background: #fdfcf9"></span>#fdfcf9</td><td class="l62-low">1.05</td><td><span class="l62-chip" style="background: #201e1c"></span>#201e1c</td><td class="l62-low">1.09</td></tr>
+                  <tr><th scope="row">clay</th><td>Errors and outcomes that need attention</td><td><span class="l62-chip" style="background: #974936"></span>#974936</td><td>5.87</td><td><span class="l62-chip" style="background: #e99a86"></span>#e99a86</td><td>8.12</td></tr>
+                  <tr><th scope="row">ochre</th><td>Notes and cautions</td><td><span class="l62-chip" style="background: #846230"></span>#846230</td><td>5.17</td><td><span class="l62-chip" style="background: #d9b982"></span>#d9b982</td><td>9.65</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="l62-pair" style="margin-top: 24px" data-comment-surface>
+              <div class="l62 l62-stage">
+                <p class="l62-label">Light, as most people see it</p>
+                <p class="l62-subhead">A fair price, set out plainly.</p>
+                <p class="l62-body" style="margin-top: 6px">Based on the real numbers, looked at properly with your accountant.</p>
+                <p class="l62-small" style="margin-top: 12px">In confidence. No obligation. No valuation by form.</p>
+                <div class="l62-row" style="margin-top: 20px"><span class="l62-btn l62-btn--primary">Start a conversation</span></div>
+              </div>
+              <div class="l62 l62--dark l62-stage">
+                <p class="l62-label">Dark, when the device asks for it</p>
+                <p class="l62-subhead">A fair price, set out plainly.</p>
+                <p class="l62-body" style="margin-top: 6px">Based on the real numbers, looked at properly with your accountant.</p>
+                <p class="l62-small" style="margin-top: 12px">In confidence. No obligation. No valuation by form.</p>
+                <div class="l62-row" style="margin-top: 20px"><span class="l62-btn l62-btn--primary">Start a conversation</span></div>
               </div>
             </div>
           </section>
 
           <section class="pj-section" id="type" aria-labelledby="type-h">
             <h3 class="pj-h3" id="type-h">Type</h3>
-            <p class="pj-muted" style="margin: 0 0 12px; max-width: 70ch">
-              Geist for everything, headings and body. The samples below fall back to your
-              device's own font if Geist is not installed on it.
-            </p>
-            <div class="l62 l62-stage">
-              <div class="l62-col">
-                <div><p class="l62-label">display</p><p class="l62-display">62 Lower</p></div>
-                <div><p class="l62-label">title</p><p class="l62-title">A page heading</p></div>
-                <div><p class="l62-label">body</p><p class="l62-body">Body text is set for reading: a comfortable size, generous line height and a line of about sixty characters.</p></div>
-                <div><p class="l62-label">hint</p><p class="l62-hint">Smaller, quieter text for captions and hints.</p></div>
-                <div><p class="l62-label">accent</p><p class="l62-body"><span class="l62-accent">A link in the sage green accent</span></p></div>
+            <div class="pj-prose" style="margin-bottom: 16px">
+              <p>
+                Geist, self-hosted, one family. Semibold for headings, regular for text, medium for
+                buttons and small labels. Sentence case everywhere, and no capitals for emphasis. Body
+                text is 18 px on a laptop and 17 px on a phone, with a line height of 1.65 and lines
+                kept to about 36 rem. The calculator sets its body at 16 px, as a working tool.
+              </p>
+            </div>
+            <div class="l62 l62-stage" data-comment-surface>
+              <div class="l62-col" style="gap: 24px">
+                <div><p class="l62-display">A good next chapter.</p><p class="l62-spec">Display: 64 px laptop, 56 px tablet, 38 px phone. Semibold, letter spacing −0.03 em, line height 1.06.</p></div>
+                <div><p class="l62-heading">Straight answers.</p><p class="l62-spec">Section heading: 36 px, 28 px on a phone. Semibold, −0.02 em, line height 1.15.</p></div>
+                <div><p class="l62-subhead">A proposal in writing.</p><p class="l62-spec">Sub-heading: 20 px, 19 px on a phone. Semibold, −0.01 em.</p></div>
+                <div><p class="l62-lede">Plain terms you can show to your solicitor and your accountant.</p><p class="l62-spec">Lede: 21 px, 19 px on a phone. Regular, ink-soft.</p></div>
+                <div><p class="l62-body">Based on the real numbers, looked at properly with your accountant. Part is paid when the sale completes and part over an agreed period, all of it in writing.</p><p class="l62-spec">Body: 18 px, 17 px on a phone. Regular, line height 1.65, ink-soft.</p></div>
+                <div><p class="l62-eyebrow">For owners of established Irish businesses</p><p class="l62-spec">Eyebrow: 15 px medium in sage, after a 32 px sage rule. Used once, above the main heading.</p></div>
+                <div><p class="l62-small">In confidence. No obligation. No valuation by form.</p><p class="l62-spec">Small: 15 or 14 px, regular, muted.</p></div>
               </div>
             </div>
           </section>
 
-          <section class="pj-section" id="rules" aria-labelledby="rules-h">
-            <h3 class="pj-h3" id="rules-h">Rules that carry over</h3>
+          <section class="pj-section" id="voice" aria-labelledby="voice-h">
+            <h3 class="pj-h3" id="voice-h">Voice</h3>
             <div class="pj-prose">
-              <p>Whatever the brief asks for, these stay:</p>
+              <p>
+                Irish English, plain words, short sentences. Straight with people who have been
+                cold-called before. No pressure, no superlatives, no exclamation marks, and nothing
+                that implies a history the firm does not have. The left column is the site's own
+                wording.
+              </p>
+            </div>
+            <div class="pj-table-wrap" style="margin-top: 12px">
+              <table class="pj-table">
+                <caption class="pj-sr">Wording to use and wording to avoid</caption>
+                <thead><tr><th scope="col">Say</th><th scope="col">Not</th></tr></thead>
+                <tbody>
+                  <tr><td>62 Lower is new and has not bought a business yet.</td><td>"Our proven approach to acquisitions."</td></tr>
+                  <tr><td>Some owners are thinking two or three years ahead. That is a good time to talk.</td><td>"Don't leave it too late."</td></tr>
+                  <tr><td>Plain terms you can show to your solicitor and your accountant.</td><td>"We'll take care of everything."</td></tr>
+                  <tr><td>A fair price, set out plainly.</td><td>"The best exit solution to unlock your journey."</td></tr>
+                  <tr><td>In confidence. No obligation. No valuation by form.</td><td>"Find out what your business is worth today."</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="pj-section" id="rules" aria-labelledby="rules-h">
+            <h3 class="pj-h3" id="rules-h">Rules</h3>
+            <div class="pj-prose">
               <ol>
-                <li><strong>The public side gives nothing private away.</strong> Private pages are never part of the public site's files; they are fetched only after sign-in.</li>
-                <li><strong>Signed in means invited.</strong> Accounts are made by the administrator. Nobody signs themselves up.</li>
-                <li><strong>Phone first.</strong> Built at 390 px, checked at 320 px with large text and at 1280 px.</li>
-                <li><strong>Every read has loading, error and empty states.</strong></li>
-                <li><strong>Say it in words.</strong> Colour only repeats what the words say.</li>
+                <li><strong>Sage is used sparingly.</strong> The one filled button, the eyebrow, step numbers, small marks and the focus ring. Never a large area, never the logo.</li>
+                <li><strong>One filled button per screen.</strong> It is the next step. Everything else is outlined or a link.</li>
+                <li><strong>Phone first.</strong> Built at 390 px, checked at 320 px with large text and at 1280 px, in light and dark.</li>
+                <li><strong>Readable in both themes.</strong> Every text pair holds 4.5:1 or better. Tap targets are at least 44 px. Focus is always visible.</li>
+                <li><strong>Say it in words.</strong> Colour only repeats what the words already say.</li>
+                <li><strong>Nothing from another origin.</strong> Fonts are self-hosted. The site sets no cookies and has no form, tracking or third-party script.</li>
+                <li><strong>Every read in the calculator has loading, error and empty states.</strong></li>
               </ol>
             </div>
           </section>
@@ -159,8 +304,290 @@
           <header>
             <span class="pj-part-no">Part 2</span>
             <h2 class="pj-h2" id="components-h">Components</h2>
-            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">None yet. Each component is added here, working as it does in the product, once the brief says what is being built.</p>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Each one is rebuilt here from the product's own values, in light and dark side by side. The links and buttons are specimens and go nowhere.</p>
           </header>
+
+          <!-- WEBSITE ------------------------------------------------------------------------ -->
+          <div class="pj-group" id="g-site">
+            <h3 class="pj-h3">Website</h3>
+            <p class="pj-muted pj-small" style="margin: 0">62lower.ie: one static page, Tailwind tokens in <code class="pj-code">src/index.css</code>, shared pieces in <code class="pj-code">src/components/ui.tsx</code>.</p>
+
+            <section class="pj-comp" id="c-header" data-comment-section="component/header">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Header</h4>
+                <p>The drawn wordmark, three in-page links and one outlined action.</p>
+                <p class="pj-comp-where">the top of the website</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage l62-header-wrap">
+                  <div class="l62-header">
+                    <a href="#c-header" aria-label="62 Lower"><img src="brand/wordmark-charcoal.svg" alt="" width="95" height="22" /></a>
+                    <nav aria-label="Specimen"><ul><li><a href="#c-header">How it works</a></li><li><a href="#c-header">What to expect</a></li><li><a href="#c-header">Questions</a></li></ul></nav>
+                    <a class="l62-btn l62-btn--secondary l62-btn--compact" href="#c-header">Start a conversation</a>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage l62-header-wrap">
+                  <div class="l62-header">
+                    <a href="#c-header" aria-label="62 Lower"><img src="brand/wordmark-paper.svg" alt="" width="95" height="22" /></a>
+                    <nav aria-label="Specimen, dark"><ul><li><a href="#c-header">How it works</a></li><li><a href="#c-header">What to expect</a></li><li><a href="#c-header">Questions</a></li></ul></nav>
+                    <a class="l62-btn l62-btn--secondary l62-btn--compact" href="#c-header">Start a conversation</a>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>The wordmark is drawn inline from paths, 22 px high on a phone and 24 px on a laptop.</li>
+                  <li>On a phone the links drop to their own row, spread across the width. From about 768 px they sit in one row with the action.</li>
+                  <li>The header action is outlined, so the hero's filled button stays the only filled one.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Links: ink-soft, going to ink with an underline on hover.</li>
+                  <li>Every target is at least 44 px tall.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-buttons" data-comment-section="component/buttons">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Buttons and links</h4>
+                <p>The filled sage button, the outlined button and the text link with a sage underline.</p>
+                <p class="pj-comp-where">the opening, the header, contact</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <div class="l62-col">
+                    <div class="l62-row"><a class="l62-btn l62-btn--primary" href="#c-buttons">Start a conversation</a><a class="l62-btn l62-btn--secondary" href="#c-buttons">How it works</a></div>
+                    <div><p class="l62-label">States</p><div class="l62-row"><span class="l62-btn l62-btn--primary is-hover">Hover</span><span class="l62-btn l62-btn--primary is-focus">Focus</span><span class="l62-btn l62-btn--secondary is-hover">Hover</span></div></div>
+                    <p class="l62-body" style="color: var(--ink)">Email <a class="l62-link" href="#c-buttons">contact@62lower.ie</a></p>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <div class="l62-col">
+                    <div class="l62-row"><a class="l62-btn l62-btn--primary" href="#c-buttons">Start a conversation</a><a class="l62-btn l62-btn--secondary" href="#c-buttons">How it works</a></div>
+                    <div><p class="l62-label">States</p><div class="l62-row"><span class="l62-btn l62-btn--primary is-hover">Hover</span><span class="l62-btn l62-btn--primary is-focus">Focus</span><span class="l62-btn l62-btn--secondary is-hover">Hover</span></div></div>
+                    <p class="l62-body" style="color: var(--ink)">Email <a class="l62-link" href="#c-buttons">contact@62lower.ie</a></p>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>48 px tall in the opening, 44 px in the header. 20 px side padding, 3 px corners, 15 px medium text.</li>
+                  <li>On a phone the two opening buttons share the row and grow to fill it.</li>
+                  <li>The label says what happens: "Start a conversation", not "Submit".</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Hover: sage goes to sage-strong; the outline goes from 40 % ink to full ink. 150 ms, and none with reduced motion.</li>
+                  <li>Focus: a 2 px sage ring, 3 px off.</li>
+                  <li>Text link hover: the text turns sage-strong.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-steps" data-comment-section="component/steps">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Numbered steps and the fit list</h4>
+                <p>Steps numbered in sage and divided by rules; a list of points each led by a short sage dash.</p>
+                <p class="pj-comp-where">How it works, Is this you</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <ol class="l62-steps" style="margin-top: 0">
+                    <li><span class="n" aria-hidden="true">1</span><div><h4>A conversation.</h4><p>In confidence and without paperwork.</p></div></li>
+                    <li><span class="n" aria-hidden="true">2</span><div><h4>A look at the numbers.</h4><p>With your accountant involved.</p></div></li>
+                  </ol>
+                  <ul class="l62-fit" style="margin-top: 24px">
+                    <li>Trading for fifteen years or more</li>
+                    <li>Thinking about what the next five years look like</li>
+                  </ul>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <ol class="l62-steps" style="margin-top: 0">
+                    <li><span class="n" aria-hidden="true">1</span><div><h4>A conversation.</h4><p>In confidence and without paperwork.</p></div></li>
+                    <li><span class="n" aria-hidden="true">2</span><div><h4>A look at the numbers.</h4><p>With your accountant involved.</p></div></li>
+                  </ol>
+                  <ul class="l62-fit" style="margin-top: 24px">
+                    <li>Trading for fifteen years or more</li>
+                    <li>Thinking about what the next five years look like</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Numbers are a real ordered list; the drawn number is hidden from screen readers so it is not read twice.</li>
+                  <li>The number column is 36 px on a phone and 56 px on a laptop, and the dash lines up with it.</li>
+                  <li>No icons, no cards.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-questions" data-comment-section="component/questions">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Questions</h4>
+                <p>Native disclosure rows: a question, a plus that becomes a minus, the answer below.</p>
+                <p class="pj-comp-where">Straight answers</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <div class="l62-qs">
+                    <details open><summary><span>Is it confidential?</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12" /><path class="v" d="M8 2v12" /></svg></summary><p>Yes. We do not tell anyone that we have spoken to you.</p></details>
+                    <details><summary><span>Will it cost me anything to talk?</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12" /><path class="v" d="M8 2v12" /></svg></summary><p>No.</p></details>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <div class="l62-qs">
+                    <details open><summary><span>Is it confidential?</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12" /><path class="v" d="M8 2v12" /></svg></summary><p>Yes. We do not tell anyone that we have spoken to you.</p></details>
+                    <details><summary><span>Will it cost me anything to talk?</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12" /><path class="v" d="M8 2v12" /></svg></summary><p>No.</p></details>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>Built on <code class="pj-code">&lt;details&gt;</code>, so it works by keyboard and without script.</li>
+                  <li>Each row is at least 56 px tall. The question is medium weight; the answer is body text in ink-soft.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Hover: the question turns sage-strong.</li>
+                  <li>Open: the vertical stroke of the plus is hidden, leaving a minus.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-contact" data-comment-section="component/contact">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Contact and footer</h4>
+                <p>A short label column beside the detail, then a quiet footer after a rule.</p>
+                <p class="pj-comp-where">the end of the website</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <dl class="l62-dl"><dt>Email</dt><dd><a class="l62-link" href="#c-contact">contact@62lower.ie</a></dd></dl>
+                  <div class="l62-footer" style="margin-top: 28px"><p>62 Lower. Dublin, Ireland.</p><p>This site uses no cookies and collects nothing about you.</p></div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <dl class="l62-dl"><dt>Email</dt><dd><a class="l62-link" href="#c-contact">contact@62lower.ie</a></dd></dl>
+                  <div class="l62-footer" style="margin-top: 28px"><p>62 Lower. Dublin, Ireland.</p><p>This site uses no cookies and collects nothing about you.</p></div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>A detail appears only once it exists. Nothing is shown as a placeholder.</li>
+                  <li>Long addresses may break anywhere, so nothing scrolls sideways at 320 px.</li>
+                </ul></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CALCULATOR --------------------------------------------------------------------- -->
+          <div class="pj-group" id="g-calc">
+            <h3 class="pj-h3">Calculator</h3>
+            <p class="pj-muted pj-small" style="margin: 0">The private tool. Same tokens as the website, plus card, clay and ochre. Shared pieces in <code class="pj-code">src/app/components/ui.tsx</code>.</p>
+
+            <section class="pj-comp" id="c-calc-buttons" data-comment-section="component/calc-buttons">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Calculator buttons</h4>
+                <p>Primary, secondary, quiet and danger, with 6 px corners.</p>
+                <p class="pj-comp-where">every calculator screen</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <div class="l62-row">
+                    <button class="l62-btn l62-btn--app l62-btn--primary" type="button">Sign in</button>
+                    <button class="l62-btn l62-btn--app l62-btn--secondary" type="button">Save case</button>
+                    <button class="l62-btn l62-btn--app l62-btn--quiet" type="button">Cancel</button>
+                    <button class="l62-btn l62-btn--app l62-btn--danger" type="button">Delete</button>
+                    <button class="l62-btn l62-btn--app l62-btn--primary" type="button" disabled>Signing in…</button>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <div class="l62-row">
+                    <button class="l62-btn l62-btn--app l62-btn--primary" type="button">Sign in</button>
+                    <button class="l62-btn l62-btn--app l62-btn--secondary" type="button">Save case</button>
+                    <button class="l62-btn l62-btn--app l62-btn--quiet" type="button">Cancel</button>
+                    <button class="l62-btn l62-btn--app l62-btn--danger" type="button">Delete</button>
+                    <button class="l62-btn l62-btn--app l62-btn--primary" type="button" disabled>Signing in…</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>44 px tall, 16 px side padding, about 15 px text. Primary is semibold.</li>
+                  <li>Danger is outlined in clay and says what it does.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Busy: the label changes to what is happening, and the button is disabled at 60 %.</li>
+                  <li>Quiet hover: an underline. Danger hover: a clay wash.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-calc-fields" data-comment-section="component/calc-fields">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Fields</h4>
+                <p>A label above a field on the card colour, with an optional prefix or suffix and an error in clay.</p>
+                <p class="pj-comp-where">sign-in and every input in the calculator</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <div class="l62-col" style="gap: 16px">
+                    <div class="l62-field"><label for="f-email-l">Email</label><div class="l62-input"><input id="f-email-l" type="text" placeholder="name@example.com" autocomplete="off" /></div></div>
+                    <div class="l62-field"><label for="f-rate-l">A figure with a unit</label><div class="l62-input"><input id="f-rate-l" type="text" value="15" autocomplete="off" /><span class="fix" aria-hidden="true">years</span></div></div>
+                    <div class="l62-field"><label for="f-pw-l">Password</label><div class="l62-input is-invalid"><input id="f-pw-l" type="text" autocomplete="off" /></div><p class="l62-err">Enter your password.</p></div>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <div class="l62-col" style="gap: 16px">
+                    <div class="l62-field"><label for="f-email-d">Email</label><div class="l62-input"><input id="f-email-d" type="text" placeholder="name@example.com" autocomplete="off" /></div></div>
+                    <div class="l62-field"><label for="f-rate-d">A figure with a unit</label><div class="l62-input"><input id="f-rate-d" type="text" value="15" autocomplete="off" /><span class="fix" aria-hidden="true">years</span></div></div>
+                    <div class="l62-field"><label for="f-pw-d">Password</label><div class="l62-input is-invalid"><input id="f-pw-d" type="text" autocomplete="off" /></div><p class="l62-err">Enter your password.</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>44 px tall, 6 px corners, a 40 % ink edge. Figures use tabular numbers.</li>
+                  <li>The error is a sentence under the field that says what to do.</li>
+                  <li>The figure shown is a made-up example.</li>
+                </ul></div>
+                <div><h5>States</h5><ul>
+                  <li>Focus: a 2 px sage ring, 1 px off, round the whole field.</li>
+                  <li>Invalid: a clay edge and the message, linked to the field for screen readers.</li>
+                </ul></div>
+              </div>
+            </section>
+
+            <section class="pj-comp" id="c-calc-notices" data-comment-section="component/calc-notices">
+              <div class="pj-comp-head">
+                <h4 class="pj-h3">Notices</h4>
+                <p>A block with a 4 px left edge in one of four tones, a short title and a line of text.</p>
+                <p class="pj-comp-where">sign-in errors, results, notes on a case</p>
+              </div>
+              <div class="l62-pair" data-comment-surface>
+                <div class="l62 l62-stage">
+                  <div class="l62-col" style="gap: 12px">
+                    <div class="l62-notice l62-notice--sage"><b>Saved</b><span>The case is in your list.</span></div>
+                    <div class="l62-notice l62-notice--clay"><b>Could not sign in</b><span>Check the email and password and try again.</span></div>
+                    <div class="l62-notice l62-notice--ochre"><b>Note</b><span>A missing figure has been filled with a labelled assumption.</span></div>
+                    <div class="l62-notice"><b>Plain</b><span>Information with no signal.</span></div>
+                  </div>
+                </div>
+                <div class="l62 l62--dark l62-stage">
+                  <div class="l62-col" style="gap: 12px">
+                    <div class="l62-notice l62-notice--sage"><b>Saved</b><span>The case is in your list.</span></div>
+                    <div class="l62-notice l62-notice--clay"><b>Could not sign in</b><span>Check the email and password and try again.</span></div>
+                    <div class="l62-notice l62-notice--ochre"><b>Note</b><span>A missing figure has been filled with a labelled assumption.</span></div>
+                    <div class="l62-notice"><b>Plain</b><span>Information with no signal.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-comp-notes">
+                <div><h5>Rules</h5><ul>
+                  <li>The title says the outcome in words; the tone only repeats it.</li>
+                  <li>Errors are announced as alerts, results as status.</li>
+                </ul></div>
+              </div>
+              <p class="pj-differs">The wording in these specimens is illustrative. The calculator's own messages stay private.</p>
+            </section>
+          </div>
         </section>
 
         <!-- ================================================================================ -->
@@ -170,14 +597,14 @@
           <header>
             <span class="pj-part-no">Part 3</span>
             <h2 class="pj-h2" id="screens-h">Screens by journey</h2>
-            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Swipe, use the arrow keys or the buttons. Signed in, "Comment on this screen" lets you tap the exact point.</p>
+            <p class="pj-muted" style="margin: 8px 0 0; max-width: 70ch">Captured from the live surfaces on 15 December 2026, on a phone 390 px wide and a laptop 1280 px wide. Swipe, use the arrow keys or the buttons.</p>
           </header>
           <div
             data-journeys
             data-src="screens.json"
             data-expected='[
-              {"id":"holding-page","title":"The holding page as it is today"},
-              {"id":"sign-in","title":"Signing in and setting a password"}
+              {"id":"public-site","title":"The public website, 62lower.ie"},
+              {"id":"calculator-sign-in","title":"The calculator&#39;s sign-in"}
             ]'
           >
             <p class="pj-muted">Loading the screens…</p>
@@ -186,7 +613,8 @@
 
         <footer class="pj-footer">
           A living document, kept by Chris's assistant. Values are copied from
-          <code class="pj-code">chris-88/62-site</code>.
+          <code class="pj-code">chris-88/62-site</code> and the calculator's source; the marks are
+          copies of the brand kit.
         </footer>
       </main>
     </div>

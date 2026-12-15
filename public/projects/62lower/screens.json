@@ -1,1 +1,124 @@
-{ "generated": "2026-12-14", "journeys": [] }
+{
+  "generated": "2026-12-15",
+  "journeys": [
+    {
+      "id": "public-site",
+      "title": "The public website, 62lower.ie",
+      "description": "One page for owners of established Irish businesses. Light by default, dark when the device asks for it. Captured from the live site on 15 December 2026.",
+      "surface": "Website",
+      "order": 1,
+      "screens": [
+        {
+          "id": "top",
+          "file": "public-site/01-top.webp",
+          "title": "Header and opening",
+          "note": "Wordmark, three links and the outlined action. The sage eyebrow, the display heading and the one filled button.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "why",
+          "file": "public-site/02-why.webp",
+          "title": "Why, and what to expect",
+          "note": "Each section opens on a hairline rule. Headings in semibold, text in the softer ink.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "steps",
+          "file": "public-site/03-steps.webp",
+          "title": "Four steps",
+          "note": "Numbered in sage, divided by rules. No icons, no cards.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "questions",
+          "file": "public-site/04-questions.webp",
+          "title": "Straight answers",
+          "note": "Native disclosure rows, the first one open. The plus and minus are drawn in sage.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "contact",
+          "file": "public-site/05-contact.webp",
+          "title": "Contact and footer",
+          "note": "The business email as an underlined link with a sage underline, then a quiet footer.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "dark",
+          "file": "public-site/06-dark.webp",
+          "title": "The opening in dark",
+          "note": "Dark paper, light ink and a lighter sage. The filled button keeps its contrast.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "laptop-top",
+          "file": "public-site/d1-top.webp",
+          "title": "Opening on a laptop",
+          "note": "One column about 46rem wide, centred. The header links sit in one row.",
+          "width": 1280,
+          "height": 800,
+          "desktop": true
+        },
+        {
+          "id": "laptop-expect",
+          "file": "public-site/d2-what-to-expect.webp",
+          "title": "What to expect on a laptop",
+          "note": "Titles sit in a narrow left column beside their text.",
+          "width": 1280,
+          "height": 800,
+          "desktop": true
+        },
+        {
+          "id": "laptop-dark",
+          "file": "public-site/d3-dark.webp",
+          "title": "Opening on a laptop, dark",
+          "note": "The same layout on dark paper.",
+          "width": 1280,
+          "height": 800,
+          "desktop": true
+        }
+      ]
+    },
+    {
+      "id": "calculator-sign-in",
+      "title": "The calculator's sign-in",
+      "description": "The private calculator shares the identity: the same paper, ink and sage, with a text wordmark.",
+      "surface": "Calculator",
+      "order": 2,
+      "publicNote": "Everything behind the sign-in is private and is not shown on this page.",
+      "screens": [
+        {
+          "id": "sign-in",
+          "file": "calculator-sign-in/01-sign-in.webp",
+          "title": "Sign in",
+          "note": "A text wordmark, two fields and one full-width sage button.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "sign-in-dark",
+          "file": "calculator-sign-in/02-sign-in-dark.webp",
+          "title": "Sign in, dark",
+          "note": "Fields sit on the card colour, one step lighter than the paper.",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "laptop-sign-in",
+          "file": "calculator-sign-in/d1-sign-in.webp",
+          "title": "Sign in on a laptop",
+          "note": "The same narrow column, centred.",
+          "width": 1280,
+          "height": 800,
+          "desktop": true
+        }
+      ]
+    }
+  ]
+}

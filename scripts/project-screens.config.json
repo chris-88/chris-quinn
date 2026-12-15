@@ -14,5 +14,12 @@
       "staff-settings": "Settings screens with prices, rates or business figures are kept out of this public page.",
       "estimate": "The screens with a tradesman's own costs and pricing are kept out of this public page."
     }
+  },
+  "62lower": {
+    "deviceScale": 2,
+    "exclude": [],
+    "publicNotes": {
+      "calculator-sign-in": "Everything behind the sign-in is private and is not shown on this page."
+    }
   }
 }
